@@ -10,9 +10,9 @@ Hexadecimal [32-Bits]
                                       5 ; ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀────────┘
                                       6 ;  by Guillaume 'Aoineko' Blanchard under CC-BY-AS license
                                       7 ;──────────────────────────────────────────────────────────────────────────────
-                                      8 ; crt0 header for 32KB ROM program
+                                      8 ; crt0 header for 8/16KB ROM program
                                       9 ;──────────────────────────────────────────────────────────────────────────────
-                                     10 ; Code address: 0x4000
+                                     10 ; Code address: 0x4010 (right after the header)
                                      11 ; Data address: 0xC000
                                      12 ;──────────────────────────────────────────────────────────────────────────────
                                      13 .module	crt0
@@ -1573,7 +1573,7 @@ Hexadecimal [32-Bits]
                                      19 ; ROM
                                      20 ;==============================================================================
                                      21 	.area	_HEADER (ABS)
-    00004000                         22 	.org	0x4000
+    00004000                         22 	.org	START_ADDR
                                      23 
                                      24 ;------------------------------------------------------------------------------
                                      25 ; Header
@@ -1728,58 +1728,32 @@ Hexadecimal [32-Bits]
     00000014 F3               [ 4]   50 	di
                                      51 	; Set stack address at the top of free memory
     00000015 ED 7B 4A FC      [20]   52 	ld		sp, (HIMEM)
-                                     53 
+                                     53 	
                                      54 	; Initialize heap address
     00000019 21 00 00         [10]   55 	ld		hl, #s__HEAP
     0000001C 22 00 00         [16]   56 	ld		(_g_HeapStartAddress), hl
                                      57 
-                                     58 	; Set Page 2 slot equal to Page 1 slot
-    0000001F                         59 	INIT_P1_TO_P2
+                                     58 	; Initialize globals
+    0000001F                         59 	INIT_GLOBALS
                                       1 
-    0000001F                          2 	crt0_p1_to_p2::
-    0000001F DB A8            [11]    3 		in		a, (PPI_A)				; A=[P3|P2|P1|P0] Get primary slots info
-    00000021 0F               [ 4]    4 		rrca
-    00000022 0F               [ 4]    5 		rrca							; A=[P0|P3|P2|P1]
-    00000023 E6 03            [ 7]    6 		and		a, #0b00000011			; A=[00|00|00|P1] Save Page 1 primary slot
-    00000025 4F               [ 4]    7 		ld		c, a					; C=[00|00|00|P1]
-    00000026 21 C1 FC         [10]    8 		ld		hl, #EXPTBL				; HL=&EXPTBL
+    0000001F                          2 	crt0_init_globals::
+    0000001F 01 00 00         [10]    3 		ld		bc, #l__INITIALIZER
+    00000022 78               [ 4]    4 		ld		a, b
+    00000023 B1               [ 4]    5 		or		a, c
+    00000024 CA 2F 00         [10]    6 		jp		z, crt0_skip_globals
+    00000027 11 00 00         [10]    7 		ld		de, #s__INITIALIZED
+    0000002A 21 00 00         [10]    8 		ld		hl, #s__INITIALIZER
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 32
 Hexadecimal [32-Bits]
 
 
 
-    00000029 85               [ 4]    9 		add		a, l
-    0000002A 6F               [ 4]   10 		ld		l, a
-    0000002B 7E               [ 7]   11 		ld		a, (hl)					; A=EXPTBL[P1]    See if the slot is expanded or not
-    0000002C E6 80            [ 7]   12 		and		a, #0x80				; A=[X|000|00|00] Keep only expansion flag
-    0000002E B1               [ 4]   13 		or		a, c					; A=[X|000|00|P1] Set MSB if so
-    0000002F 4F               [ 4]   14 		ld		c, a					; C=[X|000|00|P1] Save it to [C]
-    00000030 2C               [ 4]   15 		inc		l						;                 Point to primary slot's SLTTBL entry
-    00000031 2C               [ 4]   16 		inc		l
-    00000032 2C               [ 4]   17 		inc		l
-    00000033 2C               [ 4]   18 		inc		l
-    00000034 7E               [ 7]   19 		ld		a, (hl)					; A=SLTTBL[P1]    Get what is currently output to expansion slot register
-    00000035 E6 0C            [ 7]   20 		and		a, #0b00001100			; A=[00|00|S1|00]
-    00000037 B1               [ 4]   21 		or		c						; A=[X|000|S1|P1] Finally form slot address
-    00000038 26 80            [ 7]   22 		ld		h, #0x80				; H=Page 2
-    0000003A CD 24 00         [17]   23 		call	ENASLT					;                 Enable page 1's slot in page 2
-                                     60 
-                                     61 	; Initialize globals
-    0000003D                         62 	INIT_GLOBALS
-                                      1 
-    0000003D                          2 	crt0_init_globals::
-    0000003D 01 00 00         [10]    3 		ld		bc, #l__INITIALIZER
-    00000040 78               [ 4]    4 		ld		a, b
-    00000041 B1               [ 4]    5 		or		a, c
-    00000042 CA 4D 00         [10]    6 		jp		z, crt0_skip_globals
-    00000045 11 00 00         [10]    7 		ld		de, #s__INITIALIZED
-    00000048 21 00 00         [10]    8 		ld		hl, #s__INITIALIZER
-    0000004B ED B0            [21]    9 		ldir
-    0000004D                         10 	crt0_skip_globals:
+    0000002D ED B0            [21]    9 		ldir
+    0000002F                         10 	crt0_skip_globals:
                                      11 
-                                     63 	
-                                     64 	; Install ISR in RAM (if ROM_RAMISR is set)
-    0000004D                         65 	INSTALL_RAM_ISR
+                                     60 	
+                                     61 	; Install ISR in RAM (if ROM_RAMISR is set)
+    0000002F                         62 	INSTALL_RAM_ISR
                                       1 
                                       2 	;..........................................................................
                                       3 	; Install ISR in RAM in page 3
@@ -1803,11 +1777,6 @@ Hexadecimal [32-Bits]
                                      21 		ld		(hl), #0xC1
                                      22 		ld		d, h
                                      23 		ld		e, l
-ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 33
-Hexadecimal [32-Bits]
-
-
-
                                      24 		inc		de
                                      25 		ld		bc, #256
                                      26 		ldir
@@ -1834,6 +1803,11 @@ Hexadecimal [32-Bits]
                          00000001    47 	.else
                          00000000    48 	.ifne ROM_RAMISR-RAMISR_NONE
                                      49 
+ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 33
+Hexadecimal [32-Bits]
+
+
+
                                      50 	crt0_install_ram_isr::
                                      51 		jp		crt0_interrupt_end
                                      52 
@@ -1863,11 +1837,6 @@ Hexadecimal [32-Bits]
                                      76 				ld		a, #2
                                      77 				ld		(BANK1_ADDR), a ; Segment 2 in Bank 1
                                      78 			.endif
-ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 34
-Hexadecimal [32-Bits]
-
-
-
                                      79 			.ifeq ROM_MAPPER-ROM_KONAMI
                                      80 				ld		a, #4
                                      81 				ld		(BANK2_ADDR), a ; Segment 4 in Bank 2
@@ -1894,6 +1863,11 @@ Hexadecimal [32-Bits]
                                     102 				ld		a, #4
                                     103 				ld		(BANK2_ADDR), a ; Segment 4 in Bank 2
                                     104 				inc		a
+ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 34
+Hexadecimal [32-Bits]
+
+
+
                                     105 				ld		(BANK3_ADDR), a ; Segment 5 in Bank 3
                                     106 			.endif
                                     107 			.ifeq ROM_MAPPER-ROM_ASCII16X
@@ -1916,44 +1890,44 @@ Hexadecimal [32-Bits]
                                     124 
                                     125 	.endif
                                     126 	.endif
-                                     66 
-    0000004D                         67 crt0_start:
-                                     68 	; start main() function
-    0000004D FB               [ 4]   69 	ei
-    0000004E CD 00 00         [17]   70 	call	_main
-    00000051 C7               [11]   71 	rst		0
-                                     72 
+                                     63 
+    0000002F                         64 crt0_start:
+                                     65 	; start main() function
+    0000002F FB               [ 4]   66 	ei
+    00000030 CD 00 00         [17]   67 	call	_main
+    00000033 C7               [11]   68 	rst		0
+                                     69 
+                                     70 ;------------------------------------------------------------------------------
+                                     71 ; Ordering of segments for the linker
+                                     72 	.area	_RODATA
+                                     73 	.area	_INITIALIZER 
+                                     74 	.area	_GSINIT
+                                     75 	.area	_GSFINAL
+    00000000                         76 _g_LastAddr::
+                                     77 
+                                     78 ;==============================================================================
+                                     79 ; RAM
+                                     80 ;==============================================================================
+                                     81 	.area	_DATA
+                                     82 
+    00000000                         83 _g_HeapStartAddress::
+    00000000                         84 	.ds		2
+                                     85 
+    00000002                         86 _g_ROMSlotID::
+    00000002                         87 	.ds		1
+                                     88 
+                         00000000    89 	.if ROM_RAMISR
+                                     90 		ALLOC_ROMINFO
+                                     91 	.endif
+                                     92 
+                                     93 ;------------------------------------------------------------------------------
+                                     94 ; Ordering of segments for the linker
+                                     95 	.area	_INITIALIZED
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 35
 Hexadecimal [32-Bits]
 
 
 
-                                     73 ;------------------------------------------------------------------------------
-                                     74 ; Ordering of segments for the linker
-                                     75 	.area	_RODATA
-                                     76 	.area	_INITIALIZER 
-                                     77 	.area	_GSINIT
-                                     78 	.area	_GSFINAL
-    00000000                         79 _g_LastAddr::
-                                     80 
-                                     81 ;==============================================================================
-                                     82 ; RAM
-                                     83 ;==============================================================================
-                                     84 	.area	_DATA
-                                     85 
-    00000000                         86 _g_HeapStartAddress::
-    00000000                         87 	.ds		2
-                                     88 
-    00000002                         89 _g_ROMSlotID::
-    00000002                         90 	.ds		1
-                                     91 
-                         00000000    92 	.if ROM_RAMISR
-                                     93 		ALLOC_ROMINFO
-                                     94 	.endif
-                                     95 
-                                     96 ;------------------------------------------------------------------------------
-                                     97 ; Ordering of segments for the linker
-                                     98 	.area	_INITIALIZED
-                                     99 	.area	_BSEG
-                                    100 	.area	_BSS
-                                    101 	.area	_HEAP
+                                     96 	.area	_BSEG
+                                     97 	.area	_BSS
+                                     98 	.area	_HEAP

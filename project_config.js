@@ -1,12 +1,12 @@
-// Tetris Wave MSX1 — screen 2, ROM plana de 32 KB. Pico+ / PicoVerse: PLA-32.
-// Se o link estourar, trocar para ROM_ASCII16 (tag ASC-16).
+// Tetris Wave MSX1 — screen 2, ROM plana de 16 KB (pagina 1). Pico+ / PicoVerse: PLA-16.
+// Se o codigo passar de 16 KB, voltar para ROM_32K (tag PLA-32).
 
 ProjName = "tetris1";
 ProjModules = [ "tetris1" ];
 LibModules = [ "system", "bios", "vdp", "input", "memory", "psg", "math" ];
 
 Machine = "1";
-Target = "ROM_32K";
+Target = "ROM_16K";
 CheckVersion = true;
 AppSignature = false;
 Verbose = true;

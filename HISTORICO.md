@@ -23,3 +23,9 @@ Sessão de 15/12/2026 com o Claude Code. Os pedidos estão como foram escritos.
 - **Poço centralizado:** moldura nas colunas 10 a 21, com painéis dos dois lados e a música no rodapé.
 - **Estatística:** igual à do MSX2, com miniaturas em 2 tiles e contagem de 3 dígitos.
 - **PSG:** o registrador 7 passou a ser gravado direto (correção do MSX2).
+
+## 3. ROM de 16 KB
+
+> Já que está sobrando tanto espaço, pode mudar o target para 16k
+
+- **Resultado:** o alvo passou para `ROM_16K` (página 1, 4000h a 7FFFh; Pico+ / PicoVerse: PLA-16). O código ocupa cerca de 9,4 KB.

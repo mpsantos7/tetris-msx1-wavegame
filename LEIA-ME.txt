@@ -1,5 +1,5 @@
 Tetris Wave MSX1
-MSX1, screen 2, ROM de 32 KB (mapper plano, Pico+ / PicoVerse: PLA-32).
+MSX1, screen 2, ROM de 16 KB (mapper plano, Pico+ / PicoVerse: PLA-16).
 Versao MSX1 do Tetris Wave (projeto ..\Tetris, MSX2 screen 5), com a mesma
 jogabilidade. Feito com MSXgl. Historico de pedidos e mudancas: HISTORICO.md.
 
@@ -13,7 +13,7 @@ COMPILAR
   - Feche o openMSX antes de compilar, senao a copia para emul\rom falha.
   - O build esta com CompileSkipOld = true: ele nao percebe mudancas no
     msxgl_config.h. Depois de mexer nesse arquivo, apague out\*.rel (menos
-    crt0_rom32.rel) para forcar a recompilacao da biblioteca.
+    crt0_rom16.rel) para forcar a recompilacao da biblioteca.
   - Rodar no emulador: run_openmsx.bat (C-BIOS MSX1).
 
 

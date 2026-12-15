@@ -36,18 +36,17 @@ Symbol Table
     YAMA_ENA=   00007FFF     |     YAMA_ENA=   00000001     |     YAMA_ENA=   00000010 
     YAMA_OFF=   00007FFE     |   0 _g_First    00000000 GR  |   0 _g_Heade    00000000 GR
   8 _g_HeapS    00000000 GR  |   7 _g_LastA    00000000 GR  |   8 _g_ROMSl    00000002 GR
-    _main       ******** GX  |   0 crt0_ini    00000010 R   |   0 crt0_ini    0000003D GR
-  0 crt0_p1_    0000001F GR  |   0 crt0_rom    00000000 GR  |   0 crt0_ski    0000004D R
-  0 crt0_sta    0000004D R   |     l__INITI    ******** GX  |     s__GSFIN    ******** GX
-    s__HEADE    ******** GX  |     s__HEAP     ******** GX  |     s__INITI    ******** GX
-    s__INITI    ******** GX
+    _main       ******** GX  |   0 crt0_ini    00000010 R   |   0 crt0_ini    0000001F GR
+  0 crt0_rom    00000000 GR  |   0 crt0_ski    0000002F R   |   0 crt0_sta    0000002F R
+    l__INITI    ******** GX  |     s__GSFIN    ******** GX  |     s__HEADE    ******** GX
+    s__HEAP     ******** GX  |     s__INITI    ******** GX  |     s__INITI    ******** GX
 
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 2
 Hexadecimal [32-Bits]
 
 Area Table
 
-   0 _CODE      size       52   flags    0
+   0 _CODE      size       34   flags    0
    1 _HEADER    size        0   flags    8
    2 _HEADER0   size        0   flags    8
    3 _HOME      size        0   flags    0
