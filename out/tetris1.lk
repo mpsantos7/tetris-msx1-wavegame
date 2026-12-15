@@ -1,0 +1,12 @@
+-mjwx
+-i C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/tetris1.ihx
+-b _CODE = 0x4000
+-b _DATA = 0xc000
+-k C:\Users\mpsantos\Desktop\msxgl\tools/sdcc/lib/z80
+-k C:\Users\mpsantos\Desktop\msxgl\tools/sdcc/bin\..\lib\z80
+-l C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/msxgl.lib
+-l z80
+C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/crt0_rom32.rel
+C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/tetris1.rel
+
+-e

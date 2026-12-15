@@ -1,0 +1,89 @@
+Tetris Wave MSX1
+MSX1, screen 2, ROM de 32 KB (mapper plano, Pico+ / PicoVerse: PLA-32).
+Versao MSX1 do Tetris Wave (projeto ..\Tetris, MSX2 screen 5), com a mesma
+jogabilidade. Feito com MSXgl. Historico de pedidos e mudancas: HISTORICO.md.
+
+
+COMPILAR
+  Na pasta do projeto:
+    build.bat
+  A ROM sai em out\tetris1.rom e e copiada para emul\rom\tetris1.rom.
+
+  Cuidados
+  - Feche o openMSX antes de compilar, senao a copia para emul\rom falha.
+  - O build esta com CompileSkipOld = true: ele nao percebe mudancas no
+    msxgl_config.h. Depois de mexer nesse arquivo, apague out\*.rel (menos
+    crt0_rom32.rel) para forcar a recompilacao da biblioteca.
+  - Rodar no emulador: run_openmsx.bat (C-BIOS MSX1).
+
+
+MUSICA WAVE (porta 92h)
+  Coloque estes arquivos NA MESMA PASTA da ROM, no SD do Pico+ ou do PicoVerse 2350:
+    01.wav   Kalinka
+    02.wav   Katyusha
+    03.wav   Korobeiniki
+    01.cfg, 02.cfg, 03.cfg   opcionais, ponto de loop em amostras (0 = inicio)
+  Formato: WAV 48 kHz, mono, 16 bits. Firmware Pico+ 2.05 ou mais novo.
+  O openMSX nao emula essa porta: o jogo roda, os efeitos saem no PSG, a musica fica em silencio.
+  Os tres WAV ja convertidos estao em emul\rom.
+
+
+CONTROLES
+  Abertura
+    Esquerda / direita       escolhe o nivel inicial (1 a 10)
+    Espaco, Enter, gatilho 1 comeca a partida
+    M ou 1 2 3               troca a musica
+
+  Jogo
+    Esquerda / direita       move (com repeticao)
+    Baixo                    queda rapida (1 ponto por linha descida)
+    Cima, espaco, gatilho 1  gira no sentido horario
+    GRAPH, gatilho 2         gira no sentido anti-horario
+    F1                       pausa (tambem pausa o WAV)
+    M ou 1 2 3               troca a musica
+    ESC                      volta a abertura
+
+  Fim de jogo
+    Espaco, Enter, gatilho 1 ou ESC   volta a abertura
+
+
+TELAS (32 x 24 tiles de 8x8)
+  Abertura: logotipo TETRIS feito de blocos, "W A V E", RECORDE, ULTIMO,
+    NIVEL "< 1 >", "APERTE ESPACO" piscando, F1 PAUSA / M MUSICA e a
+    musica no rodape.
+  Jogo: "TETRIS WAVE" no alto, poco centralizado (moldura nas colunas 10 a
+    21, linhas 1 a 22).
+    Esquerda: PONTOS, RECORDE, NIVEL, LINHAS.
+    Direita: PROXIMA (caixa), F1 PAUSA, M MUSICA, ESC SAI e a estatistica.
+    Rodape: MUSICA e o nome da musica.
+  Estatistica: uma linha por peca (I O T S Z J L), miniatura em 2 tiles com
+    quadradinhos de 4 px e contagem de 3 digitos. Conta a peca quando ela
+    entra no poco, zera a cada partida e para em 999.
+  Pausa: o poco fica vazio, com "PAUSA" numa faixa no meio.
+  Fim: faixa "FIM DE JOGO" no poco, "NOVO RECORDE" quando for o caso.
+
+
+JOGABILIDADE
+  Igual a versao MSX2: poco 10x20, sete pecas, uma peca seguinte a vista,
+  trava ao tocar, sem queda instantanea e sem peca guardada, giro nos dois
+  sentidos com empurrao de uma casa, gravidade e pontos do NES (niveis 0 a 9
+  aqui numerados de 1 a 10). Comecando no nivel N, o primeiro aumento vem com
+  N x 10 linhas; depois, a cada 10 linhas. Velocidade maxima no nivel 21.
+  Em maquina de 50 Hz os tempos em segundos sao os mesmos.
+
+
+NOTAS TECNICAS
+  - Screen 2: padroes e cores iguais nos 3 tercos da tela (VDP_LoadPattern_GM2
+    e VDP_LoadColor_GM2). Durante o jogo so a tabela de nomes (0x1800) muda.
+  - Tiles: 1 a 7 blocos das pecas (o numero guardado no poco), 8 moldura,
+    9 flash de linha, 10 a 15 caixa da proxima peca, 16 fundo do poco,
+    0x20 espaco, 0xE0 a 0xED miniaturas da estatistica.
+  - Blocos: linha de cima clara, coluna direita e linha de baixo escuras
+    (cada linha de 8 pixels tem suas 2 cores).
+  - Fonte: font_mgl_sys1.h do MSXgl (0x21 a 0x5F), carregada 3 vezes com
+    degrade por linha: branca (tile = ASCII), ciano (+0x40), amarela (+0x80).
+  - O crt0 do MSXgl nao zera a RAM: o main zera tudo que e lido antes de
+    ser escrito (senao o recorde aparece com lixo).
+  - O registrador 7 do PSG e gravado direto (funcao Mixer), com porta B
+    saida e porta A entrada.
+  - Sem o modulo print do MSXgl: o texto e escrito direto na tabela de nomes.

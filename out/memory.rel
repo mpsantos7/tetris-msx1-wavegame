@@ -1,0 +1,35 @@
+XL4
+H 9 areas 4 global symbols
+M memory
+O -mz80 sdcccall(1)
+S .__.ABS. Def00000000
+A _CODE size 1A flags 0 addr 0
+S _Mem_Set_16b Def00000009
+S _Mem_GetStackAddress Def00000000
+A _DATA size 2 flags 0 addr 0
+S _g_StackAddress Def00000000
+A _INITIALIZED size 0 flags 0 addr 0
+A _DABS size 0 flags 8 addr 0
+A _HOME size 0 flags 0 addr 0
+A _GSINIT size 0 flags 0 addr 0
+A _GSFINAL size 0 flags 0 addr 0
+A _INITIALIZER size 0 flags 0 addr 0
+A _CABS size 0 flags 8 addr 0
+T 00 00 00 00
+R 00 00 01 00
+T 00 00 00 00
+R 00 00 01 00
+T 00 00 00 00
+R 00 00 00 00
+T 00 00 00 00 ED 73 00 00 ED 5B 00 00 C9
+R 00 00 00 00 00 06 01 00 00 0A 01 00
+T 09 00 00 00
+R 00 00 00 00
+T 09 00 00 00 D5 EB 73 23 72 23 EB E1 FD E1 C1 0B
+R 00 00 00 00
+T 15 00 00 00 0B ED B0
+R 00 00 00 00
+T 18 00 00 00
+R 00 00 00 00
+T 18 00 00 00 FD E9
+R 00 00 00 00

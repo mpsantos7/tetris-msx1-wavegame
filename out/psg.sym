@@ -1,0 +1,60 @@
+ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 1
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+    .__.$$$.                                                    =   00002710 L
+    .__.ABS.                                                    =   00000000 G
+    .__.CPU.                                                    =   00000000 L
+    .__.H$L.                                                    =   00000000 L
+  0 _PSG_EnableEnvelope                                             00000090 GR
+  0 _PSG_EnableNoise                                                00000073 GR
+  0 _PSG_EnableTone                                                 00000056 GR
+  0 _PSG_GetEnvelope                                                000000AE GR
+  0 _PSG_GetRegister                                                00000007 GR
+  0 _PSG_GetTone                                                    000000A1 GR
+  0 _PSG_Initialize                                                 00000000 GR
+  0 _PSG_Mute                                                       000000BB GR
+  0 _PSG_SetEnvelope                                                0000003E GR
+  0 _PSG_SetMixer                                                   00000024 GR
+  0 _PSG_SetNoise                                                   0000001B GR
+  0 _PSG_SetRegister                                                00000001 GR
+  0 _PSG_SetShape                                                   0000004D GR
+  0 _PSG_SetTone                                                    0000000C GR
+  0 _PSG_SetVolume                                                  00000036 GR
+    _io_PPI_Control                                             =   000000AB 
+    _io_PPI_KBAccess                                            =   000000AA 
+    _io_PPI_KBRead                                              =   000000A9 
+    _io_PPI_Slot                                                =   000000A8 
+    _io_PSG_Data                                                =   000000A1 
+    _io_PSG_Ext_Data                                            =   00000011 
+    _io_PSG_Ext_Reg                                             =   00000010 
+    _io_PSG_Ext_Stat                                            =   00000012 
+    _io_PSG_Reg                                                 =   000000A0 
+    _io_PSG_Stat                                                =   000000A2 
+    _io_Printer_Control                                         =   00000090 
+    _io_Printer_Data                                            =   00000091 
+    _io_RTC_Data                                                =   000000B5 
+    _io_RTC_Reg                                                 =   000000B4 
+    _io_Timer_High                                              =   000000E7 
+    _io_Timer_Low                                               =   000000E6 
+    _io_VDP_Addr                                                =   00000099 
+    _io_VDP_Data                                                =   00000098 
+    _io_VDP_Reg                                                 =   00000099 
+    _io_VDP_Stat                                                =   00000099 
+
+ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 2
+Hexadecimal [32-Bits]
+
+Area Table
+
+   0 _CODE                                      size       D8   flags    0
+   1 _DATA                                      size        0   flags    0
+   2 _INITIALIZED                               size        0   flags    0
+   3 _DABS                                      size        0   flags    8
+   4 _HOME                                      size        0   flags    0
+   5 _GSINIT                                    size        0   flags    0
+   6 _GSFINAL                                   size        0   flags    0
+   7 _INITIALIZER                               size        0   flags    0
+   8 _CABS                                      size        0   flags    8
+

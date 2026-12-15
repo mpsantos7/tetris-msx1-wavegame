@@ -1,0 +1,479 @@
+ASxxxx Linker V05.50.4-SDLD,  page 1.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     00000000  .__.ABS.                           mul
+     00000000  _g_SUBRID                          tetris1
+     00000000  l__BSEG                         
+     00000000  l__BSS                          
+     00000000  l__CABS                         
+     00000000  l__DABS                         
+     00000000  l__GSFINAL                      
+     00000000  l__GSINIT                       
+     00000000  l__HEADER                       
+     00000000  l__HEADER0                      
+     00000000  l__HEAP                         
+     00000000  l__RODATA                       
+     00000000  s__CABS                         
+     00000000  s__DABS                         
+     00000000  s__HEADER                       
+     00000000  s__HEADER0                      
+     00000002  _g_STRSRC                          tetris1
+     00000004  _g_CGTABL                          vdp
+     00000006  _g_VDP_DR                          vdp
+     00000007  _g_VDP_DW                          vdp
+     0000000B  l__INITIALIZED                  
+     0000000B  l__INITIALIZER                  
+     0000002B  _g_BASRVN                          vdp
+     0000002B  _g_ROMVersion                      vdp
+     0000002D  _g_MSXVER                          vdp
+     0000002E  _g_MSXMID                          vdp
+     00000034  _g_CHAR_16                         vdp
+     000000E3  l__HOME                         
+     00000161  l__DATA                         
+     000023FE  l__CODE                         
+     00004000  s__CODE                         
+     000063FE  s__HOME                         
+     000064E1  s__INITIALIZER                  
+     000064E1  s__RODATA                       
+     000064EC  s__GSFINAL                      
+     000064EC  s__GSINIT                       
+     0000C000  s__DATA                         
+     0000C161  s__INITIALIZED                  
+     0000C16C  s__BSEG                         
+     0000C16C  s__BSS                          
+     0000C16C  s__HEAP                         
+     0000F30F  _g_KANJTABLE                       tetris1
+     0000F323  _g_DISKVE                          tetris1
+     0000F325  _g_BREAKV                          tetris1
+     0000F341  _g_RAMAD0                          tetris1
+     0000F342  _g_RAMAD1                          tetris1
+     0000F343  _g_RAMAD2                          tetris1
+     0000F344  _g_RAMAD3                          tetris1
+     0000F348  _g_MASTER                          tetris1
+     0000F37D  _g_BDOS                            tetris1
+ASxxxx Linker V05.50.4-SDLD,  page 2.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0000F380  _g_RDPRIM                          input
+     0000F385  _g_WRPRIM                          input
+     0000F38C  _g_CLPRIM                          input
+     0000F39A  _g_USRTAB                          input
+     0000F3AE  _g_LINL40                          input
+     0000F3AF  _g_LINL32                          input
+     0000F3B0  _g_LINLEN                          input
+     0000F3B1  _g_CRTCNT                          input
+     0000F3B2  _g_CLMLST                          input
+     0000F3B3  _g_TXTNAM                          input
+     0000F3B5  _g_TXTCOL                          input
+     0000F3B7  _g_TXTCGP                          input
+     0000F3B9  _g_TXTATR                          input
+     0000F3BB  _g_TXTPAT                          input
+     0000F3BD  _g_T32NAM                          input
+     0000F3BF  _g_T32COL                          input
+     0000F3C1  _g_T32CGP                          input
+     0000F3C3  _g_T32ATR                          input
+     0000F3C5  _g_T32PAT                          input
+     0000F3C7  _g_GRPNAM                          input
+     0000F3C9  _g_GRPCOL                          input
+     0000F3CB  _g_GRPCGP                          input
+     0000F3CD  _g_GRPATR                          input
+     0000F3CF  _g_GRPPAT                          input
+     0000F3D1  _g_MLTNAM                          input
+     0000F3D3  _g_MLTCOL                          input
+     0000F3D5  _g_MLTCGP                          input
+     0000F3D7  _g_MLTATR                          input
+     0000F3D9  _g_MLTPAT                          input
+     0000F3DB  _g_CLIKSW                          input
+     0000F3DC  _g_CSRY                            input
+     0000F3DD  _g_CSRX                            input
+     0000F3DE  _g_CNSDFG                          input
+     0000F3DF  _g_RG0SAV                          input
+     0000F3E0  _g_RG1SAV                          input
+     0000F3E1  _g_RG2SAV                          input
+     0000F3E2  _g_RG3SAV                          input
+     0000F3E3  _g_RG4SAV                          input
+     0000F3E4  _g_RG5SAV                          input
+     0000F3E5  _g_RG6SAV                          input
+     0000F3E6  _g_RG7SAV                          input
+     0000F3E7  _g_STATFL                          input
+     0000F3E8  _g_TRGFLG                          input
+     0000F3E9  _g_FORCLR                          input
+     0000F3EA  _g_BAKCLR                          input
+     0000F3EB  _g_BDRCLR                          input
+     0000F3EC  _g_MAXUPD                          input
+     0000F3EF  _g_MINUPD                          input
+     0000F3F2  _g_ATRBYT                          input
+     0000F3F3  _g_QUEUES                          input
+     0000F3F5  _g_FRCNEW                          input
+ASxxxx Linker V05.50.4-SDLD,  page 3.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0000F3F6  _g_SCNCNT                          input
+     0000F3F7  _g_REPCNT                          input
+     0000F3F8  _g_PUTPNT                          input
+     0000F3FA  _g_GETPNT                          input
+     0000F3FC  _g_CS120                           input
+     0000F401  _g_CS240                           input
+     0000F406  _g_LOW                             input
+     0000F408  _g_HIGH                            input
+     0000F40A  _g_HEADER                          input
+     0000F40B  _g_ASPCT1                          input
+     0000F40D  _g_ASPCT2                          input
+     0000F87F  _g_FNKSTR                          input
+     0000F92A  _g_CLOC                            input
+     0000F92C  _g_CMASK                           input
+     0000F959  _g_QUETAB                          input
+     0000F971  _g_QUEBAK                          input
+     0000F975  _g_VOICAQ                          input
+     0000F9F5  _g_VOICBQ                          input
+     0000FA75  _g_VOICCQ                          input
+     0000FAF5  _g_DPPAGE                          input
+     0000FAF5  _g_RS2IQ                           input
+     0000FAF6  _g_ACPAGE                          input
+     0000FAF7  _g_AVCSAV                          input
+     0000FAF8  _g_EXBRSA                          input
+     0000FAF9  _g_CHRCNT                          input
+     0000FAFA  _g_ROMA                            input
+     0000FAFC  _g_MODE                            input
+     0000FAFD  _g_NORUSE                          input
+     0000FAFE  _g_XSAVE                           input
+     0000FB00  _g_YSAVE                           input
+     0000FB02  _g_LOGOPR                          input
+     0000FB03  _g_RSTMP                           input
+     0000FB03  _g_TOCNT                           input
+     0000FB04  _g_RSFCB                           input
+     0000FB06  _g_RSIQLN                          input
+     0000FB07  _g_MEXBIh                          input
+     0000FB0C  _g_OLDINT                          input
+     0000FB0C  _g_OLDSTT                          input
+     0000FB16  _g_DEVNUM                          input
+     0000FB17  _g_DATCNT                          input
+     0000FB1A  _g_ERRORS                          input
+     0000FB1B  _g_FLAGS                           input
+     0000FB1C  _g_ESTBLS                          input
+     0000FB1D  _g_COMMSK                          input
+     0000FB1E  _g_LSTCOM                          input
+     0000FB1F  _g_LSTMOD                          input
+     0000FB35  _g_PRSCNT                          input
+     0000FB36  _g_SAVSP                           input
+     0000FB38  _g_VOICEN                          input
+     0000FB39  _g_SAVVOL                          input
+     0000FB3B  _g_MCLLEN                          input
+ASxxxx Linker V05.50.4-SDLD,  page 4.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0000FB3C  _g_MCLPTR                          input
+     0000FB3E  _g_QUEUEN                          input
+     0000FB3F  _g_MUSICF                          input
+     0000FB40  _g_PLYCNT                          input
+     0000FB41  _g_VCBA                            input
+     0000FB66  _g_VCBB                            input
+     0000FB8B  _g_VCBC                            input
+     0000FBB0  _g_ENSTOP                          input
+     0000FBB1  _g_BASROM                          input
+     0000FBB2  _g_LINTTB                          input
+     0000FBCA  _g_FSTPOS                          input
+     0000FBCC  _g_CODSAV                          input
+     0000FBCD  _g_FNKSWI                          input
+     0000FBCE  _g_FNKFLG                          input
+     0000FBD8  _g_ONGSBF                          input
+     0000FBD9  _g_CLIKFL                          input
+     0000FBDA  _g_OLDKEY                          input
+     0000FBE5  _g_NEWKEY                          input
+     0000FBF0  _g_KEYBUF                          input
+     0000FC18  _g_LINWRK                          input
+     0000FC40  _g_PATWRK                          input
+     0000FC48  _g_BOTTOM                          input
+     0000FC4A  _g_HIMEM                           input
+     0000FC4C  _g_TRPTBL                          input
+     0000FC9A  _g_RTYCNT                          input
+     0000FC9B  _g_INTFLG                          input
+     0000FC9C  _g_PADY                            input
+     0000FC9D  _g_PADX                            input
+     0000FC9E  _g_JIFFY                           input
+     0000FCA0  _g_INTVAL                          input
+     0000FCA2  _g_INTCNT                          input
+     0000FCA4  _g_LOWLIM                          input
+     0000FCA5  _g_WINWID                          input
+     0000FCA6  _g_GRPHED                          input
+     0000FCA7  _g_ESCCNT                          input
+     0000FCA8  _g_INSFLG                          input
+     0000FCA9  _g_CSRSW                           input
+     0000FCAA  _g_CSTYLE                          input
+     0000FCAB  _g_CAPST                           input
+     0000FCAC  _g_KANAST                          input
+     0000FCAD  _g_KANAMD                          input
+     0000FCAE  _g_FLBMEM                          input
+     0000FCAF  _g_SCRMOD                          input
+     0000FCB0  _g_OLDSCR                          input
+     0000FCB1  _g_CASPRV                          input
+     0000FCB2  _g_BRDATR                          input
+     0000FCB3  _g_GXPOS                           input
+     0000FCB5  _g_GYPOS                           input
+     0000FCB7  _g_GRPACX                          input
+     0000FCB9  _g_GRPACY                          input
+     0000FCBB  _g_DRWFLG                          input
+ASxxxx Linker V05.50.4-SDLD,  page 5.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+.  .ABS.                            00000000    00000000 =           0. bytes (ABS,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0000FCBC  _g_DRWSCL                          input
+     0000FCBD  _g_DRWANG                          input
+     0000FCC1  _g_EXPTBL                          input
+     0000FCC1  _g_MNROM                           input
+     0000FCC5  _g_SLTTBL                          input
+     0000FCC9  _g_SLTATR                          input
+     0000FD09  _g_SLTWRK                          input
+     0000FD89  _g_PROCNM                          input
+     0000FFE7  _g_RG08SAV                         input
+     0000FFE8  _g_RG09SAV                         input
+     0000FFE9  _g_RG10SAV                         input
+     0000FFEA  _g_RG11SAV                         input
+     0000FFEB  _g_RG12SAV                         input
+     0000FFEC  _g_RG13SAV                         input
+     0000FFED  _g_RG14SAV                         input
+     0000FFEE  _g_RG15SAV                         input
+     0000FFEF  _g_RG16SAV                         input
+     0000FFF0  _g_RG17SAV                         input
+     0000FFF1  _g_RG18SAV                         input
+     0000FFF2  _g_RG19SAV                         input
+     0000FFF3  _g_RG20SAV                         input
+     0000FFF4  _g_RG21SAV                         input
+     0000FFF5  _g_RG22SAV                         input
+     0000FFF6  _g_RG23SAV                         input
+     0000FFF7  _g_MINROM                          input
+     0000FFF8  _g_SVFFF8                          input
+     0000FFFA  _g_RG25SAV                         input
+     0000FFFB  _g_RG26SAV                         input
+     0000FFFC  _g_RG27SAV                         input
+     0000FFFD  _g_SVFFFD                          input
+     0000FFFF  _g_SLTSL                           input
+ASxxxx Linker V05.50.4-SDLD,  page 6.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004000    000023FE =        9214. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     00004000  _g_FirstAddr                       crt0
+     00004000  _g_HeaderAddr                      crt0
+     00004000  crt0_rom_header                    crt0
+     0000401F  crt0_p1_to_p2                      crt0
+     0000403D  crt0_init_globals                  crt0
+     00004063  _g_Font_MGL_Sys1                   tetris1
+     00005D6B  _main                              tetris1
+     00005E5E  _Math_Div10                        math
+     00005E6A  _Math_Div10_16b                    math
+     00005E7E  _Math_Mod10                        math
+     00005E92  _Math_Mod10_16b                    math
+     00005EAB  _Math_Flip                         math
+     00005EBD  _Math_Flip_16b                     math
+     00005EC8  _Math_Negative16                   math
+     00005ECF  _Math_Swap                         math
+     00005ED2  _Math_SignedDiv64                  math
+     00005ED2  _Math_SignedDiv_ASM                math
+     00005ED4  _Math_SignedDiv32                  math
+     00005ED6  _Math_SignedDiv16                  math
+     00005ED8  _Math_SignedDiv8                   math
+     00005EDA  _Math_SignedDiv4                   math
+     00005EDC  _Math_SignedDiv2                   math
+     00005EE1  _Math_SetRandomSeed8               math
+     00005EE9  _Math_GetRandom8                   math
+     00005EF9  _Math_SetRandomSeed16              math
+     00005F08  _Math_GetRandom16                  math
+     00005F1D  __divuchar                         divunsigned
+     00005F1F  __divu8                            divunsigned
+     00005F22  __divu16                           divunsigned
+     00005F22  __divuint                          divunsigned
+     00005F51  _VDP_SetModeFlag                   vdp
+     00005F7A  _VDP_SetModeGraphic2               vdp
+     00005F91  _VDP_ClearVRAM                     vdp
+     00005F9D  _VDP_WriteVRAM_16K                 vdp
+     00005FC6  _VDP_FillVRAM_16K                  vdp
+     00005FE5  _VDP_ReadVRAM_16K                  vdp
+     0000600D  _VDP_Peek_16K                      vdp
+     0000601B  _VDP_Poke_16K                      vdp
+     0000602D  _VDP_Initialize                    vdp
+     0000603E  _VDP_SetMode                       vdp
+     0000606D  _VDP_GetVersion                    vdp
+     000060BC  _VDP_RegWrite                      vdp
+     000060C8  _VDP_RegWriteBak                   vdp
+     000060DB  _VDP_RegWriteBakMask               vdp
+     000060FE  _VDP_ReadDefaultStatus             vdp
+     00006101  _VDP_SetLayoutTable                vdp
+     00006111  _VDP_SetColorTable                 vdp
+     00006128  _VDP_SetPatternTable               vdp
+     00006143  _VDP_LoadPattern_GM2               vdp
+     0000619F  _VDP_LoadColor_GM2                 vdp
+ASxxxx Linker V05.50.4-SDLD,  page 7.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_CODE                               00004000    000023FE =        9214. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     000061FB  _VDP_WriteLayout_GM2               vdp
+     0000625C  _VDP_FillLayout_GM2                vdp
+     0000629F  _Joystick_Read                     input
+     000062B0  _Keyboard_Read                     input
+     000062BB  _PSG_Initialize                    psg
+     000062BC  _PSG_SetRegister                   psg
+     000062C2  _PSG_GetRegister                   psg
+     000062C7  _PSG_SetTone                       psg
+     000062D6  _PSG_SetNoise                      psg
+     000062DF  _PSG_SetMixer                      psg
+     000062F1  _PSG_SetVolume                     psg
+     000062F9  _PSG_SetEnvelope                   psg
+     00006308  _PSG_SetShape                      psg
+     00006311  _PSG_EnableTone                    psg
+     0000632E  _PSG_EnableNoise                   psg
+     0000634B  _PSG_EnableEnvelope                psg
+     0000635C  _PSG_GetTone                       psg
+     00006369  _PSG_GetEnvelope                   psg
+     00006376  _PSG_Mute                          psg
+     00006393  __moduchar                         modunsigned
+     0000639A  __moduint                          modunsigned
+     0000639F  __modschar                         modsigned
+     000063A7  __modsint                          modsigned
+     000063AD  __divschar                         divsigned
+     000063AF  __div8                             divsigned
+     000063B3  __div_signexte                     divsigned
+     000063B7  __div16                            divsigned
+     000063B7  __divsint                          divsigned
+     000063DD  __get_remainder                    divsigned
+     000063E7  __mulint                           mul
+     000063E9  __mul16                            mul
+ASxxxx Linker V05.50.4-SDLD,  page 8.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_HOME                               000063FE    000000E3 =         227. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     000063FE  __mullong                          _mullong
+
+ASxxxx Linker V05.50.4-SDLD,  page 9.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZER                        000064E1    0000000B =          11. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+ASxxxx Linker V05.50.4-SDLD,  page 10.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_GSFINAL                            000064EC    00000000 =           0. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     000064EC  _g_LastAddr                        crt0
+
+ASxxxx Linker V05.50.4-SDLD,  page 11.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_DATA                               0000C000    00000161 =         353. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0000C000  _g_HeapStartAddress                crt0
+     0000C002  _g_ROMSlotID                       crt0
+     0000C13D  _g_VDP_REGSAV                      vdp
+     0000C159  _g_VDP_Data                        vdp
+     0000C15B  _g_ScreenLayoutLow                 vdp
+     0000C15D  _g_ScreenColorLow                  vdp
+     0000C15F  _g_ScreenPatternLow                vdp
+
+ASxxxx Linker V05.50.4-SDLD,  page 12.
+Hexadecimal  [32-Bits]
+
+Area                                    Addr        Size        Decimal Bytes (Attributes)
+--------------------------------        ----        ----        ------- ----- ------------
+_INITIALIZED                        0000C161    0000000B =          11. bytes (REL,CON)
+
+         Value  Global                             Global Defined In Module
+         -----  --------------------------------   ------------------------
+     0000C167  _g_RandomSeed8                     math
+     0000C169  _g_RandomSeed16                    math
+     0000C16B  _g_VDPInitilized                   vdp
+ASxxxx Linker V05.50.4-SDLD,  page 13.
+
+Files Linked                              [ module(s) ]
+
+C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/crt0_rom32.rel
+                                          [ crt0 ]
+C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/tetris1.rel
+                                          [ tetris1 ]
+
+
+Libraries Linked                          [ object file ]
+
+C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/msxgl.lib
+                                          [ math.rel ]
+C:\Users\mpsantos\Desktop\msxgl\tools/sdcc/lib/z80/z80.lib
+                                          [ divunsigned.rel ]
+C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/msxgl.lib
+                                          [ vdp.rel ]
+C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/msxgl.lib
+                                          [ input.rel ]
+C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/out/msxgl.lib
+                                          [ psg.rel ]
+C:\Users\mpsantos\Desktop\msxgl\tools/sdcc/lib/z80/z80.lib
+                                          [ modunsigned.rel ]
+C:\Users\mpsantos\Desktop\msxgl\tools/sdcc/lib/z80/z80.lib
+                                          [ modsigned.rel ]
+C:\Users\mpsantos\Desktop\msxgl\tools/sdcc/lib/z80/z80.lib
+                                          [ _mullong.rel ]
+C:\Users\mpsantos\Desktop\msxgl\tools/sdcc/lib/z80/z80.lib
+                                          [ divsigned.rel ]
+C:\Users\mpsantos\Desktop\msxgl\tools/sdcc/lib/z80/z80.lib
+                                          [ mul.rel ]
+
+ASxxxx Linker V05.50.4-SDLD,  page 14.
+
+User Base Address Definitions
+
+_CODE = 0x4000
+_DATA = 0xc000
+
+
