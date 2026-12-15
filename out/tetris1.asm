@@ -2073,7 +2073,7 @@ _Icon_Make:
 	add	a, a
 	add	a, a
 	ld	-4 (ix), a
-	set	2, a
+	set	0, a
 	ld	l, -6 (ix)
 	ld	h, -5 (ix)
 	ld	(hl), a
@@ -2312,7 +2312,7 @@ _Icon_Make:
 	add	a, a
 	add	a, a
 	add	a, a
-	or	a, #0x04
+	or	a, #0x01
 	ld	c, a
 	ld	(de), a
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:356: col[8 + py] = col[py];
@@ -2489,7 +2489,7 @@ _Gfx_Init:
 	ld	hl, #0
 	add	hl, sp
 	add	hl, de
-	ld	(hl), #0x54
+	ld	(hl), #0x51
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:385: for (j = 0; j < 8; j++)
 	inc	c
 	ld	a, c
@@ -2551,7 +2551,7 @@ _Gfx_Init:
 	ld	hl, #0
 	add	hl, sp
 	add	hl, de
-	ld	(hl), #0x44
+	ld	(hl), #0x11
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:396: for (j = 0; j < 8; j++)
 	inc	c
 	ld	a, c
@@ -2617,7 +2617,7 @@ _Gfx_Init:
 	add	a, a
 	add	a, a
 	add	a, a
-	set	2, a
+	set	0, a
 	ld	l, -6 (ix)
 	ld	h, -5 (ix)
 	ld	(hl), a
@@ -3700,7 +3700,7 @@ _Stat_Draw:
 ; Function Hud
 ; ---------------------------------
 _Hud:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:659: Text(LEFT_X, 2, "PONTOS", F_CYAN);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:659: Text(LEFT_X, 2, "POINTS", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -3709,7 +3709,7 @@ _Hud:
 	ld	l, #0x02
 	ld	a, #0x01
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:660: Text(LEFT_X, 5, "RECORDE", F_CYAN);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:660: Text(LEFT_X, 5, "RECORD", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -3729,7 +3729,7 @@ _Hud:
 	ld	l, #0x06
 	ld	a, #0x01
 	call	_Num
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:662: Text(LEFT_X, 8, "NIVEL", F_CYAN);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:662: Text(LEFT_X, 8, "LEVEL", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -3738,7 +3738,7 @@ _Hud:
 	ld	l, #0x08
 	ld	a, #0x01
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:663: Text(LEFT_X, 11, "LINHAS", F_CYAN);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:663: Text(LEFT_X, 11, "LINES", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -3747,7 +3747,7 @@ _Hud:
 	ld	l, #0x0b
 	ld	a, #0x01
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:664: Text(RIGHT_X, 2, "PROXIMA", F_CYAN);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:664: Text(RIGHT_X, 2, "NEXT", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -3758,7 +3758,7 @@ _Hud:
 	call	_Text
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:665: Preview_Box();
 	call	_Preview_Box
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:666: Text(RIGHT_X, 9, "F1 PAUSA", F_CYAN);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:666: Text(RIGHT_X, 9, "F1 PAUSE", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -3767,7 +3767,7 @@ _Hud:
 	ld	l, #0x09
 	ld	a, #0x17
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:667: Text(RIGHT_X, 10, "M MUSICA", F_CYAN);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:667: Text(RIGHT_X, 10, "M MUSIC", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -3776,7 +3776,7 @@ _Hud:
 	ld	l, #0x0a
 	ld	a, #0x17
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:668: Text(RIGHT_X, 11, "ESC SAI", F_CYAN);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:668: Text(RIGHT_X, 11, "ESC QUIT", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -3795,28 +3795,28 @@ _Hud:
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:673: }
 	jp	_Music_Name
 ___str_3:
-	.ascii "PONTOS"
+	.ascii "POINTS"
 	.db 0x00
 ___str_4:
-	.ascii "RECORDE"
+	.ascii "RECORD"
 	.db 0x00
 ___str_5:
-	.ascii "NIVEL"
+	.ascii "LEVEL"
 	.db 0x00
 ___str_6:
-	.ascii "LINHAS"
+	.ascii "LINES"
 	.db 0x00
 ___str_7:
-	.ascii "PROXIMA"
+	.ascii "NEXT"
 	.db 0x00
 ___str_8:
-	.ascii "F1 PAUSA"
+	.ascii "F1 PAUSE"
 	.db 0x00
 ___str_9:
-	.ascii "M MUSICA"
+	.ascii "M MUSIC"
 	.db 0x00
 ___str_10:
-	.ascii "ESC SAI"
+	.ascii "ESC QUIT"
 	.db 0x00
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:675: static u8 NextRand(void)
 ;	---------------------------------
@@ -5157,14 +5157,14 @@ _GoOver:
 	push	bc
 	ld	a, #0x07
 	call	_Well_Band
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1011: WellText(8, "FIM DE", F_WHITE);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1011: WellText(8, "END OF", F_WHITE);
 	xor	a, a
 	push	af
 	inc	sp
 	ld	de, #___str_18
 	ld	a, #0x08
 	call	_WellText
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1012: WellText(9, "JOGO", F_WHITE);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1012: WellText(9, "GAME", F_WHITE);
 	xor	a, a
 	push	af
 	inc	sp
@@ -5176,14 +5176,14 @@ _GoOver:
 	ld	a, c
 	or	a, a
 	jr	z, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1015: WellText(11, "NOVO", F_YELLOW);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1015: WellText(11, "NEW", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
 	ld	de, #___str_20
 	ld	a, #0x0b
 	call	_WellText
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1016: WellText(12, "RECORDE", F_YELLOW);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1016: WellText(12, "RECORD", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
@@ -5200,7 +5200,7 @@ _GoOver:
 	ld	l, #0x17
 	xor	a, a
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1019: TextC(0, 32, FOOT_Y, "ESPACO SEGUE", F_WHITE);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1019: TextC(0, 32, FOOT_Y, "SPACE CONTINUES", F_WHITE);
 	xor	a, a
 	push	af
 	inc	sp
@@ -5218,19 +5218,19 @@ _GoOver:
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1021: }
 	ret
 ___str_18:
-	.ascii "FIM DE"
+	.ascii "END OF"
 	.db 0x00
 ___str_19:
-	.ascii "JOGO"
+	.ascii "GAME"
 	.db 0x00
 ___str_20:
-	.ascii "NOVO"
+	.ascii "NEW"
 	.db 0x00
 ___str_21:
-	.ascii "RECORDE"
+	.ascii "RECORD"
 	.db 0x00
 ___str_22:
-	.ascii "ESPACO SEGUE"
+	.ascii "SPACE CONTINUES"
 	.db 0x00
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1026: static void Input_Read(void)
 ;	---------------------------------
@@ -5738,7 +5738,7 @@ _Pause_Toggle:
 	ld	l, #0x03
 	ld	a, #0x08
 	call	_Well_Band
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1093: WellText(9, "PAUSA", F_YELLOW);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1093: WellText(9, "PAUSE", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
@@ -5770,7 +5770,7 @@ _Pause_Toggle:
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1108: }
 	jp	_DrawActive
 ___str_23:
-	.ascii "PAUSA"
+	.ascii "PAUSE"
 	.db 0x00
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1110: static void Play_Keys(void)
 ;	---------------------------------
@@ -5860,7 +5860,7 @@ _Title_Frame:
 	call	_Fill
 	jp	00112$
 00109$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1144: Text(16, 16, "ESPACO", F_YELLOW);
+;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1144: Text(16, 16, "SPACE", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
@@ -5884,7 +5884,7 @@ _Title_Frame:
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1148: }
 	ret
 ___str_24:
-	.ascii "ESPACO"
+	.ascii "SPACE"
 	.db 0x00
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1150: static void Play_Frame(void)
 ;	---------------------------------
@@ -5994,7 +5994,7 @@ _main::
 	ld	a, #0x01
 	call	_VDP_RegWriteBakMask
 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:724: inline void VDP_SetColor(u8 color) { VDP_RegWrite(7, color); }
-	ld	l, #0x04
+	ld	l, #0x01
 	ld	a, #0x07
 	call	_VDP_RegWrite
 ;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1192: VDP_ClearVRAM();

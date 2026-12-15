@@ -36,8 +36,8 @@
 #define C_GRAY		14
 #define C_WHITE		15
 
-#define C_PAGE		C_DBLUE
-
+//#define C_PAGE		C_DBLUE
+#define C_PAGE		C_BLACK
 // Tiles. 1 a 7 sao os blocos das pecas (o mesmo numero guardado no poco).
 #define T_FRAME		8
 #define T_FLASH		9
@@ -656,16 +656,16 @@ static void Stat_Draw(void)
 
 static void Hud(void)
 {
-	Text(LEFT_X, 2, "PONTOS", F_CYAN);
-	Text(LEFT_X, 5, "RECORDE", F_CYAN);
+	Text(LEFT_X, 2, "POINTS", F_CYAN);
+	Text(LEFT_X, 5, "RECORD", F_CYAN);
 	Num(LEFT_X, 6, g_Hi, 8);
-	Text(LEFT_X, 8, "NIVEL", F_CYAN);
-	Text(LEFT_X, 11, "LINHAS", F_CYAN);
-	Text(RIGHT_X, 2, "PROXIMA", F_CYAN);
+	Text(LEFT_X, 8, "LEVEL", F_CYAN);
+	Text(LEFT_X, 11, "LINES", F_CYAN);
+	Text(RIGHT_X, 2, "NEXT", F_CYAN);
 	Preview_Box();
-	Text(RIGHT_X, 9, "F1 PAUSA", F_CYAN);
-	Text(RIGHT_X, 10, "M MUSICA", F_CYAN);
-	Text(RIGHT_X, 11, "ESC SAI", F_CYAN);
+	Text(RIGHT_X, 9, "F1 PAUSE", F_CYAN);
+	Text(RIGHT_X, 10, "M MUSIC", F_CYAN);
+	Text(RIGHT_X, 11, "ESC QUIT", F_CYAN);
 	Stat_Draw();
 	Hud_Figures();
 	Preview();
@@ -1008,15 +1008,15 @@ static void GoOver(void)
 		Num(LEFT_X, 6, g_Hi, 8);
 	}
 	Well_Band(7, record ? 7 : 4);
-	WellText(8, "FIM DE", F_WHITE);
-	WellText(9, "JOGO", F_WHITE);
+	WellText(8, "END OF", F_WHITE);
+	WellText(9, "GAME", F_WHITE);
 	if (record)
 	{
-		WellText(11, "NOVO", F_YELLOW);
-		WellText(12, "RECORDE", F_YELLOW);
+		WellText(11, "NEW", F_YELLOW);
+		WellText(12, "RECORD", F_YELLOW);
 	}
 	Fill(0, FOOT_Y, 32, 1, T_BLANK);
-	TextC(0, 32, FOOT_Y, "ESPACO SEGUE", F_WHITE);
+	TextC(0, 32, FOOT_Y, "SPACE CONTINUES", F_WHITE);
 	g_State = ST_OVER;
 }
 
@@ -1090,7 +1090,7 @@ static void Pause_Toggle(void)
 		// O poco some durante a pausa
 		Fill(WELL_X, WELL_Y, 10, 20, T_WELL);
 		Well_Band(8, 3);
-		WellText(9, "PAUSA", F_YELLOW);
+		WellText(9, "PAUSE", F_YELLOW);
 	}
 	else
 	{
@@ -1141,7 +1141,7 @@ static void Title_Frame(void)
 		if (g_Tick & 32)
 			Fill(16, 16, 6, 1, T_BLANK);
 		else
-			Text(16, 16, "ESPACO", F_YELLOW);
+			Text(16, 16, "SPACE", F_YELLOW);
 	}
 	if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet)
 		GoPlay();
