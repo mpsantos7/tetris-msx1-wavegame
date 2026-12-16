@@ -77,7 +77,7 @@ NOTAS TECNICAS
     e VDP_LoadColor_GM2). Durante o jogo so a tabela de nomes (0x1800) muda.
   - Tiles: 1 a 7 blocos das pecas (o numero guardado no poco), 8 moldura,
     9 flash de linha, 10 a 15 caixa da proxima peca, 16 fundo do poco,
-    0x20 espaco, 0xE0 a 0xED miniaturas da estatistica.
+    17 e 18 blocos extras da abertura, 19 olho da caveira, 0x20 espaco, 0xE0 a 0xED miniaturas da estatistica.
   - Blocos: linha de cima clara, coluna direita e linha de baixo escuras
     (cada linha de 8 pixels tem suas 2 cores).
   - Fonte: font_mgl_sys1.h do MSXgl (0x21 a 0x5F), carregada 3 vezes com
@@ -87,3 +87,7 @@ NOTAS TECNICAS
   - O registrador 7 do PSG e gravado direto (funcao Mixer), com porta B
     saida e porta A entrada.
   - Sem o modulo print do MSXgl: o texto e escrito direto na tabela de nomes.
+  - Guia de manutencao (estados, video, coordenadas, receitas) no topo
+    de tetris1.c.
+  - RAM: as variaveis ficam em C000h (ForceRamAddr em project_config.js),
+    cerca de 1,4 KB. Roda em MSX1 de 16 KB de RAM; a pilha fica no HIMEM.

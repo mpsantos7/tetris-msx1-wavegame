@@ -7,6 +7,9 @@ LibModules = [ "system", "bios", "vdp", "input", "memory", "psg", "math" ];
 
 Machine = "1";
 Target = "ROM_16K";
+// Variaveis em C000h (pagina 3): unica RAM de um MSX1 de 16 KB.
+// O padrao do ROM_16K e 8000h, que so existe com 32 KB ou mais.
+ForceRamAddr = 0xC000;
 CheckVersion = true;
 AppSignature = false;
 Verbose = true;

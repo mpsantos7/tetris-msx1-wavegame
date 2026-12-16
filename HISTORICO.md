@@ -46,3 +46,69 @@ Sessão de 15/12/2026 com o Claude Code. Os pedidos estão como foram escritos.
 > EStá perfeito. Apenas deixe a boca totalmente amarela, acho que basta trocar a peça azul com uma amarela do queixo.
 
 - **Cores trocadas no rosto:** o J da boca chega amarelo (cor do L) e o L do lado direito do queixo chega azul (cor do J). Os formatos não mudam; a tabela `g_Fly` ganhou a cor de cada peça no rosto.
+
+## 6. Rosto severo
+
+> Já fiz o commit, então podemos tentar outras combinações. Seria possível fazer um rosto mais dramático ? Algo que lembre um rosto másculo e severo ?
+
+- **Rosto severo (12x12):** cabeça quadrada com cabelo reto e mandíbula quadrada em pedra cinza (cor da moldura do poço), sobrancelhas vermelhas em V (uma Z e uma S), olhos brancos quadrados (peças O, cor do flash de linha), nariz em T e boca reta.
+- **Ilusão maior:** 9 das 16 peças trocam de formato no voo (o rosto pede O, Z e muitos I, que o título não tem).
+- **Escolha do rosto:** `#define FLY_FACE` em `tetris1.c` (0 = sorridente, 1 = severo). O sorridente continua no código.
+
+## 7. Moai (desenho do usuário)
+
+> Ok, eu fiz um desenho em caracteres em rosto_moau_exp1.txt. Repare que há espaços vazios para os olhos e a boca. O olho direito não tem borda, dando a impressão que está um pouco de lado. A arte que eu me baseie também está na pasta: moau_penta.png
+
+> Você pode passar por esse limite talvez, deixando espaços vazios, usando mais o fundo, mas é só uma sugestão, ou reduzir o tamanho
+
+- **Primeira tentativa (descartada):** esvaziada em 15 colunas, ficou larga demais.
+
+> A sua versão ficou muito larga
+
+- **Causa:** o desenho foi feito em caracteres de texto, que são cerca de 2:1 (mais altos que largos); o bloco na tela é quase quadrado. As colunas foram juntadas de duas em duas: 8x13 blocos, rosto cheio, 80 blocos = 20 peças. Versão usada em `rosto_moau_exp1_8col.txt`.
+- **Ajustes para fechar em tetraminós:** sobrancelha de 8 blocos de ponta a ponta; cabelo com 5 + 7 blocos; orelha começa na linha abaixo dos olhos; canto esquerdo do queixo arredondado.
+- **Animação:** as 16 peças do título descem e 4 sobem de baixo da tela.
+- **Cores (da arte):** orelha e lado esquerdo azul (cor da peça J), lado direito amarelo (cor da O), cabelo claro, sobrancelha azul-marinho, metade esquerda do rosto cinza e metade direita cinza claro. Cinza claro e marinho são blocos novos (tiles 17 e 18). O encaixe foi escolhido entre milhares para respeitar esse mapa de cores.
+- **Escolha do rosto:** `FLY_FACE 2` (0 = sorridente, 1 = severo).
+
+## 8. Caveira (ROSTO3)
+
+> Não está muito bom, tente o ROSTO3 do arquivo rosto_moau.exp1.txt. Ele mais se assemelha a uma caveira e o certo é o lado mais sombreado (cores mais escuras) ficar a direita. Ele também é menor, então deve dar menos problema
+
+- **Adaptação:** o ROSTO3 tem 13x8 caracteres de texto; bloco a bloco ficaria achatado, e juntando colunas ficaria minúsculo (7x8). Foi refeito à mão em 11x11 blocos (`rosto3_caveira_11x11.txt`), mantendo os traços: olho esquerdo fechado pela borda, direito aberto, ponte e buraco do nariz deslocados para a direita, mandíbula.
+- **Peças:** 88 blocos = 22 peças; 16 descem do título e 6 sobem de baixo.
+- **Cores (luz da esquerda):** borda esquerda amarela, rosto claro, centro cinza, borda direita azul (sombra), sobrancelhas marinho.
+- **Escolha do rosto:** `FLY_FACE 3`.
+
+## 9. Caveira pequena (ROSTO4)
+
+> os olhos devem ser uma linha só.  Tente o rosto 4, que é menor e mais simplificada do rosto3.
+
+- **Desenho:** ROSTO4 usado bloco a bloco (10x8), olhos numa linha só. Foram acrescentados 2 blocos nas pontas da linha de cima do crânio para fechar 64 blocos = exatamente as 16 peças do título (nenhuma vem de baixo). Versão usada em `rosto4_caveira_10x8.txt`.
+- **Cores:** as da caveira anterior (luz da esquerda, sombra azul à direita, sobrancelhas marinho).
+- **Escolha do rosto:** `FLY_FACE 4`.
+
+## 10. Olho vermelho da caveira
+
+> O olho deve ser um único bloquinho, não um tetramino.
+
+- **Olho:** um único bloco (tile 19, mesmo desenho dos blocos das peças), na órbita esquerda (coluna 14, linha 12), aceso quando o rosto termina de montar.
+- **Cintilar:** a cor do bloco alterna entre vermelho escuro, vermelho e vermelho claro, com um apagão de vez em quando (como brasa). Só a tabela de cores do tile muda, um passo a cada 2 quadros.
+
+> Faça um pequeno fading até apagar o olho vermelho, mas 1 segundo no máximo até completamente apagado e 0,2 segundos de pausa com ele escuro.
+
+- **Apagar:** depois de cintilar, o olho passa por vermelho claro, vermelho e vermelho escuro (5 passos cada, 0,5 s a 60 Hz) e fica escuro por 6 passos (0,2 s) antes do jogo começar. O cintilar continua com a mesma duração; o fade e a pausa somam 0,7 s à abertura.
+
+## 11. Documentação do código
+
+> Documente também o source do projeto de forma didática para facilitar manutenção.
+
+- **Guia no topo de `tetris1.c`:** mapa das seções, o laço de quadros, estados e transições, como o screen 2 desenha (tabelas de nomes, padrões e cores), coordenadas do poço e das peças, receitas (trocar rosto, cores, criar tile, estado ou texto) e cuidados (RAM não zerada, ROM de 16 KB).
+- **No resto do arquivo:** cada variável global e cada função ganharam um comentário dizendo para que servem; as tabelas `g_Fly`, `g_Shape`, `g_Ease` e a animação explicam os formatos e o ponto fixo. Nenhuma linha de código mudou.
+
+## 12. MSX1 de 16 KB de RAM
+
+> Esse jogo funcionaria em um msx 1 de 16 kbytes de ram ?
+
+- **Problema:** o alvo ROM_16K do MSXgl põe as variáveis em 8000h. Num MSX1 de 16 KB a RAM existe só de C000h a FFFFh, então as variáveis cairiam onde não há memória.
+- **Correção:** `ForceRamAddr = 0xC000` em `project_config.js`. As variáveis ocupam cerca de 1,4 KB (C000h a C55Fh) e a pilha fica no HIMEM (F380h sem disco), com folga.
