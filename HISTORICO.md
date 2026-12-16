@@ -29,3 +29,20 @@ Sessão de 15/12/2026 com o Claude Code. Os pedidos estão como foram escritos.
 > Já que está sobrando tanto espaço, pode mudar o target para 16k
 
 - **Resultado:** o alvo passou para `ROM_16K` (página 1, 4000h a 7FFFh; Pico+ / PicoVerse: PLA-16). O código ocupa cerca de 9,4 KB.
+
+## 4. Logotipo de tetraminós e rosto sorridente
+
+> O jogo está funcional e testado no hardware reaal. Eu gostaria a possibilidade de fazer um efeito visual com o título em blocos do Tetris na tela inicial.  A primeira coisa que eu gostaria de saber é se o título TETRIS pode ser escrito com Tetraminos.  Caso positivo, eu gostaria que eles se movessem para formar uma rosto sorridente quando o jogador inicia o jogo.  Se ficar difícil, não precisa ser um movimentação rigorosa e real, basta dar a ilusão de que é.
+
+> Inicialmente não precisa ser muito exato.  Eu avalio e te retroalimento com a minha avaliação.
+
+- **Logotipo:** TETRIS com letras de 6 linhas, cada uma montada só com tetraminós (16 peças, 64 blocos): T = T+I, E = L+J+J, R = I+L+L+S, I = J+J, S = L+J+L. Com traço de 1 bloco, a letra T só fecha com altura 6 (topo T + haste I).
+- **Animação:** ao apertar ESPAÇO as 16 peças saem uma a uma, voam em linha reta suavizada girando e montam um rosto de 12x14 blocos (olhos são as duas peças T). Um bipe a cada peça que encaixa; o rosto fica ~2 s e o jogo começa. ESPAÇO de novo pula a animação.
+- **Ilusão:** o rosto pede 4 peças I e nenhuma S; a S do R vira I no meio do voo. Uma busca por computador não achou rosto simétrico com exatamente as mesmas peças.
+- **Tela de abertura:** os textos desceram uma linha por causa do logotipo mais alto.
+
+## 5. Boca amarela
+
+> EStá perfeito. Apenas deixe a boca totalmente amarela, acho que basta trocar a peça azul com uma amarela do queixo.
+
+- **Cores trocadas no rosto:** o J da boca chega amarelo (cor do L) e o L do lado direito do queixo chega azul (cor do J). Os formatos não mudam; a tabela `g_Fly` ganhou a cor de cada peça no rosto.

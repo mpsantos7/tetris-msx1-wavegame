@@ -73,6 +73,7 @@
 #define FOOT_Y		23
 
 #define ST_TITLE	0
+#define ST_FLY		1
 #define ST_PLAY		2
 #define ST_CLEAR	3
 #define ST_OVER		4
@@ -117,14 +118,53 @@ static const u8 g_FontCol[3][2] =
 	{ C_LYELLOW, C_DYELLOW },
 };
 
-// Logotipo da abertura: letras 3x5 feitas de blocos
-static const u8 g_Logo[5][23] =
+// Logotipo da abertura: TETRIS em letras de 6 linhas, cada letra montada
+// so com tetraminos (16 pecas). Ao comecar o jogo as mesmas pecas voam e
+// montam um rosto sorridente (12x14, colunas 10 a 21, linhas 5 a 18).
+// Por peca: tipo no logo, tipo no rosto, cor no rosto (tipo cuja cor usa),
+// x y giro no logo, x y giro no rosto.
+// x y e a origem da caixa 4x4 de g_Shape. Tipos: 0 I, 1 O, 2 T, 3 S, 4 Z, 5 J, 6 L.
+// O rosto pede 4 I e nenhuma S: a S do R vira I no meio do voo.
+// A boca fica toda amarela: o J da boca usa a cor do L e o L do queixo a do J.
+typedef struct
 {
-	{ 5,5,5,0, 7,7,7,0, 2,2,2,0, 4,4,0,0, 1,1,1,0, 0,3,3 },
-	{ 0,5,0,0, 7,0,0,0, 0,2,0,0, 4,0,4,0, 0,1,0,0, 3,0,0 },
-	{ 0,5,0,0, 7,7,0,0, 0,2,0,0, 4,4,0,0, 0,1,0,0, 0,3,0 },
-	{ 0,5,0,0, 7,0,0,0, 0,2,0,0, 4,0,4,0, 0,1,0,0, 0,0,3 },
-	{ 0,5,0,0, 7,7,7,0, 0,2,0,0, 4,0,4,0, 1,1,1,0, 3,3,0 },
+	u8 k0, k1, c1;
+	u8 sx, sy, sr;
+	u8 tx, ty, tr;
+} Fly;
+
+// A animacao anda um passo a cada 2 quadros (30 passos/s a 60 Hz).
+#define FLY_N		16
+#define FLY_GAP		3	// passos entre a partida de uma peca e a seguinte
+#define FLY_LEN		32	// passos de voo de cada peca (fixo: g_Ease tem 33 valores)
+#define FLY_HOLD	45	// passos com o rosto pronto antes do jogo
+#define FLY_ROWS	20	// linhas da tela (0 a 19) redesenhadas pela animacao
+
+static const Fly g_Fly[FLY_N] =
+{
+	{ 0,0,0,  3, 3,1,  8,10,1 },	// T: haste
+	{ 2,2,2,  4, 0,2, 12,10,0 },	// T: topo (olho)
+	{ 6,6,6,  8, 0,2, 10,14,3 },	// E
+	{ 5,5,5,  8, 3,0, 10, 7,3 },	// E
+	{ 5,5,5,  8, 5,0, 12,16,0 },	// E
+	{ 0,0,0, 11, 3,1, 14, 4,0 },	// T: haste
+	{ 2,2,2, 12, 0,2, 17,10,0 },	// T: topo (olho)
+	{ 0,0,0, 14, 3,1, 14,17,0 },	// R: haste
+	{ 6,6,6, 16, 0,2, 12, 5,2 },	// R
+	{ 6,6,6, 17, 2,0, 16,13,0 },	// R
+	{ 3,0,0, 17, 4,1, 19,10,1 },	// R: perna S, vira I
+	{ 5,5,5, 21, 1,1, 17, 5,2 },	// I
+	{ 5,5,6, 21, 4,3, 13,13,0 },	// I (vira a boca: amarela)
+	{ 6,6,6, 25, 0,2, 19, 7,1 },	// S
+	{ 5,5,5, 25, 3,0, 19,14,1 },	// S
+	{ 6,6,5, 25, 5,0, 17,16,0 },	// S (vira o queixo: azul)
+};
+
+// Suavizacao do voo (smoothstep de 0 a FLY_LEN)
+static const u8 g_Ease[FLY_LEN + 1] =
+{
+	0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 15, 16,
+	17, 19, 20, 22, 23, 25, 26, 27, 28, 29, 30, 31, 31, 32, 32, 32
 };
 
 //-----------------------------------------------------------------------------
@@ -218,6 +258,11 @@ static u16 g_Stat[7];
 static u32 g_Score;
 static u32 g_Hi;
 static u8 g_Buf[32];
+static u8 g_Scr[32 * (FLY_ROWS + 4)];	// copia das linhas de cima da tela para a animacao, com folga
+static u8 g_FlyT;
+// Deslocamento de cada bloco dentro de g_Scr (y * 32 + x), por peca e giro.
+// Montado de g_Shape em Gfx_Init.
+static u8 g_ShapeOff[7][4][4];
 
 static u8 g_HoldLeft, g_HoldRight, g_HoldDown;
 static u8 g_EdgeLeft, g_EdgeRight, g_EdgeDown, g_EdgeRot, g_EdgeRotL, g_EdgeSpace, g_EdgeJoy;
@@ -412,6 +457,19 @@ static void Gfx_Init(void)
 	// Miniaturas da estatistica
 	for (i = 0; i < 7; i++)
 		Icon_Make(i);
+
+	// Deslocamentos dos blocos para a animacao da abertura
+	for (i = 0; i < 7; i++)
+	{
+		for (j = 0; j < 4; j++)
+		{
+			const u8* s = g_Shape[i][j];
+			u8 b;
+
+			for (b = 0; b < 4; b++)
+				g_ShapeOff[i][j][b] = (u8)((s[b * 2 + 1] << 5) + s[b * 2]);
+		}
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -912,18 +970,112 @@ static void Fall(void)
 //-----------------------------------------------------------------------------
 // Telas
 
-static void Logo(u8 x0, u8 y0)
+static void Logo(void)
 {
-	u8 x, y;
+	u8 i, j;
+	const Fly* f = g_Fly;
 
-	for (y = 0; y < 5; y++)
+	for (i = 0; i < FLY_N; i++, f++)
 	{
-		for (x = 0; x < 23; x++)
+		const u8* s = g_Shape[f->k0][f->sr];
+
+		for (j = 0; j < 4; j++)
+			Put((u8)(f->sx + s[j * 2]), (u8)(f->sy + s[j * 2 + 1]), (u8)(f->k0 + 1));
+	}
+}
+
+// Peca k no giro r com a caixa em x,y, na cor do tipo c, gravada na copia g_Scr. As linhas de
+// folga no fim de g_Scr absorvem blocos que passem da linha 19 no voo.
+static void Fly_Put(u8 k, u8 c, u8 r, u8 x, u8 y)
+{
+	u8* p = g_Scr + ((u16)y << 5) + x;
+	const u8* o = g_ShapeOff[k][r];
+	u8 id = (u8)(c + 1);
+
+	p[o[0]] = id;
+	p[o[1]] = id;
+	p[o[2]] = id;
+	p[o[3]] = id;
+}
+
+// Peca em voo: posicao em 1/32 de casa, passo por degrau de g_Ease,
+// acumulado do giro e giros por voo (o que falta e mais uma volta inteira).
+typedef struct
+{
+	u16 x, y;
+	i8 dx, dy;
+	u8 r, turns;
+} FlyPos;
+
+static FlyPos g_FlyP[FLY_N];
+
+static void Fly_Init(void)
+{
+	u8 i;
+	const Fly* f = g_Fly;
+	FlyPos* p = g_FlyP;
+
+	for (i = 0; i < FLY_N; i++, f++, p++)
+	{
+		p->x = (u16)f->sx << 5;
+		p->y = (u16)f->sy << 5;
+		p->dx = (i8)(f->tx - f->sx);
+		p->dy = (i8)(f->ty - f->sy);
+		p->r = 0;
+		p->turns = (u8)(((f->tr - f->sr) & 3) + 4);
+	}
+}
+
+// Avanca e desenha as 16 pecas no passo g_FlyT. As paradas (antes de sair
+// ou ja no rosto) sao desenhadas primeiro e as que voam ficam por cima.
+static void Fly_Draw(void)
+{
+	u8 i, t, n = 0;
+	u8 start = 0;
+	u8 fly[FLY_N];
+	const Fly* f = g_Fly;
+
+	for (i = 0; i < FLY_N; i++, f++, start += FLY_GAP)
+	{
+		// t = passos desde a partida desta peca
+		t = (u8)(g_FlyT - start);
+		if (g_FlyT <= start)
+			Fly_Put(f->k0, f->k0, f->sr, f->sx, f->sy);
+		else if (t >= FLY_LEN)
 		{
-			u8 id = g_Logo[y][x];
-			if (id)
-				Put((u8)(x0 + x), (u8)(y0 + y), id);
+			Fly_Put(f->k1, f->c1, f->tr, f->tx, f->ty);
+			if (t == FLY_LEN)
+				Sfx_Beep(0x220, 6);
 		}
+		else
+		{
+			FlyPos* p = &g_FlyP[i];
+			u8 de = (u8)(g_Ease[t] - g_Ease[t - 1]);
+
+			while (de--)
+			{
+				p->x += (i16)p->dx;
+				p->y += (i16)p->dy;
+				p->r += p->turns;
+			}
+			fly[n++] = i;
+		}
+	}
+	while (n--)
+	{
+		FlyPos* p;
+		u8 e;
+
+		i = fly[n];
+		f = &g_Fly[i];
+		p = &g_FlyP[i];
+		e = g_Ease[(u8)(g_FlyT - i * FLY_GAP)];
+		if (e < FLY_LEN / 2)
+			Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
+				(u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
+		else
+			Fly_Put(f->k1, f->c1, (u8)((f->sr + (p->r >> 5)) & 3),
+				(u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
 	}
 }
 
@@ -945,29 +1097,40 @@ static void Level_Draw(void)
 	b[i++] = ' ';
 	b[i++] = '>';
 	b[i] = 0;
-	Fill(17, 13, 8, 1, T_BLANK);
-	Text(17, 13, b, F_WHITE);
+	Fill(17, 14, 8, 1, T_BLANK);
+	Text(17, 14, b, F_WHITE);
 }
 
 static void GoTitle(void)
 {
 	Cls();
-	Logo(4, 1);
-	TextC(0, 32, 7, "W A V E", F_WHITE);
-	Text(8, 9, "RECORDE", F_CYAN);
-	Num(17, 9, g_Hi, 8);
-	Text(8, 11, "ULTIMO", F_CYAN);
-	Num(17, 11, g_Score, 8);
-	Text(8, 13, "NIVEL", F_CYAN);
+	Logo();
+	TextC(0, 32, 8, "W A V E", F_WHITE);
+	Text(8, 10, "RECORDE", F_CYAN);
+	Num(17, 10, g_Hi, 8);
+	Text(8, 12, "ULTIMO", F_CYAN);
+	Num(17, 12, g_Score, 8);
+	Text(8, 14, "NIVEL", F_CYAN);
 	Level_Draw();
-	Text(9, 16, "APERTE", F_CYAN);
-	Text(16, 16, "ESPACO", F_YELLOW);
-	TextC(0, 32, 19, "F1 PAUSA   M MUSICA", F_CYAN);
+	Text(9, 17, "APERTE", F_CYAN);
+	Text(16, 17, "ESPACO", F_YELLOW);
+	TextC(0, 32, 20, "F1 PAUSA   M MUSICA", F_CYAN);
 	Music_Name();
 	g_Tick = 0;
 	g_Paused = 0;
 	g_State = ST_TITLE;
 	Music_Play();
+}
+
+// Abertura -> jogo: as pecas do logotipo voam e montam o rosto sorridente.
+// As linhas 0 a 19 passam a ser desenhadas da copia g_Scr; o resto e limpo,
+// menos o rodape da musica.
+static void GoFly(void)
+{
+	Fill(0, FLY_ROWS, 32, FOOT_Y - FLY_ROWS, T_BLANK);
+	Fly_Init();
+	g_FlyT = 0;
+	g_State = ST_FLY;
 }
 
 static void GoPlay(void)
@@ -1139,11 +1302,31 @@ static void Title_Frame(void)
 	if (!(g_Tick & 31))
 	{
 		if (g_Tick & 32)
-			Fill(16, 16, 6, 1, T_BLANK);
+			Fill(16, 17, 6, 1, T_BLANK);
 		else
-			Text(16, 16, "SPACE", F_YELLOW);
+			Text(16, 17, "SPACE", F_YELLOW);
 	}
 	if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet)
+		GoFly();
+}
+
+static void Fly_Frame(void)
+{
+	// Apertar de novo pula a animacao.
+	if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet || g_EdgeEsc)
+	{
+		GoPlay();
+		return;
+	}
+	Song_Keys();
+	g_Tick++;
+	if (g_Tick & 1)
+		return;
+	Mem_Set(T_BLANK, g_Scr, 32 * FLY_ROWS);
+	Fly_Draw();
+	VDP_WriteVRAM_16K(g_Scr, VRAM_NT, 32 * FLY_ROWS);
+	g_FlyT++;
+	if (g_FlyT >= (FLY_N - 1) * FLY_GAP + FLY_LEN + FLY_HOLD)
 		GoPlay();
 }
 
@@ -1221,6 +1404,8 @@ void main(void)
 		Sfx_Tick();
 		if (g_State == ST_TITLE)
 			Title_Frame();
+		else if (g_State == ST_FLY)
+			Fly_Frame();
 		else if (g_State == ST_PLAY)
 			Play_Frame();
 		else if (g_State == ST_CLEAR)
