@@ -234,26 +234,36 @@
 ;--------------------------------------------------------
 ; special function registers
 ;--------------------------------------------------------
-_io_PPI_Slot	=	0x00a8
-_io_PPI_KBRead	=	0x00a9
-_io_PPI_KBAccess	=	0x00aa
-_io_PPI_Control	=	0x00ab
-_io_VDP_Data	=	0x0098
-_io_VDP_Reg	=	0x0099
-_io_VDP_Addr	=	0x0099
-_io_VDP_Stat	=	0x0099
-_io_PSG_Reg	=	0x00a0
-_io_PSG_Data	=	0x00a1
-_io_PSG_Stat	=	0x00a2
-_io_PSG_Ext_Reg	=	0x0010
-_io_PSG_Ext_Data	=	0x0011
-_io_PSG_Ext_Stat	=	0x0012
-_io_Printer_Control	=	0x0090
-_io_Printer_Data	=	0x0091
-_io_RTC_Reg	=	0x00b4
-_io_RTC_Data	=	0x00b5
-_io_Timer_Low	=	0x00e6
-_io_Timer_High	=	0x00e7
+_g_PSG_RegPort	=	0x00a0
+_g_PSG_DataPort	=	0x00a1
+_g_PSG_StatPort	=	0x00a2
+_g_PSG_Ext_RegPort	=	0x0010
+_g_PSG_Ext_DataPort	=	0x0011
+_g_PSG_Ext_StatPort	=	0x0012
+_g_Printer_ControlPort	=	0x0090
+_g_Printer_DataPort	=	0x0091
+_g_MSXMusic_IndexPort	=	0x007c
+_g_MSXMusic_DataPort	=	0x007d
+_g_VDP_DataPort	=	0x0098
+_g_VDP_RegPort	=	0x0099
+_g_VDP_AddrPort	=	0x0099
+_g_VDP_StatPort	=	0x0099
+_g_PortPrimarySlot	=	0x00a8
+_g_PortReadKeyboard	=	0x00a9
+_g_PortAccessKeyboard	=	0x00aa
+_g_PortControl	=	0x00ab
+_g_RTC_AddrPort	=	0x00b4
+_g_RTC_DataPort	=	0x00b5
+_g_MSXAudio_IndexPort	=	0x00c0
+_g_MSXAudio_DataPort	=	0x00c1
+_g_MSXAudio_IndexPort2	=	0x00c2
+_g_MSXAudio_DataPort2	=	0x00c3
+_g_Kanji_Level1LowPort	=	0x00d8
+_g_Kanji_Level1HighPort	=	0x00d9
+_g_Kanji_Level2LowPort	=	0x00da
+_g_Kanji_Level2HighPort	=	0x00db
+_g_TimerLowPort	=	0x00e6
+_g_TimerHighPort	=	0x00e7
 ;--------------------------------------------------------
 ; ram data
 ;--------------------------------------------------------
@@ -324,14 +334,14 @@ _g_SLTSL	=	0xffff
 ; code
 ;--------------------------------------------------------
 	.area _CODE
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:29: void BIOS_Exit(u8 ret)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:29: void BIOS_Exit(u8 ret)
 ;	---------------------------------
 ; Function BIOS_Exit
 ; ---------------------------------
 _BIOS_Exit::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:75: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:75: __endasm;
 	call 0x0000
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:78: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:78: }
 	ret
 _g_RDPRIM	=	0xf380
 _g_WRPRIM	=	0xf385
@@ -500,14 +510,14 @@ ___str_0:
 	.db 0x0d
 	.ascii "$"
 	.db 0x00
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:83: void BIOS_SetHookCallback(u16 hook, callback cb)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:83: void BIOS_SetHookCallback(u16 hook, callback cb)
 ;	---------------------------------
 ; Function BIOS_SetHookCallback
 ; ---------------------------------
 _BIOS_SetHookCallback::
 	ld	c, l
 	ld	b, h
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:85: u8 slot = Sys_GetPageSlot((u16)cb >> 14);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:85: u8 slot = Sys_GetPageSlot((u16)cb >> 14);
 	ld	a, d
 	rlca
 	rlca
@@ -517,42 +527,42 @@ _BIOS_SetHookCallback::
 	call	_Sys_GetPageSlot
 	pop	de
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios_hook.h:58: *((u8*)hook) = 0xF7; // RST #30
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios_hook.h:58: *((u8*)hook) = 0xF7; // RST #30
 	ld	l, c
 	ld	h, b
 	ld	(hl), #0xf7
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios_hook.h:59: *((u8*)++hook) = slot; // Slot ID
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios_hook.h:59: *((u8*)++hook) = slot; // Slot ID
 	inc	bc
 	ld	l, c
 	ld	h, b
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios_hook.h:60: *((callback*)++hook) = cb; // Callback address
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios_hook.h:60: *((callback*)++hook) = cb; // Callback address
 	inc	bc
 	ld	h, b
 	ld	l, c
 	ld	(hl), e
 	inc	hl
 	ld	(hl), d
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:86: BIOS_SetHookInterSlotCallback(hook, slot, cb);
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:87: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:86: BIOS_SetHookInterSlotCallback(hook, slot, cb);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:87: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:136: u8 BIOS_InterSlotRead(u8 slot, u16 addr) __NAKED
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:136: u8 BIOS_InterSlotRead(u8 slot, u16 addr) __NAKED
 ;	---------------------------------
 ; Function BIOS_InterSlotRead
 ; ---------------------------------
 _BIOS_InterSlotRead::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:146: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:146: __endasm;
 	ex de, hl
 	call 0x000C
 	ei
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:147: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:175: void BIOS_InterSlotWrite(u8 slot, u16 addr, u8 value)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:147: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:175: void BIOS_InterSlotWrite(u8 slot, u16 addr, u8 value)
 ;	---------------------------------
 ; Function BIOS_InterSlotWrite
 ; ---------------------------------
 _BIOS_InterSlotWrite::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:192: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:192: __endasm;
 	push iy
 	ld iy, #4
 	add iy, sp
@@ -562,16 +572,16 @@ _BIOS_InterSlotWrite::
 	call 0x0014
 	pop iy
 	ei
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:193: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:193: }
 	pop	hl
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:212: void BIOS_InterSlotCall(u8 slot, u16 addr)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:212: void BIOS_InterSlotCall(u8 slot, u16 addr)
 ;	---------------------------------
 ; Function BIOS_InterSlotCall
 ; ---------------------------------
 _BIOS_InterSlotCall::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:231: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:231: __endasm;
 	push ix
 	ld l, #0
 	ld h, a
@@ -582,91 +592,92 @@ _BIOS_InterSlotCall::
 	call 0x001C
 	ei
 	pop ix
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:232: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:232: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:251: void BIOS_SwitchSlot(u8 page, u8 slot)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:251: void BIOS_SwitchSlot(u8 page, u8 slot)
 ;	---------------------------------
 ; Function BIOS_SwitchSlot
 ; ---------------------------------
 _BIOS_SwitchSlot::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:262: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:263: __endasm;
 	rrca 
 	rrca 
 	and a, #0xC0
+	ld b, h
 	ld h, a
-	ld a, l
+	ld a, b
 	call 0x0024
 	ei
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:263: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:264: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:343: void BIOS_WriteVDP(u8 reg, u8 value)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:344: void BIOS_WriteVDP(u8 reg, u8 value)
 ;	---------------------------------
 ; Function BIOS_WriteVDP
 ; ---------------------------------
 _BIOS_WriteVDP::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:352: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:353: __endasm;
 	ld c, a
 	ld b, l
 	call 0x0047
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:353: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:354: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:374: void BIOS_WriteVRAM(u8 value, u16 addr)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:375: void BIOS_WriteVRAM(u8 value, u16 addr)
 ;	---------------------------------
 ; Function BIOS_WriteVRAM
 ; ---------------------------------
 _BIOS_WriteVRAM::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:382: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:383: __endasm;
 	ex de, hl
 	call 0x004D
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:383: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:384: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:415: void BIOS_FillVRAM(u16 addr, u16 length, u8 value)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:416: void BIOS_FillVRAM(u16 addr, u16 length, u8 value)
 ;	---------------------------------
 ; Function BIOS_FillVRAM
 ; ---------------------------------
 _BIOS_FillVRAM::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:429: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:430: __endasm;
 	ld iy, #2
 	add iy, sp
 	ld c, e
 	ld b, d
 	ld a, 0(iy)
 	call 0x0056
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:430: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:431: }
 	pop	hl
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:441: void BIOS_CopyFromVRAM(u16 vram, void* ram, u16 length)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:442: void BIOS_CopyFromVRAM(u16 vram, void* ram, u16 length)
 ;	---------------------------------
 ; Function BIOS_CopyFromVRAM
 ; ---------------------------------
 _BIOS_CopyFromVRAM::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:454: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:455: __endasm;
 	ld iy, #2
 	add iy, sp
 	ld c, 0(iy)
 	ld b, 1(iy)
 	call 0x0059
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:455: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:456: }
 	pop	hl
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:466: void BIOS_CopyToVRAM(const void* ram, u16 vram, u16 length)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:467: void BIOS_CopyToVRAM(const void* ram, u16 vram, u16 length)
 ;	---------------------------------
 ; Function BIOS_CopyToVRAM
 ; ---------------------------------
 _BIOS_CopyToVRAM::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:479: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:480: __endasm;
 	ld iy, #2
 	add iy, sp
 	ld c, 0(iy)
 	ld b, 1(iy)
 	call 0x005C
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:480: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:481: }
 	pop	hl
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:571: void BIOS_InitScreen3Ex(u16 pnt, u16 ct, u16 pgt, u16 sat, u16 sgt, u8 text, u8 bg, u8 border)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:572: void BIOS_InitScreen3Ex(u16 pnt, u16 ct, u16 pgt, u16 sat, u16 sgt, u8 text, u8 bg, u8 border)
 ;	---------------------------------
 ; Function BIOS_InitScreen3Ex
 ; ---------------------------------
@@ -676,73 +687,73 @@ _BIOS_InitScreen3Ex::
 	add	ix, sp
 	ld	(_g_MLTNAM), hl
 	ld	(_g_MLTCOL), de
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:575: g_MLTCGP = pgt;    // Address of pattern generator table
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:576: g_MLTCGP = pgt;    // Address of pattern generator table
 	ld	l, 4 (ix)
 	ld	h, 5 (ix)
 	ld	(_g_MLTCGP), hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:576: g_MLTATR = sat;    // Address of sprite attribute table
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:577: g_MLTATR = sat;    // Address of sprite attribute table
 	ld	l, 6 (ix)
 	ld	h, 7 (ix)
 	ld	(_g_MLTATR), hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:577: g_MLTPAT = sgt;    // Address of sprite generator table
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:578: g_MLTPAT = sgt;    // Address of sprite generator table
 	ld	l, 8 (ix)
 	ld	h, 9 (ix)
 	ld	(_g_MLTPAT), hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:578: g_FORCLR = text;   // Text color
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:579: g_FORCLR = text;   // Text color
 	ld	a, 10 (ix)
 	ld	(#_g_FORCLR), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:579: g_BAKCLR = bg;     // Background color
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:580: g_BAKCLR = bg;     // Background color
 	ld	a, 11 (ix)
 	ld	(#_g_BAKCLR), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:580: g_BDRCLR = border; // Border color
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:581: g_BDRCLR = border; // Border color
 	ld	a, 12 (ix)
 	ld	(#_g_BDRCLR), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.h:231: inline void Call(u16 addr) { ((void(*)(void))addr)(); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.h:231: inline void Call(u16 addr) { ((void(*)(void))addr)(); }
 	call	0x0075
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:581: Call(R_INIMLT);
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:582: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:582: Call(R_INIMLT);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:583: }
 	pop	ix
 	pop	hl
 	ld	iy, #9
 	add	iy, sp
 	ld	sp, iy
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:623: u16 BIOS_GetSpritePatternAddress(u8 id) __NAKED
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:624: u16 BIOS_GetSpritePatternAddress(u8 id) __NAKED
 ;	---------------------------------
 ; Function BIOS_GetSpritePatternAddress
 ; ---------------------------------
 _BIOS_GetSpritePatternAddress::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:631: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:632: __endasm;
 	call 0x0084
 	ex de, hl
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:632: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:641: u16 BIOS_GetSpriteAttributeAddress(u8 id) __NAKED
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:633: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:642: u16 BIOS_GetSpriteAttributeAddress(u8 id) __NAKED
 ;	---------------------------------
 ; Function BIOS_GetSpriteAttributeAddress
 ; ---------------------------------
 _BIOS_GetSpriteAttributeAddress::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:649: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:650: __endasm;
 	call 0x0087
 	ex de, hl
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:650: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:693: void BIOS_WritePSG(u8 reg, u8 value)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:651: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:694: void BIOS_WritePSG(u8 reg, u8 value)
 ;	---------------------------------
 ; Function BIOS_WritePSG
 ; ---------------------------------
 _BIOS_WritePSG::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:701: __endasm;	
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:702: __endasm;	
 	ld e, l
 	call 0x0093
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:702: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:703: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:710: bool BIOS_PlayPSG(const BIOS_QCB* qcb) __NAKED
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:711: bool BIOS_PlayPSG(const BIOS_QCB* qcb) __NAKED
 ;	---------------------------------
 ; Function BIOS_PlayPSG
 ; ---------------------------------
 _BIOS_PlayPSG::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:739: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:740: __endasm;
 music_check:
 	ld a, (0xFB3F)
 	or a
@@ -761,38 +772,38 @@ music_play:
 music_notready:
 	xor a
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:740: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:758: u8 BIOS_HasCharacter() __NAKED
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:741: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:759: u8 BIOS_HasCharacter() __NAKED
 ;	---------------------------------
 ; Function BIOS_HasCharacter
 ; ---------------------------------
 _BIOS_HasCharacter::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:766: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:767: __endasm;
 	ld l, #0
 	call 0x009C
 	ret z
 	call 0x009F
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:767: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:868: void BIOS_ClearScreen()
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:768: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:869: void BIOS_ClearScreen()
 ;	---------------------------------
 ; Function BIOS_ClearScreen
 ; ---------------------------------
 _BIOS_ClearScreen::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:873: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:874: __endasm;
 	xor a, a
 	call 0x00C3
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:874: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:875: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:883: void BIOS_TextSetCursor(u8 x, u8 y)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:884: void BIOS_TextSetCursor(u8 x, u8 y)
 ;	---------------------------------
 ; Function BIOS_TextSetCursor
 ; ---------------------------------
 _BIOS_TextSetCursor::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:891: __endasm;	
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:892: __endasm;	
 	ld h, a
 	call 0x00C6
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.c:892: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.c:893: }
 	ret
 	.area _CODE
 	.area _INITIALIZER

@@ -112,3 +112,92 @@ Sessão de 15/12/2026 com o Claude Code. Os pedidos estão como foram escritos.
 
 - **Problema:** o alvo ROM_16K do MSXgl põe as variáveis em 8000h. Num MSX1 de 16 KB a RAM existe só de C000h a FFFFh, então as variáveis cairiam onde não há memória.
 - **Correção:** `ForceRamAddr = 0xC000` em `project_config.js`. As variáveis ocupam cerca de 1,4 KB (C000h a C55Fh) e a pilha fica no HIMEM (F380h sem disco), com folga.
+
+## 13. Dois sons WAV ao mesmo tempo
+
+> Primeiramente investigue a possibilidade de serem tocados dois sons wave ao mesmo tempo
+
+- **Resposta: não.** O protocolo WaveGame (porta 92h) toca um WAV por vez: um comando de tocar troca a música, o firmware guarda só a anterior para "continuar", e o `pause.wav` também substitui a música.
+- **Alternativa escolhida:** a música continua no WAV do Pico e a voz sai em PCM no PSG (outro chip), com o módulo `pcmplay` do MSXgl. Custo: a CPU fica presa enquanto a voz toca.
+
+## 14. A caveira fala "Challenge accepted"
+
+> Sim, eu fiz um teste com pcm (pasta ..\msx1-pcmtest) e menos de 2 segundos deram 11 kbytes a 8khz. É uma frase "challenge accpted". Estava pensando em colocar no jogo como fala da "caveira" depois dela montada,com um brilho azul escuro saindo da boca dela. Nesse caso teríamos que usar rom de 32k, o que ainda é bem viável.
+
+> Pode usar o final dela, abaixo dela, tamanho quatro blocos. Porém, tenha certeza de o pcm funcionar bem primeiro. Na verdade, terei que fazer teste no hardware real.
+
+- **ROM de 32 KB:** `Target = "ROM_32K"` (Pico+ / PicoVerse: PLA-32). As variáveis continuam em C000h (roda em MSX1 de 16 KB de RAM). A ROM usa ~26,3 KB.
+- **Voz:** `trimmed_8k.pcm` do msx1-pcmtest (o mesmo que o teste toca), copiado para `content/pcm/challenge_8k.pcm` e convertido em `challenge_8k.h` (tabela `g_Challenge`, 13.615 bytes, ~1,7 s). Tocada com o `PCM_Play` original do MSXgl, sem mudanças, a 8 kHz.
+- **Quando:** 10 passos (~0,33 s) depois de a caveira ficar pronta. O olho já está aceso.
+- **Brilho:** tile novo 20 (`T_GLOW`), 4 blocos na linha 17, colunas 15 a 18 (logo abaixo da mandíbula, um pouco à direita, como a boca em perspectiva). O desenho é cheio em cima e ralo embaixo; acende em 3 tons de azul nos 6 passos antes da fala, fica aceso durante ela e apaga nos 6 passos depois.
+- **Durante a fala** a tela fica parada e as teclas não são lidas (o `PCM_Play` desliga as interrupções). Depois, `Psg_Silence` regrava o registrador 7 do PSG.
+- **Teste no openMSX (C-BIOS MSX1):** a fala tocou inteira, com duração de ~1,7 s; o brilho aparece na VRAM durante a fala, e a animação e o jogo continuam normalmente depois. Falta testar no hardware real.
+
+## 15. Boca, cabeça mais redonda e peças do título na caveira
+
+> Faça a boca usando 4 blocos. A lógica é a mesma do olho, só que uma cintilação mais leve bem para o azul escuro e preto. Vamos aproveitar e acertar também a cabeça da nosssa caveira removendo o bloco do canto superior direito e do superior esquerdo, deixando ela mais redonda ali.  Vamos experimentar o tetramino de de quatro blocos em linha para o olho, ainda na cor vermelha. Deve aparecer pelo menos um tetramino Z verde, um magenta T, um amarelo em L na nossa caveira.  O motivo é dar a ilusão de que os tetraminos do título realmente se montaram na caveira.
+
+> ah sim , amarelo escuro, porque já tinha o amarelo claro
+
+- **Cabeça:** saíram os blocos dos cantos da linha de cima (colunas 12 e 20, linha 9).
+- **Olho:** uma peça I vermelha (linha 12, colunas 13 a 16) que voa do título e chega no tile do olho, com o mesmo cintilar e o mesmo fade de antes.
+- **Boca:** 4 blocos (tile 20, `T_MOUTH`) na linha 15, colunas 16 a 19, no lugar do buraco de 2 blocos do desenho. Cintila mais devagar, só em azul escuro e preto, fica acesa durante a fala e apaga junto com o olho. O brilho embaixo da caveira saiu.
+- **Peças do título:** 60 blocos de crânio mais o olho dão 64, as 16 peças do logotipo. Uma busca achou 6 encaixes que usam exatamente as peças do título (2 T, 5 L, 5 J, 1 S, 3 I); com eles, nenhuma peça troca de formato no voo. Três peças chegam com a cor do título: S verde (a "Z" verde do título é a peça S), T magenta no queixo e L amarelo escuro na borda esquerda. As outras seguem a luz da esquerda.
+- **Desenho** (colunas 11 a 20; Y amarelo, D L amarelo escuro, G S verde, M T magenta, R olho, ~ boca, w claro, g cinza, b azul):
+
+```
+ 9   . . w w w w g g G .
+10   Y Y Y w w g g G G .
+11   D D D Y w w g g g G
+12   D . R R R R g . . .
+13   Y Y Y w w w . g g g
+14   Y Y w w w w . g b b
+15   . Y Y M w ~ ~ ~ ~ b
+16   . Y M M M g g g g b
+```
+
+- **Teste no openMSX:** a caveira monta completa, a fala toca inteira (1,8 s) com a boca acesa, olho e boca cintilam e apagam, e o jogo começa normalmente.
+
+## 16. Nariz de volta, olho de um bloco e boca vermelha
+
+> Senti falta do espaço vazio em formato de L de ponta cabeça que representa o nariz.  O espaços vazios devem ficar os mesmos de antes. O olho deve voltar a ser um único bloco vermelho cintilando, e vamos usar os mesmos quatro blocos vermelhos para a boca, assim creio que economiza processamento. Porém, a variedade de blocos usadas melhorou realmente a ilusão da montagem, principalmente o tetramino verde e o amarelo escuro e o magenta embaixo.
+
+> Como eu disse, não é necessário exatidão. Basta criar a ilusão de que os tetraminos do título forma a caveira, e já estamos quase lá.
+
+> coloque blocos cinza onde não tem encaixe
+
+- **Vazios:** órbitas e nariz em L iguais aos do desenho original; os cantos de cima continuam removidos.
+- **Olho:** de novo um bloco só (coluna 14, linha 12), no tile `T_EYE`.
+- **Boca:** a peça I vermelha, no mesmo tile do olho, na última linha (colunas 13 a 16). Olho e boca cintilam e apagam juntos com uma única troca de cor; o tile da boca azul saiu.
+- **Conta de blocos:** sem os cantos de cima, a caveira tem 62 blocos, que não fecham em tetraminós. Para fechar, o J do queixo passa 2 blocos por baixo da boca. A boca é a última peça da tabela, chega por último e cobre esses 2 blocos. Assim são as 16 peças do título, nenhuma troca de formato no voo e nenhum bloco cinza de enchimento.
+- **Cores do título mantidas:** S verde no alto à direita, L amarelo escuro na borda esquerda, T magenta logo acima da boca.
+
+```
+ 9   . . w w w w g g G .
+10   . Y Y Y w w g g G G
+11   D D D Y w w g g g G
+12   D . . r . . g . . .
+13   Y w w w w w . g g g
+14   Y Y Y M w w . g b b
+15   . Y M M M w . . g b
+16   . Y R R R R g g g b
+```
+
+- **Teste no openMSX:** a caveira monta, a fala toca inteira (1,8 s), olho e boca cintilam juntos e apagam, e o jogo começa.
+
+## 17. Caveira do Tetromino Maker, sem boca
+
+- **Desenho:** feito pelo usuário no Tetromino Maker (websim), salvo em `caveira.json` e `caveira.png`. São 10x8 blocos (colunas 11 a 20, linhas 9 a 16). A tabela `g_Fly` (FLY_FACE 4) foi gerada a partir do JSON e confere célula por célula.
+- **Cores:** amarelo do JSON = cor do O (amarelo), ciano = cor do I, azul = cor do J, magenta, verde e cinza iguais.
+- **Peças:** 15 tetraminós visíveis. As 16 peças do título descem (algumas trocam de formato: J vira T ou O) e uma I cinza sobe de baixo (FLY_N = 17).
+- **Três blocos cinza soltos:** são peças cinza desenhadas antes e cobertas em parte por peças que vêm depois na tabela (um T cinza sob o T magenta de cima; uma I cinza sob o T azul).
+- **Boca removida:** só o olho vermelho de um bloco (14,12) cintila. O tile T_EYE agora é só do olho.
+
+## 18. Fala em PCM removida, volta à ROM de 16 KB
+
+- **Motivo (teste no hardware real):** na ROM de 32 KB, ESC no jogo não voltava ao título; ficava a tela escura com a música tocando, e nem o reset resolvia, só desligar. No openMSX isso não acontecia. A voz também se misturava com a música e ficava estranha.
+- **Removido:** o módulo pcm/pcmplay, os ajustes PCMPLAY no msxgl_config.h, Voice_Play e FLY_TALK. Target voltou a ROM_16K (PLA-16); `project_config.js`, `msxgl_config.h` e `LEIA-ME.txt` voltaram à versão do commit. Os arquivos `content/pcm` ficaram na pasta, mas não entram mais na ROM.
+- **Mantido:** a caveira do item 17 e o olho cintilando.
+- **Frase:** com o olho aceso, PROVOCATIO / ACCEPTA / EST aparece à direita da caveira, uma palavra por linha (colunas 22 a 31, linhas 11 a 13, `g_Taunt` em Fly_Lights).
+- **Título:** um bloco cinza (tile da moldura) de cada lado de "W A V E", com um espaço entre o bloco e a palavra (colunas 10 e 20, linha 8).
+- **Teste no openMSX:** título com os blocos, caveira com o olho e a frase, jogo, e ESC voltando ao título e começando de novo.

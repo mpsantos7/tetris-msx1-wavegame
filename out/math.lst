@@ -59,12 +59,12 @@
                                      59 ; code
                                      60 ;--------------------------------------------------------
                                      61 	.area _CODE
-                                     62 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:26: i8 Math_Div10(i8 val) __NAKED __FASTCALL __PRESERVES(a, b, c, iyl, iyh)
+                                     62 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:26: i8 Math_Div10(i8 val) __NAKED __FASTCALL __PRESERVES(a, b, c, iyl, iyh)
                                      63 ;	---------------------------------
                                      64 ; Function Math_Div10
                                      65 ; ---------------------------------
     00000000                         66 _Math_Div10::
-                                     67 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:42: __endasm;
+                                     67 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:42: __endasm;
     00000000 16 00            [ 7]   68 	ld d, #0
     00000002 62               [ 4]   69 	ld h, d
     00000003 5D               [ 4]   70 	ld e, l
@@ -76,13 +76,13 @@
     00000009 29               [11]   76 	add hl, hl
     0000000A 6C               [ 4]   77 	ld l, h
     0000000B C9               [10]   78 	ret
-                                     79 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:43: }
-                                     80 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:47: i16 Math_Div10_16b(i16 val) __NAKED __FASTCALL __PRESERVES(b, d, e, iyl, iyh)
+                                     79 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:43: }
+                                     80 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:47: i16 Math_Div10_16b(i16 val) __NAKED __FASTCALL __PRESERVES(b, d, e, iyl, iyh)
                                      81 ;	---------------------------------
                                      82 ; Function Math_Div10_16b
                                      83 ; ---------------------------------
     0000000C                         84 _Math_Div10_16b::
-                                     85 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:70: __endasm;
+                                     85 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:70: __endasm;
     0000000C 01 0A 0D         [10]   86 	ld bc, #0x0D0A
     0000000F AF               [ 4]   87 	xor a
     00000010 29               [11]   88 	add hl, hl
@@ -101,13 +101,13 @@
     0000001D                        101 label_1:
     0000001D 10 F7            [13]  102 	djnz label_1 - #7
     0000001F C9               [10]  103 	ret
-                                    104 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:71: }
-                                    105 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:83: u8 Math_Mod10(u8 val) __NAKED __PRESERVES(b, c, d, e, iyl, iyh)
+                                    104 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:71: }
+                                    105 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:83: u8 Math_Mod10(u8 val) __NAKED __PRESERVES(b, c, d, e, iyl, iyh)
                                     106 ;	---------------------------------
                                     107 ; Function Math_Mod10
                                     108 ; ---------------------------------
     00000020                        109 _Math_Mod10::
-                                    110 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:105: __endasm;
+                                    110 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:105: __endasm;
     00000020 67               [ 4]  111 	ld h, a
     00000021 0F               [ 4]  112 	rrca
     00000022 0F               [ 4]  113 	rrca
@@ -125,13 +125,13 @@
     00000030 27               [ 4]  125 	daa
     00000031 E6 0F            [ 7]  126 	and #0x0F
     00000033 C9               [10]  127 	ret
-                                    128 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:106: }
-                                    129 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:114: u8 Math_Mod10_16b(u16 val) __NAKED __FASTCALL __PRESERVES(b, c, d, e, iyl, iyh)
+                                    128 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:106: }
+                                    129 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:114: u8 Math_Mod10_16b(u16 val) __NAKED __FASTCALL __PRESERVES(b, c, d, e, iyl, iyh)
                                     130 ;	---------------------------------
                                     131 ; Function Math_Mod10_16b
                                     132 ; ---------------------------------
     00000034                        133 _Math_Mod10_16b::
-                                    134 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:140: __endasm;
+                                    134 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:140: __endasm;
     00000034 7C               [ 4]  135 	ld a, h
     00000035 85               [ 4]  136 	add a, l
     00000036 CE 00            [ 7]  137 	adc a, #0
@@ -153,13 +153,13 @@
     00000049 E6 0F            [ 7]  153 	and #0x0F
     0000004B 6F               [ 4]  154 	ld l, a
     0000004C C9               [10]  155 	ret
-                                    156 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:141: }
-                                    157 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:152: u8 Math_Flip(u8 val) __NAKED __PRESERVES(c, d, e, h, l, iyl, iyh)
+                                    156 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:141: }
+                                    157 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:152: u8 Math_Flip(u8 val) __NAKED __PRESERVES(c, d, e, h, l, iyl, iyh)
                                     158 ;	---------------------------------
                                     159 ; Function Math_Flip
                                     160 ; ---------------------------------
     0000004D                        161 _Math_Flip::
-                                    162 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:174: __endasm;
+                                    162 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:174: __endasm;
     0000004D 47               [ 4]  163 	ld b, a
     0000004E 07               [ 4]  164 	rlca
     0000004F 07               [ 4]  165 	rlca
@@ -175,13 +175,13 @@
     0000005B E6 66            [ 7]  175 	and #0x66
     0000005D A8               [ 4]  176 	xor b
     0000005E C9               [10]  177 	ret
-                                    178 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:175: }
-                                    179 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:179: u16 Math_Flip_16b(u16 val) __NAKED __PRESERVES(c, iyl, iyh)
+                                    178 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:175: }
+                                    179 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:179: u16 Math_Flip_16b(u16 val) __NAKED __PRESERVES(c, iyl, iyh)
                                     180 ;	---------------------------------
                                     181 ; Function Math_Flip_16b
                                     182 ; ---------------------------------
     0000005F                        183 _Math_Flip_16b::
-                                    184 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:191: __endasm;
+                                    184 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:191: __endasm;
     0000005F 7C               [ 4]  185 	ld a, h
     00000060 CDr4Dr00         [17]  186 	call _Math_Flip
     00000063 5F               [ 4]  187 	ld e, a
@@ -189,13 +189,13 @@
     00000065 CDr4Dr00         [17]  189 	call _Math_Flip
     00000068 57               [ 4]  190 	ld d, a
     00000069 C9               [10]  191 	ret
-                                    192 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:192: }
-                                    193 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:196: i16 Math_Negative16(i16 val) __NAKED __FASTCALL __PRESERVES(b, c, d, e, iyl, iyh)
+                                    192 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:192: }
+                                    193 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:196: i16 Math_Negative16(i16 val) __NAKED __FASTCALL __PRESERVES(b, c, d, e, iyl, iyh)
                                     194 ;	---------------------------------
                                     195 ; Function Math_Negative16
                                     196 ; ---------------------------------
     0000006A                        197 _Math_Negative16::
-                                    198 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:208: __endasm;
+                                    198 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:208: __endasm;
     0000006A AF               [ 4]  199 	xor a
     0000006B 95               [ 4]  200 	sub l
     0000006C 6F               [ 4]  201 	ld l, a
@@ -203,23 +203,23 @@
     0000006E 94               [ 4]  203 	sub h
     0000006F 67               [ 4]  204 	ld h, a
     00000070 C9               [10]  205 	ret
-                                    206 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:209: }
-                                    207 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:213: u16 Math_Swap(u16 val) __NAKED __PRESERVES(a, b, c, iyl, iyh)
+                                    206 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:209: }
+                                    207 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:213: u16 Math_Swap(u16 val) __NAKED __PRESERVES(a, b, c, iyl, iyh)
                                     208 ;	---------------------------------
                                     209 ; Function Math_Swap
                                     210 ; ---------------------------------
     00000071                        211 _Math_Swap::
-                                    212 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:221: __endasm;
+                                    212 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:221: __endasm;
     00000071 5C               [ 4]  213 	ld e, h
     00000072 55               [ 4]  214 	ld d, l
     00000073 C9               [10]  215 	ret
-                                    216 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:222: }
-                                    217 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:230: void Math_SignedDiv_ASM() __NAKED __PRESERVES(b, c, d, e, h, l, iyl, iyh)
+                                    216 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:222: }
+                                    217 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:230: void Math_SignedDiv_ASM() __NAKED __PRESERVES(b, c, d, e, h, l, iyl, iyh)
                                     218 ;	---------------------------------
                                     219 ; Function Math_SignedDiv_ASM
                                     220 ; ---------------------------------
     00000074                        221 _Math_SignedDiv_ASM::
-                                    222 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:248: __endasm;
+                                    222 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:248: __endasm;
     00000074                        223 _Math_SignedDiv64::
     00000074 CB 2F            [ 8]  224 	sra a
     00000076                        225 _Math_SignedDiv32::
@@ -235,8 +235,8 @@
     00000080 F0               [11]  235 	ret p
     00000081 3C               [ 4]  236 	inc a
     00000082 C9               [10]  237 	ret
-                                    238 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:249: }
-                                    239 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:320: void Math_SetRandomSeed8(u8 seed) { g_RandomSeed8 = (u16)seed; }
+                                    238 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:249: }
+                                    239 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:320: void Math_SetRandomSeed8(u8 seed) { g_RandomSeed8 = (u16)seed; }
                                     240 ;	---------------------------------
                                     241 ; Function Math_SetRandomSeed8
                                     242 ; ---------------------------------
@@ -245,12 +245,12 @@
     00000086 AF               [ 4]  245 	xor	a, a
     00000087 32r01r00         [13]  246 	ld	(_g_RandomSeed8+1), a
     0000008A C9               [10]  247 	ret
-                                    248 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:325: u8 Math_GetRandom8() __NAKED
+                                    248 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:325: u8 Math_GetRandom8() __NAKED
                                     249 ;	---------------------------------
                                     250 ; Function Math_GetRandom8
                                     251 ; ---------------------------------
     0000008B                        252 _Math_GetRandom8::
-                                    253 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:350: __endasm;
+                                    253 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:350: __endasm;
     0000008B 2Ar00r00         [16]  254 	ld hl, (_g_RandomSeed8)
     0000008E ED 5F            [ 9]  255 	ld a, r
     00000090 57               [ 4]  256 	ld d, a
@@ -262,31 +262,31 @@
     00000096 6F               [ 4]  262 	ld l, a
     00000097 22r00r00         [16]  263 	ld (_g_RandomSeed8), hl
     0000009A C9               [10]  264 	ret
-                                    265 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:351: }
-                                    266 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:415: void Math_SetRandomSeed16(u16 seed)
+                                    265 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:351: }
+                                    266 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:415: void Math_SetRandomSeed16(u16 seed)
                                     267 ;	---------------------------------
                                     268 ; Function Math_SetRandomSeed16
                                     269 ; ---------------------------------
     0000009B                        270 _Math_SetRandomSeed16::
-                                    271 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:417: if (seed)
+                                    271 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:417: if (seed)
     0000009B 7C               [ 4]  272 	ld	a, h
     0000009C B5               [ 4]  273 	or	a, l
     0000009D 28 04            [12]  274 	jr	z, 00102$
-                                    275 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:418: g_RandomSeed16 = seed;
+                                    275 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:418: g_RandomSeed16 = seed;
     0000009F 22r02r00         [16]  276 	ld	(_g_RandomSeed16), hl
     000000A2 C9               [10]  277 	ret
     000000A3                        278 00102$:
-                                    279 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:420: g_RandomSeed16 = 0x7FFF;
+                                    279 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:420: g_RandomSeed16 = 0x7FFF;
     000000A3 21 FF 7F         [10]  280 	ld	hl, #0x7fff
     000000A6 22r02r00         [16]  281 	ld	(_g_RandomSeed16), hl
-                                    282 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:421: }
+                                    282 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:421: }
     000000A9 C9               [10]  283 	ret
-                                    284 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:434: u16 Math_GetRandom16() __NAKED __FASTCALL
+                                    284 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:434: u16 Math_GetRandom16() __NAKED __FASTCALL
                                     285 ;	---------------------------------
                                     286 ; Function Math_GetRandom16
                                     287 ; ---------------------------------
     000000AA                        288 _Math_GetRandom16::
-                                    289 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:455: __endasm;
+                                    289 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:455: __endasm;
     000000AA                        290 xrnd:
     000000AA 2Ar02r00         [16]  291 	ld hl, (_g_RandomSeed16)
     000000AD 7C               [ 4]  292 	ld a, h
@@ -305,7 +305,7 @@
     000000BA 67               [ 4]  305 	ld h, a
     000000BB 22r02r00         [16]  306 	ld (_g_RandomSeed16), hl
     000000BE C9               [10]  307 	ret
-                                    308 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/math.c:461: }
+                                    308 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/math.c:461: }
                                     309 	.area _CODE
                                     310 	.area _INITIALIZER
     00000000                        311 __xinit__g_RandomSeed8:

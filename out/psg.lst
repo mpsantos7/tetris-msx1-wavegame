@@ -8,361 +8,312 @@
                                       8 ;--------------------------------------------------------
                                       9 ; Public variables in this module
                                      10 ;--------------------------------------------------------
-                                     11 	.globl _PSG_Initialize
-                                     12 	.globl _PSG_SetRegister
-                                     13 	.globl _PSG_GetRegister
-                                     14 	.globl _PSG_SetTone
-                                     15 	.globl _PSG_SetNoise
-                                     16 	.globl _PSG_SetMixer
-                                     17 	.globl _PSG_SetVolume
-                                     18 	.globl _PSG_SetEnvelope
-                                     19 	.globl _PSG_SetShape
-                                     20 	.globl _PSG_EnableTone
-                                     21 	.globl _PSG_EnableNoise
-                                     22 	.globl _PSG_EnableEnvelope
-                                     23 	.globl _PSG_GetTone
-                                     24 	.globl _PSG_GetEnvelope
-                                     25 	.globl _PSG_Mute
-                                     26 ;--------------------------------------------------------
-                                     27 ; special function registers
-                                     28 ;--------------------------------------------------------
-                         000000A8    29 _io_PPI_Slot	=	0x00a8
-                         000000A9    30 _io_PPI_KBRead	=	0x00a9
-                         000000AA    31 _io_PPI_KBAccess	=	0x00aa
-                         000000AB    32 _io_PPI_Control	=	0x00ab
-                         00000098    33 _io_VDP_Data	=	0x0098
-                         00000099    34 _io_VDP_Reg	=	0x0099
-                         00000099    35 _io_VDP_Addr	=	0x0099
-                         00000099    36 _io_VDP_Stat	=	0x0099
-                         000000A0    37 _io_PSG_Reg	=	0x00a0
-                         000000A1    38 _io_PSG_Data	=	0x00a1
-                         000000A2    39 _io_PSG_Stat	=	0x00a2
-                         00000010    40 _io_PSG_Ext_Reg	=	0x0010
-                         00000011    41 _io_PSG_Ext_Data	=	0x0011
-                         00000012    42 _io_PSG_Ext_Stat	=	0x0012
-                         00000090    43 _io_Printer_Control	=	0x0090
-                         00000091    44 _io_Printer_Data	=	0x0091
-                         000000B4    45 _io_RTC_Reg	=	0x00b4
-                         000000B5    46 _io_RTC_Data	=	0x00b5
-                         000000E6    47 _io_Timer_Low	=	0x00e6
-                         000000E7    48 _io_Timer_High	=	0x00e7
-                                     49 ;--------------------------------------------------------
-                                     50 ; ram data
-                                     51 ;--------------------------------------------------------
-                                     52 	.area _DATA
-                                     53 ;--------------------------------------------------------
-                                     54 ; ram data
-                                     55 ;--------------------------------------------------------
-                                     56 	.area _INITIALIZED
-                                     57 ;--------------------------------------------------------
-                                     58 ; absolute ram data
-                                     59 ;--------------------------------------------------------
-                                     60 	.area _DABS (ABS)
-                                     61 	.area _DABS (ABS)
+                                     11 	.globl _PSG_SetRegister
+                                     12 	.globl _PSG_GetRegister
+                                     13 	.globl _PSG_SetTone
+                                     14 	.globl _PSG_SetNoise
+                                     15 	.globl _PSG_SetMixer
+                                     16 	.globl _PSG_SetVolume
+                                     17 	.globl _PSG_SetEnvelope
+                                     18 	.globl _PSG_SetShape
+                                     19 	.globl _PSG_EnableTone
+                                     20 	.globl _PSG_EnableNoise
+                                     21 	.globl _PSG_EnableEnvelope
+                                     22 	.globl _PSG_Mute
+                                     23 ;--------------------------------------------------------
+                                     24 ; special function registers
+                                     25 ;--------------------------------------------------------
+                         000000A0    26 _g_PSG_RegPort	=	0x00a0
+                         000000A1    27 _g_PSG_DataPort	=	0x00a1
+                         000000A2    28 _g_PSG_StatPort	=	0x00a2
+                         00000010    29 _g_PSG_Ext_RegPort	=	0x0010
+                         00000011    30 _g_PSG_Ext_DataPort	=	0x0011
+                         00000012    31 _g_PSG_Ext_StatPort	=	0x0012
+                         00000090    32 _g_Printer_ControlPort	=	0x0090
+                         00000091    33 _g_Printer_DataPort	=	0x0091
+                         0000007C    34 _g_MSXMusic_IndexPort	=	0x007c
+                         0000007D    35 _g_MSXMusic_DataPort	=	0x007d
+                         00000098    36 _g_VDP_DataPort	=	0x0098
+                         00000099    37 _g_VDP_RegPort	=	0x0099
+                         00000099    38 _g_VDP_AddrPort	=	0x0099
+                         00000099    39 _g_VDP_StatPort	=	0x0099
+                         000000A8    40 _g_PortPrimarySlot	=	0x00a8
+                         000000A9    41 _g_PortReadKeyboard	=	0x00a9
+                         000000AA    42 _g_PortAccessKeyboard	=	0x00aa
+                         000000AB    43 _g_PortControl	=	0x00ab
+                         000000B4    44 _g_RTC_AddrPort	=	0x00b4
+                         000000B5    45 _g_RTC_DataPort	=	0x00b5
+                         000000C0    46 _g_MSXAudio_IndexPort	=	0x00c0
+                         000000C1    47 _g_MSXAudio_DataPort	=	0x00c1
+                         000000C2    48 _g_MSXAudio_IndexPort2	=	0x00c2
+                         000000C3    49 _g_MSXAudio_DataPort2	=	0x00c3
+                         000000D8    50 _g_Kanji_Level1LowPort	=	0x00d8
+                         000000D9    51 _g_Kanji_Level1HighPort	=	0x00d9
+                         000000DA    52 _g_Kanji_Level2LowPort	=	0x00da
+                         000000DB    53 _g_Kanji_Level2HighPort	=	0x00db
+                         000000E6    54 _g_TimerLowPort	=	0x00e6
+                         000000E7    55 _g_TimerHighPort	=	0x00e7
+                                     56 ;--------------------------------------------------------
+                                     57 ; ram data
+                                     58 ;--------------------------------------------------------
+                                     59 	.area _DATA
+                                     60 ;--------------------------------------------------------
+                                     61 ; ram data
                                      62 ;--------------------------------------------------------
-                                     63 ; global & static initialisations
+                                     63 	.area _INITIALIZED
                                      64 ;--------------------------------------------------------
-                                     65 	.area _HOME
-                                     66 	.area _GSINIT
-                                     67 	.area _GSFINAL
-                                     68 	.area _GSINIT
+                                     65 ; absolute ram data
+                                     66 ;--------------------------------------------------------
+                                     67 	.area _DABS (ABS)
+                                     68 	.area _DABS (ABS)
                                      69 ;--------------------------------------------------------
-                                     70 ; Home
+                                     70 ; global & static initialisations
                                      71 ;--------------------------------------------------------
                                      72 	.area _HOME
-                                     73 	.area _HOME
-                                     74 ;--------------------------------------------------------
-                                     75 ; code
+                                     73 	.area _GSINIT
+                                     74 	.area _GSFINAL
+                                     75 	.area _GSINIT
                                      76 ;--------------------------------------------------------
-                                     77 	.area _CODE
-                                     78 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:77: void PSG_Initialize()
-                                     79 ;	---------------------------------
-                                     80 ; Function PSG_Initialize
-                                     81 ; ---------------------------------
-    00000000                         82 _PSG_Initialize::
-                                     83 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:86: }
-    00000000 C9               [10]   84 	ret
-                                     85 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:90: void PSG_SetRegister(u8 reg, u8 value) __NAKED __PRESERVES(d, e, iyl, iyh)
+                                     77 ; Home
+                                     78 ;--------------------------------------------------------
+                                     79 	.area _HOME
+                                     80 	.area _HOME
+                                     81 ;--------------------------------------------------------
+                                     82 ; code
+                                     83 ;--------------------------------------------------------
+                                     84 	.area _CODE
+                                     85 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:60: void PSG_SetRegister(u8 reg, u8 value)
                                      86 ;	---------------------------------
                                      87 ; Function PSG_SetRegister
                                      88 ; ---------------------------------
-    00000001                         89 _PSG_SetRegister::
-                                     90 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:115: __endasm;
-    00000001 D3 A0            [11]   91 	out (0xA0), a
-    00000003 7D               [ 4]   92 	ld a, l
-    00000004 D3 A1            [11]   93 	out (0xA1), a
-    00000006 C9               [10]   94 	ret
-                                     95 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:141: }
-                                     96 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:145: u8 PSG_GetRegister(u8 reg) __NAKED __PRESERVES(d, e, iyl, iyh)
+    00000000                         89 _PSG_SetRegister::
+    00000000 D3 A0            [11]   90 	out	(_g_PSG_RegPort), a
+    00000002 7D               [ 4]   91 	ld	a, l
+    00000003 D3 A1            [11]   92 	out	(_g_PSG_DataPort), a
+                                     93 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:71: PSG_VAR_WRITE = value;
+                                     94 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:74: }
+    00000005 C9               [10]   95 	ret
+                                     96 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:78: u8 PSG_GetRegister(u8 reg)
                                      97 ;	---------------------------------
                                      98 ; Function PSG_GetRegister
                                      99 ; ---------------------------------
-    00000007                        100 _PSG_GetRegister::
-                                    101 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:167: __endasm;
-    00000007 D3 A0            [11]  102 	out (0xA0), a
-    00000009 DB A2            [11]  103 	in a, (0xA2)
-    0000000B C9               [10]  104 	ret
-                                    105 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:200: }
-                                    106 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:206: void PSG_SetTone(u8 chan, u16 period)
+    00000006                        100 _PSG_GetRegister::
+    00000006 D3 A0            [11]  101 	out	(_g_PSG_RegPort), a
+                                    102 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:89: return PSG_VAR_READ;
+    00000008 DB A2            [11]  103 	in	a, (_g_PSG_StatPort)
+                                    104 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:92: }
+    0000000A C9               [10]  105 	ret
+                                    106 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:98: void PSG_SetTone(u8 chan, u16 period)
                                     107 ;	---------------------------------
                                     108 ; Function PSG_SetTone
                                     109 ; ---------------------------------
-    0000000C                        110 _PSG_SetTone::
-                                    111 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:216: u8 reg = (chan * 2);
-    0000000C 87               [ 4]  112 	add	a, a
-                                    113 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:217: PSG_VAR_REG = reg;
-    0000000D 4F               [ 4]  114 	ld	c, a
-    0000000E D3 A0            [11]  115 	out	(_io_PSG_Reg), a
-                                    116 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:218: PSG_VAR_WRITE = (u8)period;
-    00000010 7B               [ 4]  117 	ld	a, e
-    00000011 D3 A1            [11]  118 	out	(_io_PSG_Data), a
-                                    119 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:219: PSG_VAR_REG = ++reg;
-    00000013 79               [ 4]  120 	ld	a, c
-    00000014 3C               [ 4]  121 	inc	a
-    00000015 D3 A0            [11]  122 	out	(_io_PSG_Reg), a
-                                    123 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:220: PSG_VAR_WRITE = (u8)(period >> 8);
-    00000017 7A               [ 4]  124 	ld	a, d
-    00000018 D3 A1            [11]  125 	out	(_io_PSG_Data), a
-                                    126 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:223: }
-    0000001A C9               [10]  127 	ret
-                                    128 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:227: void PSG_SetNoise(u8 period)
+    0000000B                        110 _PSG_SetTone::
+                                    111 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:109: u8 reg = (chan * 2);
+    0000000B 87               [ 4]  112 	add	a, a
+                                    113 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:110: PSG_VAR_REG = reg;
+    0000000C 4F               [ 4]  114 	ld	c, a
+    0000000D D3 A0            [11]  115 	out	(_g_PSG_RegPort), a
+                                    116 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:111: PSG_VAR_WRITE = (u8)period;
+    0000000F 7B               [ 4]  117 	ld	a, e
+    00000010 D3 A1            [11]  118 	out	(_g_PSG_DataPort), a
+                                    119 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:112: PSG_VAR_REG = ++reg;
+    00000012 79               [ 4]  120 	ld	a, c
+    00000013 3C               [ 4]  121 	inc	a
+    00000014 D3 A0            [11]  122 	out	(_g_PSG_RegPort), a
+                                    123 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:113: PSG_VAR_WRITE = (u8)(period >> 8);
+    00000016 7A               [ 4]  124 	ld	a, d
+    00000017 D3 A1            [11]  125 	out	(_g_PSG_DataPort), a
+                                    126 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:116: }
+    00000019 C9               [10]  127 	ret
+                                    128 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:120: void PSG_SetNoise(u8 period)
                                     129 ;	---------------------------------
                                     130 ; Function PSG_SetNoise
                                     131 ; ---------------------------------
-    0000001B                        132 _PSG_SetNoise::
-    0000001B 4F               [ 4]  133 	ld	c, a
-                                    134 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:235: PSG_VAR_REG = PSG_REG_NOISE;
-    0000001C 3E 06            [ 7]  135 	ld	a, #0x06
-    0000001E D3 A0            [11]  136 	out	(_io_PSG_Reg), a
-                                    137 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:236: PSG_VAR_WRITE = period;
-    00000020 79               [ 4]  138 	ld	a, c
-    00000021 D3 A1            [11]  139 	out	(_io_PSG_Data), a
-                                    140 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:239: }
-    00000023 C9               [10]  141 	ret
-                                    142 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:243: void PSG_SetMixer(u8 mix)
+    0000001A                        132 _PSG_SetNoise::
+    0000001A 4F               [ 4]  133 	ld	c, a
+                                    134 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:129: PSG_VAR_REG = PSG_REG_NOISE;
+    0000001B 3E 06            [ 7]  135 	ld	a, #0x06
+    0000001D D3 A0            [11]  136 	out	(_g_PSG_RegPort), a
+                                    137 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:130: PSG_VAR_WRITE = period;
+    0000001F 79               [ 4]  138 	ld	a, c
+    00000020 D3 A1            [11]  139 	out	(_g_PSG_DataPort), a
+                                    140 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:133: }
+    00000022 C9               [10]  141 	ret
+                                    142 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:137: void PSG_SetMixer(u8 mix)
                                     143 ;	---------------------------------
                                     144 ; Function PSG_SetMixer
                                     145 ; ---------------------------------
-    00000024                        146 _PSG_SetMixer::
-    00000024 47               [ 4]  147 	ld	b, a
-                                    148 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:251: PSG_VAR_REG = PSG_REG_MIXER;
-    00000025 3E 07            [ 7]  149 	ld	a, #0x07
-    00000027 D3 A0            [11]  150 	out	(_io_PSG_Reg), a
-                                    151 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:252: PSG_VAR_WRITE = (PSG_VAR_READ & 0b11000000) | (~mix & 0b00111111); // Keep I/O port direction bits #6 & #7
-    00000029 DB A2            [11]  152 	in	a, (_io_PSG_Stat)
-    0000002B E6 C0            [ 7]  153 	and	a, #0xc0
-    0000002D 4F               [ 4]  154 	ld	c, a
-    0000002E 78               [ 4]  155 	ld	a, b
-    0000002F 2F               [ 4]  156 	cpl
-    00000030 E6 3F            [ 7]  157 	and	a, #0x3f
-    00000032 B1               [ 4]  158 	or	a, c
-    00000033 D3 A1            [11]  159 	out	(_io_PSG_Data), a
-                                    160 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:255: }
-    00000035 C9               [10]  161 	ret
-                                    162 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:259: void PSG_SetVolume(u8 chan, u8 vol)
-                                    163 ;	---------------------------------
-                                    164 ; Function PSG_SetVolume
-                                    165 ; ---------------------------------
-    00000036                        166 _PSG_SetVolume::
-                                    167 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:267: PSG_VAR_REG = PSG_REG_AMP_A + chan;
-    00000036 C6 08            [ 7]  168 	add	a, #0x08
-    00000038 D3 A0            [11]  169 	out	(_io_PSG_Reg), a
-                                    170 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:268: PSG_VAR_WRITE = vol;
-    0000003A 7D               [ 4]  171 	ld	a, l
-    0000003B D3 A1            [11]  172 	out	(_io_PSG_Data), a
-                                    173 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:271: }
-    0000003D C9               [10]  174 	ret
-                                    175 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:275: void PSG_SetEnvelope(u16 period)
-                                    176 ;	---------------------------------
-                                    177 ; Function PSG_SetEnvelope
-                                    178 ; ---------------------------------
-    0000003E                        179 _PSG_SetEnvelope::
-                                    180 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:285: PSG_VAR_REG = reg;
-    0000003E 3E 0B            [ 7]  181 	ld	a, #0x0b
-    00000040 D3 A0            [11]  182 	out	(_io_PSG_Reg), a
-                                    183 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:286: PSG_VAR_WRITE = (u8)period;
-    00000042 7D               [ 4]  184 	ld	a, l
-    00000043 D3 A1            [11]  185 	out	(_io_PSG_Data), a
-                                    186 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:287: PSG_VAR_REG = ++reg;
-    00000045 3E 0C            [ 7]  187 	ld	a, #0x0c
-    00000047 D3 A0            [11]  188 	out	(_io_PSG_Reg), a
-                                    189 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:288: PSG_VAR_WRITE = (u8)(period >> 8);
-    00000049 7C               [ 4]  190 	ld	a, h
-    0000004A D3 A1            [11]  191 	out	(_io_PSG_Data), a
-                                    192 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:291: }
-    0000004C C9               [10]  193 	ret
-                                    194 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:295: void PSG_SetShape(u8 shape)
-                                    195 ;	---------------------------------
-                                    196 ; Function PSG_SetShape
-                                    197 ; ---------------------------------
-    0000004D                        198 _PSG_SetShape::
-    0000004D 4F               [ 4]  199 	ld	c, a
-                                    200 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:303: PSG_VAR_REG = PSG_REG_SHAPE;
-    0000004E 3E 0D            [ 7]  201 	ld	a, #0x0d
-    00000050 D3 A0            [11]  202 	out	(_io_PSG_Reg), a
-                                    203 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:304: PSG_VAR_WRITE = shape;
-    00000052 79               [ 4]  204 	ld	a, c
-    00000053 D3 A1            [11]  205 	out	(_io_PSG_Data), a
-                                    206 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:307: }
-    00000055 C9               [10]  207 	ret
-                                    208 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:311: void PSG_EnableTone(u8 chan, bool val)
-                                    209 ;	---------------------------------
-                                    210 ; Function PSG_EnableTone
-                                    211 ; ---------------------------------
-    00000056                        212 _PSG_EnableTone::
-    00000056 47               [ 4]  213 	ld	b, a
-                                    214 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:316: PSG_VAR_REG = PSG_REG_MIXER;
-    00000057 3E 07            [ 7]  215 	ld	a, #0x07
-    00000059 D3 A0            [11]  216 	out	(_io_PSG_Reg), a
-                                    217 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:317: u8 mix = PSG_VAR_READ;
-    0000005B DB A2            [11]  218 	in	a, (_io_PSG_Stat)
-    0000005D 5F               [ 4]  219 	ld	e, a
-                                    220 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:320: u8 bit = 1 << chan;
-    0000005E 0E 01            [ 7]  221 	ld	c, #0x01
-    00000060 04               [ 4]  222 	inc	b
-    00000061 C3r66r00         [10]  223 	jp	00114$
-    00000064                        224 00113$:
-    00000064 CB 21            [ 8]  225 	sla	c
-    00000066                        226 00114$:
-    00000066 10 FC            [13]  227 	djnz	00113$
-                                    228 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:321: mix &= ~bit;
-    00000068 79               [ 4]  229 	ld	a, c
-    00000069 2F               [ 4]  230 	cpl
-    0000006A A3               [ 4]  231 	and	a, e
-                                    232 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:323: if (val == 0)
-    0000006B 2C               [ 4]  233 	inc	l
-    0000006C 2D               [ 4]  234 	dec	l
-    0000006D 20 01            [12]  235 	jr	nz, 00102$
-                                    236 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:324: mix |= bit;
-    0000006F B1               [ 4]  237 	or	a, c
-    00000070                        238 00102$:
-                                    239 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:329: PSG_VAR_WRITE = mix;
-    00000070 D3 A1            [11]  240 	out	(_io_PSG_Data), a
-                                    241 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:331: }
-    00000072 C9               [10]  242 	ret
-                                    243 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:335: void PSG_EnableNoise(u8 chan, bool val)
-                                    244 ;	---------------------------------
-                                    245 ; Function PSG_EnableNoise
-                                    246 ; ---------------------------------
-    00000073                        247 _PSG_EnableNoise::
-    00000073 47               [ 4]  248 	ld	b, a
-                                    249 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:340: PSG_VAR_REG = PSG_REG_MIXER;
-    00000074 3E 07            [ 7]  250 	ld	a, #0x07
-    00000076 D3 A0            [11]  251 	out	(_io_PSG_Reg), a
-                                    252 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:341: u8 mix = PSG_VAR_READ;
-    00000078 DB A2            [11]  253 	in	a, (_io_PSG_Stat)
-    0000007A 5F               [ 4]  254 	ld	e, a
-                                    255 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:344: u8 bit = 8 << chan;
-    0000007B 0E 08            [ 7]  256 	ld	c, #0x08
-    0000007D 04               [ 4]  257 	inc	b
-    0000007E C3r83r00         [10]  258 	jp	00114$
-    00000081                        259 00113$:
-    00000081 CB 21            [ 8]  260 	sla	c
-    00000083                        261 00114$:
-    00000083 10 FC            [13]  262 	djnz	00113$
-                                    263 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:345: mix &= ~bit;
-    00000085 79               [ 4]  264 	ld	a, c
-    00000086 2F               [ 4]  265 	cpl
-    00000087 A3               [ 4]  266 	and	a, e
-                                    267 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:347: if (val == 0)
-    00000088 2C               [ 4]  268 	inc	l
-    00000089 2D               [ 4]  269 	dec	l
-    0000008A 20 01            [12]  270 	jr	nz, 00102$
-                                    271 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:348: mix |= bit;
-    0000008C B1               [ 4]  272 	or	a, c
-    0000008D                        273 00102$:
-                                    274 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:353: PSG_VAR_WRITE = mix;
-    0000008D D3 A1            [11]  275 	out	(_io_PSG_Data), a
-                                    276 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:355: }
-    0000008F C9               [10]  277 	ret
-                                    278 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:359: void PSG_EnableEnvelope(u8 chan, bool val)
-                                    279 ;	---------------------------------
-                                    280 ; Function PSG_EnableEnvelope
-                                    281 ; ---------------------------------
-    00000090                        282 _PSG_EnableEnvelope::
-                                    283 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:364: PSG_VAR_REG = PSG_REG_AMP_A + chan;
-    00000090 C6 08            [ 7]  284 	add	a, #0x08
-    00000092 D3 A0            [11]  285 	out	(_io_PSG_Reg), a
-                                    286 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:365: u8 vol = PSG_VAR_READ;
-    00000094 DB A2            [11]  287 	in	a, (_io_PSG_Stat)
-                                    288 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:368: vol &= 0x0F;
-    00000096 E6 0F            [ 7]  289 	and	a, #0x0f
-                                    290 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:370: if (val != 0)
-    00000098 2C               [ 4]  291 	inc	l
-    00000099 2D               [ 4]  292 	dec	l
-    0000009A 28 02            [12]  293 	jr	z, 00102$
-                                    294 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:371: vol |= PSG_F_ENV;
-    0000009C CB E7            [ 8]  295 	set	4, a
-    0000009E                        296 00102$:
-                                    297 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:376: PSG_VAR_WRITE = vol;
-    0000009E D3 A1            [11]  298 	out	(_io_PSG_Data), a
-                                    299 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:378: }
-    000000A0 C9               [10]  300 	ret
-                                    301 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:382: u16 PSG_GetTone(u8 chan)
-                                    302 ;	---------------------------------
-                                    303 ; Function PSG_GetTone
-                                    304 ; ---------------------------------
-    000000A1                        305 _PSG_GetTone::
-                                    306 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:384: u8 reg = chan * 2;
-    000000A1 87               [ 4]  307 	add	a, a
-                                    308 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:385: u8 low = PSG_GetRegister(reg);
-    000000A2 57               [ 4]  309 	ld	d, a
-    000000A3 CDr07r00         [17]  310 	call	_PSG_GetRegister
-    000000A6 5F               [ 4]  311 	ld	e, a
-                                    312 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:386: return ((u16)PSG_GetRegister(++reg) << 8) | low;
-    000000A7 7A               [ 4]  313 	ld	a, d
-    000000A8 3C               [ 4]  314 	inc	a
-    000000A9 CDr07r00         [17]  315 	call	_PSG_GetRegister
-    000000AC 57               [ 4]  316 	ld	d, a
-                                    317 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:387: }
-    000000AD C9               [10]  318 	ret
-                                    319 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:391: u16 PSG_GetEnvelope()
-                                    320 ;	---------------------------------
-                                    321 ; Function PSG_GetEnvelope
-                                    322 ; ---------------------------------
-    000000AE                        323 _PSG_GetEnvelope::
-                                    324 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:393: u8 low = PSG_GetRegister(PSG_REG_ENV);
-    000000AE 3E 0B            [ 7]  325 	ld	a, #0x0b
-    000000B0 CDr07r00         [17]  326 	call	_PSG_GetRegister
-    000000B3 5F               [ 4]  327 	ld	e, a
-                                    328 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:394: return ((u16)PSG_GetRegister(PSG_REG_ENV + 1) << 8) | low;
-    000000B4 3E 0C            [ 7]  329 	ld	a, #0x0c
-    000000B6 CDr07r00         [17]  330 	call	_PSG_GetRegister
-    000000B9 57               [ 4]  331 	ld	d, a
-                                    332 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:395: }
-    000000BA C9               [10]  333 	ret
-                                    334 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:401: void PSG_Mute()
-                                    335 ;	---------------------------------
-                                    336 ; Function PSG_Mute
-                                    337 ; ---------------------------------
-    000000BB                        338 _PSG_Mute::
-                                    339 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:403: u8 reg = PSG_REG_AMP_A;
-                                    340 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:404: loop (i, PSG_DEVICE_NUM * 3)
-    000000BB 11 08 00         [10]  341 	ld	de, #0x8
-    000000BE                        342 00105$:
-    000000BE 7A               [ 4]  343 	ld	a, d
-    000000BF D6 03            [ 7]  344 	sub	a, #0x03
-    000000C1 D0               [11]  345 	ret	nc
-                                    346 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:409: PSG_SetRegister(reg, 0);
-    000000C2 2E 00            [ 7]  347 	ld	l, #0x00
-    000000C4 7B               [ 4]  348 	ld	a, e
-    000000C5 CDr01r00         [17]  349 	call	_PSG_SetRegister
-                                    350 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:410: reg++;
-    000000C8 1C               [ 4]  351 	inc	e
-                                    352 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:411: if ((reg & 0x0F) > PSG_REG_AMP_C) // Next device
-    000000C9 7B               [ 4]  353 	ld	a, e
-    000000CA E6 0F            [ 7]  354 	and	a, #0x0f
-    000000CC FE 0B            [ 7]  355 	cp	a, #0x0b
-    000000CE 38 04            [12]  356 	jr	c, 00106$
-                                    357 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:412: reg += 0x10 - 3;
-    000000D0 7B               [ 4]  358 	ld	a, e
-    000000D1 C6 0D            [ 7]  359 	add	a, #0x0d
-    000000D3 5F               [ 4]  360 	ld	e, a
-    000000D4                        361 00106$:
-                                    362 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:404: loop (i, PSG_DEVICE_NUM * 3)
-    000000D4 14               [ 4]  363 	inc	d
-                                    364 ;C:\Users\mpsantos\Desktop\msxgl\engine/src/psg.c:414: }
-    000000D5 C3rBEr00         [10]  365 	jp	00105$
-                                    366 	.area _CODE
-                                    367 	.area _INITIALIZER
-                                    368 	.area _CABS (ABS)
+    00000023                        146 _PSG_SetMixer::
+    00000023 4F               [ 4]  147 	ld	c, a
+                                    148 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:146: PSG_VAR_REG = PSG_REG_MIXER;
+    00000024 3E 07            [ 7]  149 	ld	a, #0x07
+    00000026 D3 A0            [11]  150 	out	(_g_PSG_RegPort), a
+                                    151 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:147: PSG_VAR_WRITE = ~mix;
+    00000028 79               [ 4]  152 	ld	a, c
+    00000029 2F               [ 4]  153 	cpl
+    0000002A D3 A1            [11]  154 	out	(_g_PSG_DataPort), a
+                                    155 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:150: }
+    0000002C C9               [10]  156 	ret
+                                    157 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:154: void PSG_SetVolume(u8 chan, u8 vol)
+                                    158 ;	---------------------------------
+                                    159 ; Function PSG_SetVolume
+                                    160 ; ---------------------------------
+    0000002D                        161 _PSG_SetVolume::
+                                    162 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:164: PSG_VAR_REG = PSG_REG_AMP_A + chan;
+    0000002D C6 08            [ 7]  163 	add	a, #0x08
+    0000002F D3 A0            [11]  164 	out	(_g_PSG_RegPort), a
+                                    165 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:165: PSG_VAR_WRITE = vol;
+    00000031 7D               [ 4]  166 	ld	a, l
+    00000032 D3 A1            [11]  167 	out	(_g_PSG_DataPort), a
+                                    168 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:168: }
+    00000034 C9               [10]  169 	ret
+                                    170 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:172: void PSG_SetEnvelope(u16 period)
+                                    171 ;	---------------------------------
+                                    172 ; Function PSG_SetEnvelope
+                                    173 ; ---------------------------------
+    00000035                        174 _PSG_SetEnvelope::
+                                    175 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:181: PSG_VAR_REG = reg;
+    00000035 3E 0B            [ 7]  176 	ld	a, #0x0b
+    00000037 D3 A0            [11]  177 	out	(_g_PSG_RegPort), a
+                                    178 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:182: PSG_VAR_WRITE = (u8)period;
+    00000039 7D               [ 4]  179 	ld	a, l
+    0000003A D3 A1            [11]  180 	out	(_g_PSG_DataPort), a
+                                    181 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:183: PSG_VAR_REG = ++reg;
+    0000003C 3E 0C            [ 7]  182 	ld	a, #0x0c
+    0000003E D3 A0            [11]  183 	out	(_g_PSG_RegPort), a
+                                    184 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:184: PSG_VAR_WRITE = (u8)(period >> 8);
+    00000040 7C               [ 4]  185 	ld	a, h
+    00000041 D3 A1            [11]  186 	out	(_g_PSG_DataPort), a
+                                    187 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:187: }
+    00000043 C9               [10]  188 	ret
+                                    189 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:191: void PSG_SetShape(u8 shape)
+                                    190 ;	---------------------------------
+                                    191 ; Function PSG_SetShape
+                                    192 ; ---------------------------------
+    00000044                        193 _PSG_SetShape::
+    00000044 4F               [ 4]  194 	ld	c, a
+                                    195 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:199: PSG_VAR_REG = PSG_REG_SHAPE;
+    00000045 3E 0D            [ 7]  196 	ld	a, #0x0d
+    00000047 D3 A0            [11]  197 	out	(_g_PSG_RegPort), a
+                                    198 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:200: PSG_VAR_WRITE = shape;
+    00000049 79               [ 4]  199 	ld	a, c
+    0000004A D3 A1            [11]  200 	out	(_g_PSG_DataPort), a
+                                    201 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:203: }
+    0000004C C9               [10]  202 	ret
+                                    203 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:207: void PSG_EnableTone(u8 chan, bool val)
+                                    204 ;	---------------------------------
+                                    205 ; Function PSG_EnableTone
+                                    206 ; ---------------------------------
+    0000004D                        207 _PSG_EnableTone::
+    0000004D 47               [ 4]  208 	ld	b, a
+                                    209 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:212: PSG_VAR_REG = PSG_REG_MIXER;
+    0000004E 3E 07            [ 7]  210 	ld	a, #0x07
+    00000050 D3 A0            [11]  211 	out	(_g_PSG_RegPort), a
+                                    212 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:213: u8 mix = PSG_VAR_READ;
+    00000052 DB A2            [11]  213 	in	a, (_g_PSG_StatPort)
+    00000054 5F               [ 4]  214 	ld	e, a
+                                    215 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:216: u8 bit = 1 << chan;
+    00000055 0E 01            [ 7]  216 	ld	c, #0x01
+    00000057 04               [ 4]  217 	inc	b
+    00000058 C3r5Dr00         [10]  218 	jp	00114$
+    0000005B                        219 00113$:
+    0000005B CB 21            [ 8]  220 	sla	c
+    0000005D                        221 00114$:
+    0000005D 10 FC            [13]  222 	djnz	00113$
+                                    223 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:217: mix &= ~bit;
+    0000005F 79               [ 4]  224 	ld	a, c
+    00000060 2F               [ 4]  225 	cpl
+    00000061 A3               [ 4]  226 	and	a, e
+                                    227 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:219: if (val == 0)
+    00000062 2C               [ 4]  228 	inc	l
+    00000063 2D               [ 4]  229 	dec	l
+    00000064 20 01            [12]  230 	jr	nz, 00102$
+                                    231 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:220: mix |= bit;
+    00000066 B1               [ 4]  232 	or	a, c
+    00000067                        233 00102$:
+                                    234 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:225: PSG_VAR_WRITE = mix;
+    00000067 D3 A1            [11]  235 	out	(_g_PSG_DataPort), a
+                                    236 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:227: }
+    00000069 C9               [10]  237 	ret
+                                    238 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:231: void PSG_EnableNoise(u8 chan, bool val)
+                                    239 ;	---------------------------------
+                                    240 ; Function PSG_EnableNoise
+                                    241 ; ---------------------------------
+    0000006A                        242 _PSG_EnableNoise::
+    0000006A 47               [ 4]  243 	ld	b, a
+                                    244 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:236: PSG_VAR_REG = PSG_REG_MIXER;
+    0000006B 3E 07            [ 7]  245 	ld	a, #0x07
+    0000006D D3 A0            [11]  246 	out	(_g_PSG_RegPort), a
+                                    247 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:237: u8 mix = PSG_VAR_READ;
+    0000006F DB A2            [11]  248 	in	a, (_g_PSG_StatPort)
+    00000071 5F               [ 4]  249 	ld	e, a
+                                    250 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:240: u8 bit = 8 << chan;
+    00000072 0E 08            [ 7]  251 	ld	c, #0x08
+    00000074 04               [ 4]  252 	inc	b
+    00000075 C3r7Ar00         [10]  253 	jp	00114$
+    00000078                        254 00113$:
+    00000078 CB 21            [ 8]  255 	sla	c
+    0000007A                        256 00114$:
+    0000007A 10 FC            [13]  257 	djnz	00113$
+                                    258 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:241: mix &= ~bit;
+    0000007C 79               [ 4]  259 	ld	a, c
+    0000007D 2F               [ 4]  260 	cpl
+    0000007E A3               [ 4]  261 	and	a, e
+                                    262 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:243: if (val == 0)
+    0000007F 2C               [ 4]  263 	inc	l
+    00000080 2D               [ 4]  264 	dec	l
+    00000081 20 01            [12]  265 	jr	nz, 00102$
+                                    266 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:244: mix |= bit;
+    00000083 B1               [ 4]  267 	or	a, c
+    00000084                        268 00102$:
+                                    269 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:249: PSG_VAR_WRITE = mix;
+    00000084 D3 A1            [11]  270 	out	(_g_PSG_DataPort), a
+                                    271 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:251: }
+    00000086 C9               [10]  272 	ret
+                                    273 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:255: void PSG_EnableEnvelope(u8 chan, bool val)
+                                    274 ;	---------------------------------
+                                    275 ; Function PSG_EnableEnvelope
+                                    276 ; ---------------------------------
+    00000087                        277 _PSG_EnableEnvelope::
+                                    278 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:260: PSG_VAR_REG = PSG_REG_AMP_A + chan;
+    00000087 C6 08            [ 7]  279 	add	a, #0x08
+    00000089 D3 A0            [11]  280 	out	(_g_PSG_RegPort), a
+                                    281 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:261: u8 vol = PSG_VAR_READ;
+    0000008B DB A2            [11]  282 	in	a, (_g_PSG_StatPort)
+                                    283 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:264: vol &= 0x0F;
+    0000008D E6 0F            [ 7]  284 	and	a, #0x0f
+                                    285 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:266: if (val != 0)
+    0000008F 2C               [ 4]  286 	inc	l
+    00000090 2D               [ 4]  287 	dec	l
+    00000091 28 02            [12]  288 	jr	z, 00102$
+                                    289 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:267: vol |= PSG_F_ENV;
+    00000093 CB E7            [ 8]  290 	set	4, a
+    00000095                        291 00102$:
+                                    292 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:272: PSG_VAR_WRITE = vol;
+    00000095 D3 A1            [11]  293 	out	(_g_PSG_DataPort), a
+                                    294 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:274: }
+    00000097 C9               [10]  295 	ret
+                                    296 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:280: void PSG_Mute()
+                                    297 ;	---------------------------------
+                                    298 ; Function PSG_Mute
+                                    299 ; ---------------------------------
+    00000098                        300 _PSG_Mute::
+                                    301 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:294: loop (i, 3)
+    00000098 0E 00            [ 7]  302 	ld	c, #0x00
+    0000009A                        303 00103$:
+                                    304 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:296: PSG_VAR_REG = PSG_REG_AMP_A + i;
+    0000009A 79               [ 4]  305 	ld	a, c
+    0000009B FE 03            [ 7]  306 	cp	a, #0x03
+    0000009D D0               [11]  307 	ret	nc
+    0000009E C6 08            [ 7]  308 	add	a, #0x08
+    000000A0 D3 A0            [11]  309 	out	(_g_PSG_RegPort), a
+                                    310 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:300: PSG_VAR_WRITE = 0;
+    000000A2 AF               [ 4]  311 	xor	a, a
+    000000A3 D3 A1            [11]  312 	out	(_g_PSG_DataPort), a
+                                    313 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:294: loop (i, 3)
+    000000A5 0C               [ 4]  314 	inc	c
+                                    315 ;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/psg.c:304: }
+    000000A6 C3r9Ar00         [10]  316 	jp	00103$
+                                    317 	.area _CODE
+                                    318 	.area _INITIALIZER
+                                    319 	.area _CABS (ABS)

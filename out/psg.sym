@@ -7,48 +7,56 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
-  0 _PSG_EnableEnvelope                                             00000090 GR
-  0 _PSG_EnableNoise                                                00000073 GR
-  0 _PSG_EnableTone                                                 00000056 GR
-  0 _PSG_GetEnvelope                                                000000AE GR
-  0 _PSG_GetRegister                                                00000007 GR
-  0 _PSG_GetTone                                                    000000A1 GR
-  0 _PSG_Initialize                                                 00000000 GR
-  0 _PSG_Mute                                                       000000BB GR
-  0 _PSG_SetEnvelope                                                0000003E GR
-  0 _PSG_SetMixer                                                   00000024 GR
-  0 _PSG_SetNoise                                                   0000001B GR
-  0 _PSG_SetRegister                                                00000001 GR
-  0 _PSG_SetShape                                                   0000004D GR
-  0 _PSG_SetTone                                                    0000000C GR
-  0 _PSG_SetVolume                                                  00000036 GR
-    _io_PPI_Control                                             =   000000AB 
-    _io_PPI_KBAccess                                            =   000000AA 
-    _io_PPI_KBRead                                              =   000000A9 
-    _io_PPI_Slot                                                =   000000A8 
-    _io_PSG_Data                                                =   000000A1 
-    _io_PSG_Ext_Data                                            =   00000011 
-    _io_PSG_Ext_Reg                                             =   00000010 
-    _io_PSG_Ext_Stat                                            =   00000012 
-    _io_PSG_Reg                                                 =   000000A0 
-    _io_PSG_Stat                                                =   000000A2 
-    _io_Printer_Control                                         =   00000090 
-    _io_Printer_Data                                            =   00000091 
-    _io_RTC_Data                                                =   000000B5 
-    _io_RTC_Reg                                                 =   000000B4 
-    _io_Timer_High                                              =   000000E7 
-    _io_Timer_Low                                               =   000000E6 
-    _io_VDP_Addr                                                =   00000099 
-    _io_VDP_Data                                                =   00000098 
-    _io_VDP_Reg                                                 =   00000099 
-    _io_VDP_Stat                                                =   00000099 
+  0 _PSG_EnableEnvelope                                             00000087 GR
+  0 _PSG_EnableNoise                                                0000006A GR
+  0 _PSG_EnableTone                                                 0000004D GR
+  0 _PSG_GetRegister                                                00000006 GR
+  0 _PSG_Mute                                                       00000098 GR
+  0 _PSG_SetEnvelope                                                00000035 GR
+  0 _PSG_SetMixer                                                   00000023 GR
+  0 _PSG_SetNoise                                                   0000001A GR
+  0 _PSG_SetRegister                                                00000000 GR
+  0 _PSG_SetShape                                                   00000044 GR
+  0 _PSG_SetTone                                                    0000000B GR
+  0 _PSG_SetVolume                                                  0000002D GR
+    _g_Kanji_Level1HighPort                                     =   000000D9 
+    _g_Kanji_Level1LowPort                                      =   000000D8 
+    _g_Kanji_Level2HighPort                                     =   000000DB 
+    _g_Kanji_Level2LowPort                                      =   000000DA 
+    _g_MSXAudio_DataPort                                        =   000000C1 
+    _g_MSXAudio_DataPort2                                       =   000000C3 
+    _g_MSXAudio_IndexPort                                       =   000000C0 
+    _g_MSXAudio_IndexPort2                                      =   000000C2 
+    _g_MSXMusic_DataPort                                        =   0000007D 
+    _g_MSXMusic_IndexPort                                       =   0000007C 
+    _g_PSG_DataPort                                             =   000000A1 
+    _g_PSG_Ext_DataPort                                         =   00000011 
+    _g_PSG_Ext_RegPort                                          =   00000010 
+    _g_PSG_Ext_StatPort                                         =   00000012 
+    _g_PSG_RegPort                                              =   000000A0 
+    _g_PSG_StatPort                                             =   000000A2 
+    _g_PortAccessKeyboard                                       =   000000AA 
+    _g_PortControl                                              =   000000AB 
+    _g_PortPrimarySlot                                          =   000000A8 
+    _g_PortReadKeyboard                                         =   000000A9 
+    _g_Printer_ControlPort                                      =   00000090 
+    _g_Printer_DataPort                                         =   00000091 
+    _g_RTC_AddrPort                                             =   000000B4 
+    _g_RTC_DataPort                                             =   000000B5 
+    _g_TimerHighPort                                            =   000000E7 
+    _g_TimerLowPort                                             =   000000E6 
+    _g_VDP_AddrPort                                             =   00000099 
+    _g_VDP_DataPort                                             =   00000098 
+    _g_VDP_RegPort                                              =   00000099 
+    _g_VDP_StatPort                                             =   00000099 
+
 
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 2
 Hexadecimal [32-Bits]
 
 Area Table
 
-   0 _CODE                                      size       D8   flags    0
+   0 _CODE                                      size       A9   flags    0
    1 _DATA                                      size        0   flags    0
    2 _INITIALIZED                               size        0   flags    0
    3 _DABS                                      size        0   flags    8

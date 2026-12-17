@@ -197,26 +197,36 @@
 ;--------------------------------------------------------
 ; special function registers
 ;--------------------------------------------------------
-_io_PPI_Slot	=	0x00a8
-_io_PPI_KBRead	=	0x00a9
-_io_PPI_KBAccess	=	0x00aa
-_io_PPI_Control	=	0x00ab
-_io_VDP_Data	=	0x0098
-_io_VDP_Reg	=	0x0099
-_io_VDP_Addr	=	0x0099
-_io_VDP_Stat	=	0x0099
-_io_PSG_Reg	=	0x00a0
-_io_PSG_Data	=	0x00a1
-_io_PSG_Stat	=	0x00a2
-_io_PSG_Ext_Reg	=	0x0010
-_io_PSG_Ext_Data	=	0x0011
-_io_PSG_Ext_Stat	=	0x0012
-_io_Printer_Control	=	0x0090
-_io_Printer_Data	=	0x0091
-_io_RTC_Reg	=	0x00b4
-_io_RTC_Data	=	0x00b5
-_io_Timer_Low	=	0x00e6
-_io_Timer_High	=	0x00e7
+_g_PSG_RegPort	=	0x00a0
+_g_PSG_DataPort	=	0x00a1
+_g_PSG_StatPort	=	0x00a2
+_g_PSG_Ext_RegPort	=	0x0010
+_g_PSG_Ext_DataPort	=	0x0011
+_g_PSG_Ext_StatPort	=	0x0012
+_g_Printer_ControlPort	=	0x0090
+_g_Printer_DataPort	=	0x0091
+_g_MSXMusic_IndexPort	=	0x007c
+_g_MSXMusic_DataPort	=	0x007d
+_g_VDP_DataPort	=	0x0098
+_g_VDP_RegPort	=	0x0099
+_g_VDP_AddrPort	=	0x0099
+_g_VDP_StatPort	=	0x0099
+_g_PortPrimarySlot	=	0x00a8
+_g_PortReadKeyboard	=	0x00a9
+_g_PortAccessKeyboard	=	0x00aa
+_g_PortControl	=	0x00ab
+_g_RTC_AddrPort	=	0x00b4
+_g_RTC_DataPort	=	0x00b5
+_g_MSXAudio_IndexPort	=	0x00c0
+_g_MSXAudio_DataPort	=	0x00c1
+_g_MSXAudio_IndexPort2	=	0x00c2
+_g_MSXAudio_DataPort2	=	0x00c3
+_g_Kanji_Level1LowPort	=	0x00d8
+_g_Kanji_Level1HighPort	=	0x00d9
+_g_Kanji_Level2LowPort	=	0x00da
+_g_Kanji_Level2HighPort	=	0x00db
+_g_TimerLowPort	=	0x00e6
+_g_TimerHighPort	=	0x00e7
 ;--------------------------------------------------------
 ; ram data
 ;--------------------------------------------------------
@@ -287,12 +297,12 @@ _g_SLTSL	=	0xffff
 ; code
 ;--------------------------------------------------------
 	.area _CODE
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/joystick.c:39: u8 Joystick_Read(u8 port) __NAKED __FASTCALL __PRESERVES(b, c, d, e, h, iyl, iyh)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/joystick.c:39: u8 Joystick_Read(u8 port) __NAKED __FASTCALL __PRESERVES(b, c, d, e, h, iyl, iyh)
 ;	---------------------------------
 ; Function Joystick_Read
 ; ---------------------------------
 _Joystick_Read::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/joystick.c:64: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/joystick.c:64: __endasm;
 	ld a, #15
 	di
 	out (0xA0), a
@@ -304,13 +314,13 @@ _Joystick_Read::
 	in a, (0xA2)
 	ld l, a
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/joystick.c:65: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/keyboard.c:26: u8 Keyboard_Read(u8 row) __NAKED __FASTCALL __PRESERVES(b, c, d, e, h, iyl, iyh)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/joystick.c:65: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/keyboard.c:26: u8 Keyboard_Read(u8 row) __NAKED __FASTCALL __PRESERVES(b, c, d, e, h, iyl, iyh)
 ;	---------------------------------
 ; Function Keyboard_Read
 ; ---------------------------------
 _Keyboard_Read::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/keyboard.c:39: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/keyboard.c:39: __endasm;
 	in a, (0xAA)
 	and #0xF0
 	or l
@@ -318,7 +328,7 @@ _Keyboard_Read::
 	in a, (0xA9)
 	ld l, a
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/keyboard.c:40: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/keyboard.c:40: }
 	.area _CODE
 _g_RDPRIM	=	0xf380
 _g_WRPRIM	=	0xf385

@@ -207,26 +207,36 @@
 ;--------------------------------------------------------
 ; special function registers
 ;--------------------------------------------------------
-_io_PPI_Slot	=	0x00a8
-_io_PPI_KBRead	=	0x00a9
-_io_PPI_KBAccess	=	0x00aa
-_io_PPI_Control	=	0x00ab
-_io_VDP_Data	=	0x0098
-_io_VDP_Reg	=	0x0099
-_io_VDP_Addr	=	0x0099
-_io_VDP_Stat	=	0x0099
-_io_PSG_Reg	=	0x00a0
-_io_PSG_Data	=	0x00a1
-_io_PSG_Stat	=	0x00a2
-_io_PSG_Ext_Reg	=	0x0010
-_io_PSG_Ext_Data	=	0x0011
-_io_PSG_Ext_Stat	=	0x0012
-_io_Printer_Control	=	0x0090
-_io_Printer_Data	=	0x0091
-_io_RTC_Reg	=	0x00b4
-_io_RTC_Data	=	0x00b5
-_io_Timer_Low	=	0x00e6
-_io_Timer_High	=	0x00e7
+_g_PSG_RegPort	=	0x00a0
+_g_PSG_DataPort	=	0x00a1
+_g_PSG_StatPort	=	0x00a2
+_g_PSG_Ext_RegPort	=	0x0010
+_g_PSG_Ext_DataPort	=	0x0011
+_g_PSG_Ext_StatPort	=	0x0012
+_g_Printer_ControlPort	=	0x0090
+_g_Printer_DataPort	=	0x0091
+_g_MSXMusic_IndexPort	=	0x007c
+_g_MSXMusic_DataPort	=	0x007d
+_g_VDP_DataPort	=	0x0098
+_g_VDP_RegPort	=	0x0099
+_g_VDP_AddrPort	=	0x0099
+_g_VDP_StatPort	=	0x0099
+_g_PortPrimarySlot	=	0x00a8
+_g_PortReadKeyboard	=	0x00a9
+_g_PortAccessKeyboard	=	0x00aa
+_g_PortControl	=	0x00ab
+_g_RTC_AddrPort	=	0x00b4
+_g_RTC_DataPort	=	0x00b5
+_g_MSXAudio_IndexPort	=	0x00c0
+_g_MSXAudio_DataPort	=	0x00c1
+_g_MSXAudio_IndexPort2	=	0x00c2
+_g_MSXAudio_DataPort2	=	0x00c3
+_g_Kanji_Level1LowPort	=	0x00d8
+_g_Kanji_Level1HighPort	=	0x00d9
+_g_Kanji_Level2LowPort	=	0x00da
+_g_Kanji_Level2HighPort	=	0x00db
+_g_TimerLowPort	=	0x00e6
+_g_TimerHighPort	=	0x00e7
 ;--------------------------------------------------------
 ; ram data
 ;--------------------------------------------------------
@@ -297,16 +307,16 @@ _g_SLTSL	=	0xffff
 ; code
 ;--------------------------------------------------------
 	.area _CODE
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:12: u8 Sys_GetPageSlot(u8 page)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:12: u8 Sys_GetPageSlot(u8 page)
 ;	---------------------------------
 ; Function Sys_GetPageSlot
 ; ---------------------------------
 _Sys_GetPageSlot::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:15: u8 slot = (io_PPI_Slot >> (page * 2)) & 0x03;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:15: u8 slot = (g_PortPrimarySlot >> (page * 2)) & 0x03;
 	add	a, a
 	ld	e, a
 	ld	b, e
-	in	a, (_io_PPI_Slot)
+	in	a, (_g_PortPrimarySlot)
 	inc	b
 	jp	00116$
 00115$:
@@ -315,7 +325,7 @@ _Sys_GetPageSlot::
 	djnz	00115$
 	and	a, #0x03
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:18: if (g_EXPTBL[slot] & SLOT_EXP)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:18: if (g_EXPTBL[slot] & SLOT_EXP)
 	ld	hl, #_g_EXPTBL+0
 	ld	a, c
 	add	a, l
@@ -326,12 +336,12 @@ _Sys_GetPageSlot::
 	ld	a, (hl)
 	rlca
 	jr	nc, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:20: u8 prevSlot = io_PPI_Slot; // Backup current primary slots register
-	in	a, (_io_PPI_Slot)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:20: u8 prevSlot = g_PortPrimarySlot; // Backup current primary slots register
+	in	a, (_g_PortPrimarySlot)
 	ld	b, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.h:141: inline void DisableInterrupt() { __asm__("di"); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.h:141: inline void DisableInterrupt() { __asm__("di"); }
 	di
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:22: io_PPI_Slot = (prevSlot & 0x3F) | (slot << 6); // Select primary slot in page 3
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:22: g_PortPrimarySlot = (prevSlot & 0x3F) | (slot << 6); // Select primary slot in page 3
 	ld	a, b
 	and	a, #0x3f
 	ld	l, a
@@ -340,10 +350,10 @@ _Sys_GetPageSlot::
 	rrca
 	and	a, #0xc0
 	or	a, l
-	out	(_io_PPI_Slot), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:23: slot |= SLOT_EXP;
+	out	(_g_PortPrimarySlot), a
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:23: slot |= SLOT_EXP;
 	set	7, c
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:24: slot |= (((~g_SLTSL) >> (page * 2)) & 0x03) << 2;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:24: slot |= (((~g_SLTSL) >> (page * 2)) & 0x03) << 2;
 	ld	a, (_g_SLTSL)
 	ld	l, a
 	ld	h, #0x00
@@ -367,16 +377,16 @@ _Sys_GetPageSlot::
 	add	a, a
 	or	a, c
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:25: io_PPI_Slot = prevSlot; // Restore primary slots register
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:25: g_PortPrimarySlot = prevSlot; // Restore primary slots register
 	ld	a, b
-	out	(_io_PPI_Slot), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.h:137: inline void EnableInterrupt() { __asm__("ei"); }
+	out	(_g_PortPrimarySlot), a
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.h:137: inline void EnableInterrupt() { __asm__("ei"); }
 	ei
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:26: EnableInterrupt();
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:26: EnableInterrupt();
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:28: return slot;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:28: return slot;
 	ld	a, c
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:29: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:29: }
 	ret
 _g_RDPRIM	=	0xf380
 _g_WRPRIM	=	0xf385
@@ -529,20 +539,20 @@ _g_ROMVersion	=	0x002b
 _g_MSXVER	=	0x002d
 _g_MSXMID	=	0x002e
 _g_CHAR_16	=	0x0034
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:33: void Sys_SetPageSlot(u8 page, u8 slotId)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:33: void Sys_SetPageSlot(u8 page, u8 slotId)
 ;	---------------------------------
 ; Function Sys_SetPageSlot
 ; ---------------------------------
 _Sys_SetPageSlot::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:36: slotId;
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:60: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:36: slotId;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:60: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:64: void Sys_SetPage0Slot(u8 slotId) __NAKED
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:64: void Sys_SetPage0Slot(u8 slotId) __NAKED
 ;	---------------------------------
 ; Function Sys_SetPage0Slot
 ; ---------------------------------
 _Sys_SetPage0Slot::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:134: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:134: __endasm;
 	ld c, a
 	and #0b10000000
 	jp z, SetNonExpendedSlot
@@ -591,8 +601,8 @@ SetNonExpendedSlot:
 	di
 	out (0xA8), a
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:135: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:139: u8 Sys_CheckSlot(CheckSlotCallback cb)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:135: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:139: u8 Sys_CheckSlot(CheckSlotCallback cb)
 ;	---------------------------------
 ; Function Sys_CheckSlot
 ; ---------------------------------
@@ -601,13 +611,13 @@ _Sys_CheckSlot::
 	ld	ix,	#0
 	add	ix, sp
 	dec	sp
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:141: for (u8 slot = 0; slot < 4; ++slot)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:141: for (u8 slot = 0; slot < 4; ++slot)
 	ld	bc, #0x0
 00114$:
 	ld	a, b
 	sub	a, #0x04
 	jr	nc, 00109$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:143: if (g_EXPTBL[slot] & SLOT_EXP)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:143: if (g_EXPTBL[slot] & SLOT_EXP)
 	ld	a, #<(_g_EXPTBL)
 	add	a, b
 	ld	e, a
@@ -617,13 +627,13 @@ _Sys_CheckSlot::
 	ld	a, (de)
 	rlca
 	jr	nc, 00107$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:145: for (u8 sub = 0; sub < 4; ++sub)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:145: for (u8 sub = 0; sub < 4; ++sub)
 	ld	a, b
 	and	a, #0x03
 	ld	-1 (ix), a
 	ld	c, #0x00
 00111$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:147: u8 slotId = SLOTEX(slot, sub);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:147: u8 slotId = SLOTEX(slot, sub);
 	ld	a, c
 	cp	a, #0x04
 	jr	nc, 00115$
@@ -633,7 +643,7 @@ _Sys_CheckSlot::
 	or	a, -1 (ix)
 	or	a, #0x80
 	ld	e, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:148: if (cb(slotId))
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:148: if (cb(slotId))
 	push	hl
 	push	bc
 	push	de
@@ -644,15 +654,15 @@ _Sys_CheckSlot::
 	pop	hl
 	or	a, a
 	jr	z, 00112$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:149: return slotId;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:149: return slotId;
 	ld	a, e
 	jp	00116$
 00112$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:145: for (u8 sub = 0; sub < 4; ++sub)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:145: for (u8 sub = 0; sub < 4; ++sub)
 	inc	c
 	jp	00111$
 00107$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:152: else if (cb(slot))
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:152: else if (cb(slot))
 	push	hl
 	push	bc
 	ld	a, b
@@ -661,19 +671,19 @@ _Sys_CheckSlot::
 	pop	hl
 	or	a, a
 	jr	z, 00115$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:153: return slot;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:153: return slot;
 	ld	a, c
 	jp	00116$
 00115$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:141: for (u8 slot = 0; slot < 4; ++slot)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:141: for (u8 slot = 0; slot < 4; ++slot)
 	inc	b
 	ld	c, b
 	jp	00114$
 00109$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:155: return SLOT_NOTFOUND;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:155: return SLOT_NOTFOUND;
 	ld	a, #0xff
 00116$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.c:156: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.c:156: }
 	inc	sp
 	pop	ix
 	ret

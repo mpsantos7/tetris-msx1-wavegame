@@ -231,26 +231,36 @@
 ;--------------------------------------------------------
 ; special function registers
 ;--------------------------------------------------------
-_io_PPI_Slot	=	0x00a8
-_io_PPI_KBRead	=	0x00a9
-_io_PPI_KBAccess	=	0x00aa
-_io_PPI_Control	=	0x00ab
-_io_VDP_Data	=	0x0098
-_io_VDP_Reg	=	0x0099
-_io_VDP_Addr	=	0x0099
-_io_VDP_Stat	=	0x0099
-_io_PSG_Reg	=	0x00a0
-_io_PSG_Data	=	0x00a1
-_io_PSG_Stat	=	0x00a2
-_io_PSG_Ext_Reg	=	0x0010
-_io_PSG_Ext_Data	=	0x0011
-_io_PSG_Ext_Stat	=	0x0012
-_io_Printer_Control	=	0x0090
-_io_Printer_Data	=	0x0091
-_io_RTC_Reg	=	0x00b4
-_io_RTC_Data	=	0x00b5
-_io_Timer_Low	=	0x00e6
-_io_Timer_High	=	0x00e7
+_g_PSG_RegPort	=	0x00a0
+_g_PSG_DataPort	=	0x00a1
+_g_PSG_StatPort	=	0x00a2
+_g_PSG_Ext_RegPort	=	0x0010
+_g_PSG_Ext_DataPort	=	0x0011
+_g_PSG_Ext_StatPort	=	0x0012
+_g_Printer_ControlPort	=	0x0090
+_g_Printer_DataPort	=	0x0091
+_g_MSXMusic_IndexPort	=	0x007c
+_g_MSXMusic_DataPort	=	0x007d
+_g_VDP_DataPort	=	0x0098
+_g_VDP_RegPort	=	0x0099
+_g_VDP_AddrPort	=	0x0099
+_g_VDP_StatPort	=	0x0099
+_g_PortPrimarySlot	=	0x00a8
+_g_PortReadKeyboard	=	0x00a9
+_g_PortAccessKeyboard	=	0x00aa
+_g_PortControl	=	0x00ab
+_g_RTC_AddrPort	=	0x00b4
+_g_RTC_DataPort	=	0x00b5
+_g_MSXAudio_IndexPort	=	0x00c0
+_g_MSXAudio_DataPort	=	0x00c1
+_g_MSXAudio_IndexPort2	=	0x00c2
+_g_MSXAudio_DataPort2	=	0x00c3
+_g_Kanji_Level1LowPort	=	0x00d8
+_g_Kanji_Level1HighPort	=	0x00d9
+_g_Kanji_Level2LowPort	=	0x00da
+_g_Kanji_Level2HighPort	=	0x00db
+_g_TimerLowPort	=	0x00e6
+_g_TimerHighPort	=	0x00e7
 ;--------------------------------------------------------
 ; ram data
 ;--------------------------------------------------------
@@ -333,48 +343,48 @@ _g_VDPInitilized::
 ; code
 ;--------------------------------------------------------
 	.area _CODE
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:166: void VDP_SetModeFlag(u8 flag)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:166: void VDP_SetModeFlag(u8 flag)
 ;	---------------------------------
 ; Function VDP_SetModeFlag
 ; ---------------------------------
 _VDP_SetModeFlag::
 	ld	e, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:169: u8 reg1 = g_VDP_REGSAV[1];
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:169: u8 reg1 = g_VDP_REGSAV[1];
 	ld	a, (#_g_VDP_REGSAV + 1)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:170: reg1 &= 0b11100111;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:170: reg1 &= 0b11100111;
 	and	a, #0xe7
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:171: if (flag & 0b00001)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:171: if (flag & 0b00001)
 	bit	0, e
 	jr	z, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:172: reg1 |= 0b00010000;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:172: reg1 |= 0b00010000;
 	set	4, a
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:173: if (flag & 0b00010)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:173: if (flag & 0b00010)
 	bit	1, e
 	jr	z, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:174: reg1 |= 0b00001000;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:174: reg1 |= 0b00001000;
 	set	3, a
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:175: VDP_RegWriteBak(1, reg1);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:175: VDP_RegWriteBak(1, reg1);
 	ld	l, a
 	ld	a, #0x01
 	call	_VDP_RegWriteBak
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:178: u8 reg0 = g_VDP_REGSAV[0];
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:178: u8 reg0 = g_VDP_REGSAV[0];
 	ld	a, (#_g_VDP_REGSAV + 0)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:179: reg0 &= 0b11110001;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:179: reg0 &= 0b11110001;
 	and	a, #0xf1
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:180: flag >>= 1;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:180: flag >>= 1;
 	ld	a, e
 	srl	a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:181: flag &= 0b00001110;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:181: flag &= 0b00001110;
 	and	a, #0x0e
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:182: reg0 |= flag;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:182: reg0 |= flag;
 	or	a, c
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:183: VDP_RegWriteBak(0, reg0);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:183: VDP_RegWriteBak(0, reg0);
 	ld	l, a
 	xor	a, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:184: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:184: }
 	jp	_VDP_RegWriteBak
 _g_RDPRIM	=	0xf380
 _g_WRPRIM	=	0xf385
@@ -527,43 +537,43 @@ _g_ROMVersion	=	0x002b
 _g_MSXVER	=	0x002d
 _g_MSXMID	=	0x002e
 _g_CHAR_16	=	0x0034
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:231: void VDP_SetModeGraphic2()
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:231: void VDP_SetModeGraphic2()
 ;	---------------------------------
 ; Function VDP_SetModeGraphic2
 ; ---------------------------------
 _VDP_SetModeGraphic2::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:233: VDP_SetModeFlag(VDP_G2_MODE);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:233: VDP_SetModeFlag(VDP_G2_MODE);
 	ld	a, #0x04
 	call	_VDP_SetModeFlag
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:234: VDP_SetLayoutTable(VDP_G2_ADDR_NT);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:234: VDP_SetLayoutTable(VDP_G2_ADDR_NT);
 	ld	hl, #0x1800
 	call	_VDP_SetLayoutTable
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:235: VDP_SetColorTable(VDP_G2_ADDR_CT);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:235: VDP_SetColorTable(VDP_G2_ADDR_CT);
 	ld	hl, #0x2000
 	call	_VDP_SetColorTable
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:236: VDP_SetPatternTable(VDP_G2_ADDR_PT);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:236: VDP_SetPatternTable(VDP_G2_ADDR_PT);
 	ld	hl, #0x0000
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:241: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:241: }
 	jp	_VDP_SetPatternTable
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:252: void VDP_ClearVRAM()
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:252: void VDP_ClearVRAM()
 ;	---------------------------------
 ; Function VDP_ClearVRAM
 ; ---------------------------------
 _VDP_ClearVRAM::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:255: VDP_FillVRAM_16K(0, 0x0000, 0x4000);  // Clear 16 KB of VRAM
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:255: VDP_FillVRAM_16K(0, 0x0000, 0x4000);  // Clear 16 KB of VRAM
 	ld	hl, #0x4000
 	push	hl
 	ld	de, #0x0000
 	xor	a, a
 	call	_VDP_FillVRAM_16K
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:264: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:264: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:275: void VDP_WriteVRAM_16K(const u8* src, u16 dest, u16 count)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:275: void VDP_WriteVRAM_16K(const u8* src, u16 dest, u16 count)
 ;	---------------------------------
 ; Function VDP_WriteVRAM_16K
 ; ---------------------------------
 _VDP_WriteVRAM_16K::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:344: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:344: __endasm;
 	ld iy, #2
 	add iy, sp
 	ld a, e
@@ -586,16 +596,16 @@ wrt16_loop_start:
 	dec d
 	jp nz, wrt16_loop_start
 wrt16_loop_end:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:345: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:345: }
 	pop	hl
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:354: void VDP_FillVRAM_16K(u8 value, u16 dest, u16 count) __NAKED // Stack: 4 bytes
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:354: void VDP_FillVRAM_16K(u8 value, u16 dest, u16 count) __NAKED // Stack: 4 bytes
 ;	---------------------------------
 ; Function VDP_FillVRAM_16K
 ; ---------------------------------
 _VDP_FillVRAM_16K::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:405: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:405: __endasm;
 	ld c, a
 	ld a, e
 	di
@@ -619,13 +629,13 @@ fll16_loop_start:
 fll16_loop_end:
 	ei
 	jp (iy)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:406: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:524: void VDP_ReadVRAM_16K(u16 src, u8* dest, u16 count)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:406: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:519: void VDP_ReadVRAM_16K(u16 src, u8* dest, u16 count)
 ;	---------------------------------
 ; Function VDP_ReadVRAM_16K
 ; ---------------------------------
 _VDP_ReadVRAM_16K::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:594: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:589: __endasm;
 	ld iy, #2
 	add iy, sp
 	ld a, l
@@ -648,16 +658,16 @@ rd16_loop_start:
 	dec d
 	jp nz, rd16_loop_start
 rd16_loop_end:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:595: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:590: }
 	pop	hl
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:605: u8 VDP_Peek_16K(u16 dest) __NAKED __PRESERVES(b, c, d, e, iyl, iyh)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:600: u8 VDP_Peek_16K(u16 dest) __NAKED __PRESERVES(b, c, d, e, iyl, iyh)
 ;	---------------------------------
 ; Function VDP_Peek_16K
 ; ---------------------------------
 _VDP_Peek_16K::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:641: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:636: __endasm;
 	ld a, l
 	di
 	out (0x99), a
@@ -668,13 +678,13 @@ _VDP_Peek_16K::
 	ei
 	in a, (0x98)
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:642: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:650: void VDP_Poke_16K(u8 val, u16 dest) __PRESERVES(c, h, l, iyl, iyh)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:637: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:645: void VDP_Poke_16K(u8 val, u16 dest) __PRESERVES(c, h, l, iyl, iyh)
 ;	---------------------------------
 ; Function VDP_Poke_16K
 ; ---------------------------------
 _VDP_Poke_16K::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:687: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:682: __endasm;
 	ld b, a
 	ld a, e
 	di
@@ -687,48 +697,48 @@ _VDP_Poke_16K::
 	ld a, b
 	ei
 	out (0x98), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:688: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:683: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1460: void VDP_Initialize()
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1455: void VDP_Initialize()
 ;	---------------------------------
 ; Function VDP_Initialize
 ; ---------------------------------
 _VDP_Initialize::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1468: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1463: __endasm;
 	ld hl, #0xF3DF
 	ld de, #_g_VDP_REGSAV+0
 	ld bc, #8
 	ldir
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1491: g_VDPInitilized = TRUE;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1486: g_VDPInitilized = TRUE;
 	ld	hl, #_g_VDPInitilized
 	ld	(hl), #0x01
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1493: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1488: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1501: void VDP_SetMode(const u8 mode)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1496: void VDP_SetMode(const u8 mode)
 ;	---------------------------------
 ; Function VDP_SetMode
 ; ---------------------------------
 _VDP_SetMode::
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1504: if (!g_VDPInitilized)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1499: if (!g_VDPInitilized)
 	ld	a, (_g_VDPInitilized+0)
 	or	a, a
 	jr	nz, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1505: VDP_Initialize();
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1500: VDP_Initialize();
 	push	bc
 	call	_VDP_Initialize
 	pop	bc
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1512: g_VDP_Data.Mode = mode;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1507: g_VDP_Data.Mode = mode;
 	ld	hl, #_g_VDP_Data
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1513: switch (mode)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1508: switch (mode)
 	ld	a,c
 	ld	(hl),a
 	sub	a, #0x03
 	jr	nz, 00110$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1542: VDP_SetModeGraphic2();
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1537: VDP_SetModeGraphic2();
 	call	_VDP_SetModeGraphic2
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:710: inline void VDP_EnableDisplay(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_BL, enable ? R01_BL : 0); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:710: inline void VDP_EnableDisplay(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_BL, enable ? R01_BL : 0); }
 00110$:
 	ld	a, #0x40
 	push	af
@@ -736,22 +746,22 @@ _VDP_SetMode::
 	ld	l, #0xbf
 	ld	a, #0x01
 	call	_VDP_RegWriteBakMask
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:717: inline void VDP_EnableVBlank(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_IE0, enable ? R01_IE0 : 0); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:717: inline void VDP_EnableVBlank(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_IE0, enable ? R01_IE0 : 0); }
 	ld	a, #0x20
 	push	af
 	inc	sp
 	ld	l, #0xdf
 	ld	a, #0x01
 	call	_VDP_RegWriteBakMask
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1625: VDP_EnableVBlank(TRUE);
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1648: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1620: VDP_EnableVBlank(TRUE);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1643: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1654: u8 VDP_GetVersion() __NAKED
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1649: u8 VDP_GetVersion() __NAKED
 ;	---------------------------------
 ; Function VDP_GetVersion
 ; ---------------------------------
 _VDP_GetVersion::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1723: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1718: __endasm;
 VDP_GetVersionAsm:
 	call VDP_IsTMS9918A
 	ret z
@@ -802,13 +812,13 @@ VDP_IsTMS9918A_Wait:
 	ex af, af'					; '
 	and #0b01000000
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1724: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1732: void VDP_RegWrite(u8 reg, u8 value) __PRESERVES(b, c, d, e, iyl, iyh)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1719: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1727: void VDP_RegWrite(u8 reg, u8 value) __PRESERVES(b, c, d, e, iyl, iyh)
 ;	---------------------------------
 ; Function VDP_RegWrite
 ; ---------------------------------
 _VDP_RegWrite::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1746: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1741: __endasm;
 	ld h, a
 	ld a, l
 	di
@@ -817,14 +827,14 @@ _VDP_RegWrite::
 	add #0x80
 	ei
 	out (0x99), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1747: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1742: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1755: void VDP_RegWriteBak(u8 reg, u8 value) __PRESERVES(d, e, iyl, iyh)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1750: void VDP_RegWriteBak(u8 reg, u8 value) __PRESERVES(d, e, iyl, iyh)
 ;	---------------------------------
 ; Function VDP_RegWriteBak
 ; ---------------------------------
 _VDP_RegWriteBak::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1775: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1770: __endasm;
 	ld c, a
 	ld a, l
 	ld b, #0
@@ -837,9 +847,9 @@ _VDP_RegWriteBak::
 	add #0x80
 	ei
 	out (0x99), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1776: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1771: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1785: void VDP_RegWriteBakMask(u8 reg, u8 mask, u8 flag)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1780: void VDP_RegWriteBakMask(u8 reg, u8 mask, u8 flag)
 ;	---------------------------------
 ; Function VDP_RegWriteBakMask
 ; ---------------------------------
@@ -849,7 +859,7 @@ _VDP_RegWriteBakMask::
 	add	ix, sp
 	ld	c, a
 	ld	e, l
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1787: u8 value = g_VDP_REGSAV[reg];
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1782: u8 value = g_VDP_REGSAV[reg];
 	ld	hl, #_g_VDP_REGSAV+0
 	ld	a, c
 	add	a, l
@@ -858,102 +868,102 @@ _VDP_RegWriteBakMask::
 	adc	a, h
 	ld	h, a
 	ld	a, (hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1788: value &= mask;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1783: value &= mask;
 	and	a, e
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1789: value |= flag;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1784: value |= flag;
 	or	a, 4 (ix)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1790: VDP_RegWriteBak(reg, value);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1785: VDP_RegWriteBak(reg, value);
 	ld	l, a
 	ld	a, c
 	call	_VDP_RegWriteBak
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1791: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1786: }
 	pop	ix
 	pop	hl
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1795: u8 VDP_ReadDefaultStatus() __NAKED __PRESERVES(b, c, d, e, h, l, iyl, iyh)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1790: u8 VDP_ReadDefaultStatus() __NAKED __PRESERVES(b, c, d, e, h, l, iyl, iyh)
 ;	---------------------------------
 ; Function VDP_ReadDefaultStatus
 ; ---------------------------------
 _VDP_ReadDefaultStatus::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1800: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1795: __endasm;
 	in a, (0x99)
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1801: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1818: void VDP_SetLayoutTable(VADDR addr)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1796: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1813: void VDP_SetLayoutTable(VADDR addr)
 ;	---------------------------------
 ; Function VDP_SetLayoutTable
 ; ---------------------------------
 _VDP_SetLayoutTable::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1820: g_ScreenLayoutLow = (u16)addr;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1815: g_ScreenLayoutLow = (u16)addr;
 	ld	(_g_ScreenLayoutLow), hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1823: reg = (u8)(addr >> 10);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1818: reg = (u8)(addr >> 10);
 	ld	a, h
 	rrca
 	rrca
 	and	a, #0x3f
 	ld	c, #0x00
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1844: VDP_RegWrite(2, reg);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1839: VDP_RegWrite(2, reg);
 	ld	l, a
 	ld	a, #0x02
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1849: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1844: }
 	jp	_VDP_RegWrite
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1853: void VDP_SetColorTable(VADDR addr)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1848: void VDP_SetColorTable(VADDR addr)
 ;	---------------------------------
 ; Function VDP_SetColorTable
 ; ---------------------------------
 _VDP_SetColorTable::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1855: g_ScreenColorLow = (u16)addr;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1850: g_ScreenColorLow = (u16)addr;
 	ld	(_g_ScreenColorLow), hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1858: reg = (u8)(addr >> 6);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1853: reg = (u8)(addr >> 6);
 	add	hl, hl
 	add	hl, hl
 	ld	c, h
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1859: switch (g_VDP_Data.Mode)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1854: switch (g_VDP_Data.Mode)
 	ld	a, (#_g_VDP_Data + 0)
 	cp	a, #0x03
 	jr	nz, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1879: reg |= 0b1111111;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1874: reg |= 0b1111111;
 	ld	a, c
 	or	a, #0x7f
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1881: };	
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1876: };	
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1882: VDP_RegWrite(3, reg);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1877: VDP_RegWrite(3, reg);
 	ld	l, c
 	ld	a, #0x03
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1890: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1885: }
 	jp	_VDP_RegWrite
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1894: void VDP_SetPatternTable(VADDR addr)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1889: void VDP_SetPatternTable(VADDR addr)
 ;	---------------------------------
 ; Function VDP_SetPatternTable
 ; ---------------------------------
 _VDP_SetPatternTable::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1896: g_ScreenPatternLow = (u16)addr;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1891: g_ScreenPatternLow = (u16)addr;
 	ld	(_g_ScreenPatternLow), hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1899: reg = (u8)(addr >> 11);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1894: reg = (u8)(addr >> 11);
 	ld	a, h
 	rrca
 	rrca
 	rrca
 	and	a, #0x1f
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1900: switch (g_VDP_Data.Mode)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1895: switch (g_VDP_Data.Mode)
 	ld	a, (#_g_VDP_Data + 0)
 	cp	a, #0x03
 	jr	nz, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1914: reg |= 0b11;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1909: reg |= 0b11;
 	ld	a, c
 	or	a, #0x03
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1915: };
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1910: };
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1916: VDP_RegWrite(4, reg);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1911: VDP_RegWrite(4, reg);
 	ld	l, c
 	ld	a, #0x04
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:1921: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:1916: }
 	jp	_VDP_RegWrite
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2218: void VDP_LoadPattern_GM2(const u8* src, u8 count, u8 offset)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2213: void VDP_LoadPattern_GM2(const u8* src, u8 count, u8 offset)
 ;	---------------------------------
 ; Function VDP_LoadPattern_GM2
 ; ---------------------------------
@@ -963,7 +973,7 @@ _VDP_LoadPattern_GM2::
 	add	ix, sp
 	ld	c, l
 	ld	b, h
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2220: u16 cnt = count == 0 ? 256 * 8 : count * 8;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2215: u16 cnt = count == 0 ? 256 * 8 : count * 8;
 	ld	a, 4 (ix)
 	or	a, a
 	jr	nz, 00103$
@@ -976,7 +986,7 @@ _VDP_LoadPattern_GM2::
 	add	hl, hl
 	add	hl, hl
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2221: u16 dst = g_ScreenPatternLow + (offset * 8);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2216: u16 dst = g_ScreenPatternLow + (offset * 8);
 	ld	e, 5 (ix)
 	ld	d, #0x00
 	ex	de, hl
@@ -988,7 +998,7 @@ _VDP_LoadPattern_GM2::
 	add	iy, de
 	push	iy
 	pop	de
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2222: VDP_WriteVRAM(src, dst, g_ScreenPatternHigh, cnt);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2217: VDP_WriteVRAM(src, dst, g_ScreenPatternHigh, cnt);
 	push	hl
 	push	bc
 	push	de
@@ -999,11 +1009,11 @@ _VDP_LoadPattern_GM2::
 	pop	de
 	pop	bc
 	pop	hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2223: dst += 0x800;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2218: dst += 0x800;
 	ld	a, d
 	add	a, #0x08
 	ld	d, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2224: VDP_WriteVRAM(src, dst, g_ScreenPatternHigh, cnt);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2219: VDP_WriteVRAM(src, dst, g_ScreenPatternHigh, cnt);
 	push	hl
 	push	bc
 	push	de
@@ -1014,21 +1024,21 @@ _VDP_LoadPattern_GM2::
 	pop	de
 	pop	bc
 	pop	hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2225: dst += 0x800;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2220: dst += 0x800;
 	ld	a, d
 	add	a, #0x08
 	ld	d, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2226: VDP_WriteVRAM(src, dst, g_ScreenPatternHigh, cnt);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2221: VDP_WriteVRAM(src, dst, g_ScreenPatternHigh, cnt);
 	push	hl
 	ld	l, c
 	ld	h, b
 	call	_VDP_WriteVRAM_16K
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2227: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2222: }
 	pop	ix
 	pop	hl
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2231: void VDP_LoadColor_GM2(const u8* src, u8 count, u8 offset)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2226: void VDP_LoadColor_GM2(const u8* src, u8 count, u8 offset)
 ;	---------------------------------
 ; Function VDP_LoadColor_GM2
 ; ---------------------------------
@@ -1038,7 +1048,7 @@ _VDP_LoadColor_GM2::
 	add	ix, sp
 	ld	c, l
 	ld	b, h
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2233: u16 cnt = count == 0 ? 256 * 8 : count * 8;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2228: u16 cnt = count == 0 ? 256 * 8 : count * 8;
 	ld	a, 4 (ix)
 	or	a, a
 	jr	nz, 00103$
@@ -1051,7 +1061,7 @@ _VDP_LoadColor_GM2::
 	add	hl, hl
 	add	hl, hl
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2234: u16 dst = g_ScreenColorLow + (offset * 8);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2229: u16 dst = g_ScreenColorLow + (offset * 8);
 	ld	e, 5 (ix)
 	ld	d, #0x00
 	ex	de, hl
@@ -1063,7 +1073,7 @@ _VDP_LoadColor_GM2::
 	add	iy, de
 	push	iy
 	pop	de
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2235: VDP_WriteVRAM(src, dst, g_ScreenColorHigh, cnt);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2230: VDP_WriteVRAM(src, dst, g_ScreenColorHigh, cnt);
 	push	hl
 	push	bc
 	push	de
@@ -1074,11 +1084,11 @@ _VDP_LoadColor_GM2::
 	pop	de
 	pop	bc
 	pop	hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2236: dst += 0x800;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2231: dst += 0x800;
 	ld	a, d
 	add	a, #0x08
 	ld	d, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2237: VDP_WriteVRAM(src, dst, g_ScreenColorHigh, cnt);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2232: VDP_WriteVRAM(src, dst, g_ScreenColorHigh, cnt);
 	push	hl
 	push	bc
 	push	de
@@ -1089,21 +1099,21 @@ _VDP_LoadColor_GM2::
 	pop	de
 	pop	bc
 	pop	hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2238: dst += 0x800;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2233: dst += 0x800;
 	ld	a, d
 	add	a, #0x08
 	ld	d, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2239: VDP_WriteVRAM(src, dst, g_ScreenColorHigh, cnt);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2234: VDP_WriteVRAM(src, dst, g_ScreenColorHigh, cnt);
 	push	hl
 	ld	l, c
 	ld	h, b
 	call	_VDP_WriteVRAM_16K
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2240: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2235: }
 	pop	ix
 	pop	hl
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2244: void VDP_WriteLayout_GM2(const u8* src, u8 dx, u8 dy, u8 nx, u8 ny)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2239: void VDP_WriteLayout_GM2(const u8* src, u8 dx, u8 dy, u8 nx, u8 ny)
 ;	---------------------------------
 ; Function VDP_WriteLayout_GM2
 ; ---------------------------------
@@ -1114,7 +1124,7 @@ _VDP_WriteLayout_GM2::
 	push	af
 	ld	c, l
 	ld	b, h
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2246: u16 dst = g_ScreenLayoutLow + (dy * 32) + dx;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2241: u16 dst = g_ScreenLayoutLow + (dy * 32) + dx;
 	ld	l, 5 (ix)
 	ld	h, #0x00
 	add	hl, hl
@@ -1128,13 +1138,13 @@ _VDP_WriteLayout_GM2::
 	ld	d, #0x00
 	add	hl, de
 	ex	(sp), hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2247: for (u8 y = 0; y < ny; ++y)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2242: for (u8 y = 0; y < ny; ++y)
 	ld	l, #0x00
 00103$:
 	ld	a, l
 	sub	a, 7 (ix)
 	jr	nc, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2249: VDP_WriteVRAM(src, dst, g_ScreenLayoutHigh, nx);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2244: VDP_WriteVRAM(src, dst, g_ScreenLayoutHigh, nx);
 	ld	e, 6 (ix)
 	ld	d, #0x00
 	push	hl
@@ -1147,14 +1157,14 @@ _VDP_WriteLayout_GM2::
 	call	_VDP_WriteVRAM_16K
 	pop	bc
 	pop	hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2250: src += nx;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2245: src += nx;
 	ld	a, c
 	add	a, 6 (ix)
 	ld	c, a
 	jr	nc, 00124$
 	inc	b
 00124$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2251: dst += 32;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2246: dst += 32;
 	ld	a, -2 (ix)
 	ld	d, -1 (ix)
 	add	a, #0x20
@@ -1165,18 +1175,18 @@ _VDP_WriteLayout_GM2::
 	inc	sp
 	inc	sp
 	push	de
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2247: for (u8 y = 0; y < ny; ++y)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2242: for (u8 y = 0; y < ny; ++y)
 	inc	l
 	jp	00103$
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2253: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2248: }
 	ld	sp, ix
 	pop	ix
 	pop	hl
 	pop	af
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2257: void VDP_FillLayout_GM2(u8 value, u8 dx, u8 dy, u8 nx, u8 ny)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2252: void VDP_FillLayout_GM2(u8 value, u8 dx, u8 dy, u8 nx, u8 ny)
 ;	---------------------------------
 ; Function VDP_FillLayout_GM2
 ; ---------------------------------
@@ -1186,7 +1196,7 @@ _VDP_FillLayout_GM2::
 	add	ix, sp
 	ld	c, a
 	ld	b, l
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2259: u16 dst = g_ScreenLayoutLow + (dy * 32) + dx;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2254: u16 dst = g_ScreenLayoutLow + (dy * 32) + dx;
 	ld	l, 4 (ix)
 	ld	h, #0x00
 	add	hl, hl
@@ -1200,13 +1210,13 @@ _VDP_FillLayout_GM2::
 	ld	d, #0x00
 	add	hl, de
 	ex	de, hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2260: for (u8 y = 0; y < ny; ++y)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2255: for (u8 y = 0; y < ny; ++y)
 	ld	b, #0x00
 00103$:
 	ld	a, b
 	sub	a, 6 (ix)
 	jr	nc, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2262: VDP_FillVRAM(value, dst, g_ScreenLayoutHigh, nx);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2257: VDP_FillVRAM(value, dst, g_ScreenLayoutHigh, nx);
 	ld	l, 5 (ix)
 	ld	h, #0x00
 	push	bc
@@ -1216,15 +1226,15 @@ _VDP_FillLayout_GM2::
 	call	_VDP_FillVRAM_16K
 	pop	de
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2263: dst += 32;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2258: dst += 32;
 	ld	hl, #0x0020
 	add	hl, de
 	ex	de, hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2260: for (u8 y = 0; y < ny; ++y)
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2255: for (u8 y = 0; y < ny; ++y)
 	inc	b
 	jp	00103$
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.c:2265: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.c:2260: }
 	pop	ix
 	pop	hl
 	pop	af

@@ -87,12 +87,14 @@
 //      maiusculas, numeros e pontuacao (ASCII 0x21 a 0x5F).
 //    - Velocidade: g_Grav60 (quadros por linha a 60 Hz, por nivel).
 //    - Tempos da animacao: FLY_GAP, FLY_LEN, FLY_HOLD e, no olho, FLY_DARK.
+//    - Caveira: olho em FLY_EYE_X/Y e g_EyeCol (cintilar); frase ao lado
+//      em g_Taunt (FLY_TXT_X/Y).
 //
 // 7. CUIDADOS
 //
 //    - O crt0 NAO zera a RAM: toda global lida antes de ser escrita precisa
 //      ser zerada em main (ou na funcao Go* que a usa).
-//    - ROM de 16 KB: o arquivo .map em out/ mostra quanto sobra. Tabelas
+//    - ROM de 16 KB: o .map em out/ mostra quanto sobra. Tabelas
 //      grandes custam caro; prefira u8 e calculos simples.
 //    - SDCC/Z80: u8 e mais rapido que u16/u32; evite multiplicar e dividir
 //      dentro de lacos (por isso g_ShapeOff e as tabelas prontas).
@@ -141,7 +143,7 @@
 #define T_BOX_BL	14
 #define T_BOX_BR	15
 #define T_WELL		16
-#define T_EYE		19	// olho da caveira: um bloco so (17 e 18 sao blocos extras)
+#define T_EYE		19	// olho da caveira, vermelho (17 e 18 sao blocos extras)
 #define T_BLANK		0x20
 #define T_ICON		0xE0	// 14 tiles: miniatura de cada peca em 16x8
 
@@ -377,33 +379,48 @@ static const Fly g_Fly[FLY_N] =
 	{ 6,0,C1_LIGHT, 25, 5,0, 13,14,1 },	// L -> I claro
 };
 #else
-#define FLY_N		16
+#define FLY_N		17
 #define FLY_GAP		3
-// Caveira pequena (10x8, colunas 11 a 20, linhas 9 a 16): ROSTO4 de
-// rosto_moau_exp1.txt, com 2 blocos a mais nas pontas da linha de cima para
-// fechar 64 blocos = as 16 pecas do logo, sem nenhuma vinda de baixo.
-// Olhos numa linha so. Mesmas cores da caveira grande (luz da esquerda).
-// Com o rosto pronto, um olho vermelho cintila na orbita esquerda.
+// Caveira pequena (10x8, colunas 11 a 20, linhas 9 a 16), desenhada no
+// Tetromino Maker (caveira.json / caveira.png na pasta do projeto). Vazios:
+// orbitas e nariz em L. Cores do titulo: S verde, T magenta, I e L amarelos;
+// rosto ciano a esquerda, azul a direita e tres blocos cinza soltos.
+// As 16 pecas do logo descem (algumas trocam de formato) e uma I sobe de
+// baixo. Os cinza sao pecas cinza cobertas em parte por pecas que vem
+// depois na tabela (desenhadas por cima): ficam so 1 ou 2 blocos a mostra.
+// Olho: um bloco so (FLY_EYE_X/Y, tile T_EYE) que cintila em vermelho.
+// Desenho (Y amarelo, G S verde, M T magenta, c ciano, b azul, g cinza,
+// r olho), colunas 11 a 20:
+//    9   . . G G Y Y Y Y M g
+//   10   . G G Y Y Y Y Y M M
+//   11   c Y Y Y g b b b M g
+//   12   c . . r . . b . . .
+//   13   c c c Y b b . b b M
+//   14   c c c Y b b . b M M
+//   15   . c c Y Y b . b b M
+//   16   . c c b b b . b b b
+// Com o olho aceso, a frase PROVOCATIO / ACCEPTA / EST aparece a direita.
 #define FLY_EYE_X	14
 #define FLY_EYE_Y	12
 static const Fly g_Fly[FLY_N] =
 {
-	{ 0,0, 1,  3, 3,1, 10,13,1 },	// I -> I amarelo
-	{ 2,2, 1,  4, 0,2, 11, 9,1 },	// T -> T amarelo
-	{ 6,0,C1_LIGHT,  8, 0,2, 13,14,0 },	// L -> I claro
-	{ 5,0,C1_LIGHT,  8, 3,0, 13,13,0 },	// J -> I claro
-	{ 5,0,C1_LIGHT,  8, 5,0, 13,12,0 },	// J -> I claro
-	{ 0,0, 1, 11, 3,1,  9,11,1 },	// I -> I amarelo
-	{ 2,2,C1_LIGHT, 12, 0,2, 13, 8,2 },	// T -> T claro
-	{ 0,0,C1_NAVY, 14, 3,1, 13,10,0 },	// I -> I marinho
-	{ 6,6, 7, 16, 0,2, 17,15,0 },	// L -> L cinza
-	{ 6,6,C1_NAVY, 17, 2,0, 18,10,0 },	// L -> L marinho
-	{ 3,3,C1_LIGHT, 17, 4,1, 15, 9,0 },	// S -> S claro
-	{ 5,2, 7, 21, 1,1, 18, 8,2 },	// J -> T cinza
-	{ 5,5, 7, 21, 4,3, 16,10,1 },	// J -> J cinza
-	{ 6,0,C1_LIGHT, 25, 0,2, 13,15,0 },	// L -> I claro
-	{ 5,1, 7, 25, 3,0, 17,12,0 },	// J -> O cinza
-	{ 6,0, 5, 25, 5,0, 18,13,1 },	// L -> I azul
+	{ 0,0,0,  3, 3,1, 11,13,1 },	// I -> I ciano
+	{ 2,2,2,  4, 0,2, 19,13,3 },	// T -> T magenta
+	{ 6,6,1,  8, 0,2, 12,10,0 },	// L -> L amarelo
+	{ 5,2,7,  8, 3,0, 19, 9,3 },	// J -> T cinza (so sobram 2 blocos: o T magenta cobre o resto)
+	{ 5,1,5,  8, 5,0, 14,12,0 },	// J -> O azul
+	{ 2,2,2, 12, 0,2, 18, 9,1 },	// T -> T magenta
+	{ 0,0,1, 14, 3,1, 15, 8,0 },	// I -> I amarelo
+	{ 6,6,0, 16, 0,2, 10,11,1 },	// L -> L ciano
+	{ 6,6,1, 17, 2,0, 13,13,1 },	// L -> L amarelo
+	{ 3,3,3, 17, 4,1, 12, 9,0 },	// S -> S verde
+	{ 0,0,7, 15,20,0, 15,10,0 },	// sobe: I cinza (so sobra 1 bloco: o T azul cobre o resto)
+	{ 5,5,5, 21, 1,1, 17,13,1 },	// J -> J azul
+	{ 5,2,5, 21, 4,3, 16,10,2 },	// J -> T azul
+	{ 6,6,5, 25, 0,2, 14,15,0 },	// L -> L azul
+	{ 5,2,5, 25, 3,0, 18,15,0 },	// J -> T azul
+	{ 6,6,0, 25, 5,0, 11,14,3 },	// L -> L ciano
+	{ 0,0,1, 11, 3,1, 15, 9,0 },	// I -> I amarelo
 };
 #endif
 
@@ -527,6 +544,7 @@ static u32 g_Hi;			// recorde (so na RAM: some ao desligar)
 // Buffers e animacao
 static u8 g_Buf[32];		// uma linha de tiles montada antes de ir para a VRAM
 static u8 g_Scr[32 * (FLY_ROWS + 4)];	// copia das linhas de cima da tela para a animacao, com folga
+static u8 g_EyeLast;		// cor atual do tile do olho (Fly_Lights so regrava se mudar)
 static u8 g_FlyT;			// passo atual da animacao da abertura
 // Deslocamento de cada bloco dentro de g_Scr (y * 32 + x), por peca e giro.
 // Montado de g_Shape em Gfx_Init.
@@ -640,6 +658,18 @@ static void Tile_Load(u8 idx, const u8* pat, const u8* col)
 	VDP_LoadColor_GM2(col, 1, idx);
 }
 
+// Pinta um tile de uma cor so (pixels acesos = c, apagados = fundo), sem
+// mexer no desenho. Usado no olho da caveira.
+static void Tile_Color(u8 idx, u8 c)
+{
+	u8 col[8];
+	u8 j;
+
+	for (j = 0; j < 8; j++)
+		col[j] = (u8)((c << 4) | C_PAGE);
+	VDP_LoadColor_GM2(col, 1, idx);
+}
+
 // Miniatura da peca k em 2 tiles (16x8), quadradinhos de 3 px com 1 px de folga,
 // centrada. A linha de cima de cada quadradinho usa a cor clara.
 static void Icon_Make(u8 k)
@@ -721,10 +751,11 @@ static void Gfx_Init(void)
 	Brick_Load(C1_NAVY + 1, C_LBLUE, C_DBLUE, C_BLACK);
 	Brick_Load(C1_LIGHT + 1, C_WHITE, C_WHITE, C_GRAY);
 
-	// Olho: um bloco so, vermelho (a cor muda durante a animacao, em Fly_Eye)
+	// Olho: blocos vermelhos (a cor muda durante a animacao, em Fly_Lights)
 	for (j = 0; j < 8; j++)
 		col[j] = (u8)((C_DRED << 4) | C_PAGE);
 	Tile_Load(T_EYE, g_PatBrick, col);
+
 
 	// Flash de linha completa
 	for (j = 0; j < 8; j++)
@@ -1466,6 +1497,8 @@ static void GoTitle(void)
 	Cls();
 	Logo();
 	TextC(0, 32, 8, "W A V E", F_WHITE);
+	Put(10, 8, T_FRAME);	// blocos cinza dos lados de WAVE, um espaco antes e depois
+	Put(20, 8, T_FRAME);
 	Text(8, 10, "RECORD", F_CYAN);
 	Num(17, 10, g_Hi, 8);
 	Text(8, 12, "LAST", F_CYAN);
@@ -1488,6 +1521,11 @@ static void GoTitle(void)
 static void GoFly(void)
 {
 	Fill(0, FLY_ROWS, 32, FOOT_Y - FLY_ROWS, T_BLANK);
+#ifdef FLY_EYE_X
+	// Cor inicial do olho (a animacao anterior deixou o tile apagado)
+	g_EyeLast = C_DRED;
+	Tile_Color(T_EYE, C_DRED);
+#endif
 	Fly_Init();
 	g_FlyT = 0;
 	g_State = ST_FLY;
@@ -1679,7 +1717,7 @@ static void Title_Frame(void)
 }
 
 #ifdef FLY_EYE_X
-// Cintilar de brasa: uma cor por passo, com um apagao de vez em quando.
+// Olho: cintilar de brasa, uma cor por passo, com um apagao de vez em quando.
 static const u8 g_EyeCol[16] =
 {
 	C_DRED, C_RED, C_LRED, C_LRED, C_RED, C_LRED, C_RED, C_DRED,
@@ -1692,15 +1730,17 @@ static const u8 g_EyeCol[16] =
 #define FLY_DARK	6
 #define FLY_FADE	(15 + FLY_DARK)
 
-// Olho vermelho: recoloca o tile do olho em g_Scr (que e limpa a cada passo)
-// e troca a cor do tile T_EYE so quando ela muda (gravar na VRAM custa).
-static void Fly_Eye(void)
+// Frase a direita da caveira, uma palavra por linha, enquanto o olho brilha.
+#define FLY_TXT_X	22
+#define FLY_TXT_Y	11
+static const c8* const g_Taunt[3] = { "PROVOCATIO", "ACCEPTA", "EST" };
+
+// Olho e frase, chamada a cada passo depois do rosto pronto (s = passos desde
+// entao). O olho e posto em g_Scr (limpa a cada passo). So a cor do tile
+// muda, e so e regravada na VRAM quando muda (gravar custa).
+static void Fly_Lights(u8 s)
 {
-	static u8 last = 0xFF;
-	u8 s = (u8)(g_FlyT - ((FLY_N - 1) * FLY_GAP + FLY_LEN));
-	u8 c;
-	u8 col[8];
-	u8 j;
+	u8 c, i;
 
 	if (s < FLY_HOLD)
 		c = g_EyeCol[g_FlyT & 15];
@@ -1711,12 +1751,19 @@ static void Fly_Eye(void)
 	}
 
 	g_Scr[(FLY_EYE_Y << 5) + FLY_EYE_X] = T_EYE;
-	if (c == last)
-		return;
-	last = c;
-	for (j = 0; j < 8; j++)
-		col[j] = (u8)((c << 4) | C_PAGE);
-	VDP_LoadColor_GM2(col, 1, T_EYE);
+	for (i = 0; i < 3; i++)
+	{
+		const c8* t = g_Taunt[i];
+		u8* d = &g_Scr[((FLY_TXT_Y + i) << 5) + FLY_TXT_X];
+
+		while (*t)
+			*d++ = (u8)(*t++ + F_WHITE);
+	}
+	if (c != g_EyeLast)
+	{
+		g_EyeLast = c;
+		Tile_Color(T_EYE, c);
+	}
 }
 #endif
 
@@ -1738,7 +1785,7 @@ static void Fly_Frame(void)
 	Fly_Draw();
 #ifdef FLY_EYE_X
 	if (g_FlyT >= (FLY_N - 1) * FLY_GAP + FLY_LEN)
-		Fly_Eye();
+		Fly_Lights((u8)(g_FlyT - ((FLY_N - 1) * FLY_GAP + FLY_LEN)));
 #endif
 	VDP_WriteVRAM_16K(g_Scr, VRAM_NT, 32 * FLY_ROWS);
 	g_FlyT++;

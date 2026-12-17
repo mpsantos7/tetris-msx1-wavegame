@@ -45,27 +45,27 @@ _g_StackAddress::
 ; code
 ;--------------------------------------------------------
 	.area _CODE
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:29: u16 Mem_GetStackAddress() __NAKED
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/memory.c:29: u16 Mem_GetStackAddress() __NAKED
 ;	---------------------------------
 ; Function Mem_GetStackAddress
 ; ---------------------------------
 _Mem_GetStackAddress::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:35: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/memory.c:35: __endasm;
 	ld (_g_StackAddress), sp
 	ld de, (_g_StackAddress)
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:36: }
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:152: void Mem_Set_16b(u16 val, void* dest, u16 size) __NAKED
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/memory.c:36: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/memory.c:150: void Mem_Set_16b(u16 val, void* dest, u16 size)
 ;	---------------------------------
 ; Function Mem_Set_16b
 ; ---------------------------------
 _Mem_Set_16b::
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:187: __endasm;
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/memory.c:185: __endasm;
 	push de
 	ex de, hl
-	ld (hl), e
-	inc hl
 	ld (hl), d
+	inc hl
+	ld (hl), e
 	inc hl
 	ex de, hl
 	pop hl
@@ -76,7 +76,10 @@ _Mem_Set_16b::
 	ldir
 mem_fill16_end:
 	jp (iy)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/memory.c:188: }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/memory.c:186: }
+	pop	hl
+	pop	af
+	jp	(hl)
 	.area _CODE
 	.area _INITIALIZER
 	.area _CABS (ABS)

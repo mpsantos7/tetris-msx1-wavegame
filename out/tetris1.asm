@@ -231,27 +231,37 @@
 ;--------------------------------------------------------
 ; special function registers
 ;--------------------------------------------------------
-_io_PPI_Slot	=	0x00a8
-_io_PPI_KBRead	=	0x00a9
-_io_PPI_KBAccess	=	0x00aa
-_io_PPI_Control	=	0x00ab
-_io_VDP_Data	=	0x0098
-_io_VDP_Reg	=	0x0099
-_io_VDP_Addr	=	0x0099
-_io_VDP_Stat	=	0x0099
-_io_PSG_Reg	=	0x00a0
-_io_PSG_Data	=	0x00a1
-_io_PSG_Stat	=	0x00a2
-_io_PSG_Ext_Reg	=	0x0010
-_io_PSG_Ext_Data	=	0x0011
-_io_PSG_Ext_Stat	=	0x0012
-_io_Printer_Control	=	0x0090
-_io_Printer_Data	=	0x0091
-_io_RTC_Reg	=	0x00b4
-_io_RTC_Data	=	0x00b5
-_io_Timer_Low	=	0x00e6
-_io_Timer_High	=	0x00e7
-_io_WaveGame	=	0x0092
+_g_PSG_RegPort	=	0x00a0
+_g_PSG_DataPort	=	0x00a1
+_g_PSG_StatPort	=	0x00a2
+_g_PSG_Ext_RegPort	=	0x0010
+_g_PSG_Ext_DataPort	=	0x0011
+_g_PSG_Ext_StatPort	=	0x0012
+_g_Printer_ControlPort	=	0x0090
+_g_Printer_DataPort	=	0x0091
+_g_MSXMusic_IndexPort	=	0x007c
+_g_MSXMusic_DataPort	=	0x007d
+_g_VDP_DataPort	=	0x0098
+_g_VDP_RegPort	=	0x0099
+_g_VDP_AddrPort	=	0x0099
+_g_VDP_StatPort	=	0x0099
+_g_PortPrimarySlot	=	0x00a8
+_g_PortReadKeyboard	=	0x00a9
+_g_PortAccessKeyboard	=	0x00aa
+_g_PortControl	=	0x00ab
+_g_RTC_AddrPort	=	0x00b4
+_g_RTC_DataPort	=	0x00b5
+_g_MSXAudio_IndexPort	=	0x00c0
+_g_MSXAudio_DataPort	=	0x00c1
+_g_MSXAudio_IndexPort2	=	0x00c2
+_g_MSXAudio_DataPort2	=	0x00c3
+_g_Kanji_Level1LowPort	=	0x00d8
+_g_Kanji_Level1HighPort	=	0x00d9
+_g_Kanji_Level2LowPort	=	0x00da
+_g_Kanji_Level2HighPort	=	0x00db
+_g_TimerLowPort	=	0x00e6
+_g_TimerHighPort	=	0x00e7
+_g_PortWaveGame	=	0x0092
 ;--------------------------------------------------------
 ; ram data
 ;--------------------------------------------------------
@@ -357,6 +367,8 @@ _g_Buf:
 	.ds 32
 _g_Scr:
 	.ds 768
+_g_EyeLast:
+	.ds 1
 _g_FlyT:
 	.ds 1
 _g_ShapeOff:
@@ -396,38 +408,36 @@ _g_Edge2:
 _g_Edge3:
 	.ds 1
 _g_FlyP:
-	.ds 128
-_Input_Read_pLeft_10000_1082:
+	.ds 136
+_Input_Read_pLeft_10000_1078:
 	.ds 1
-_Input_Read_pRight_10000_1082:
+_Input_Read_pRight_10000_1078:
 	.ds 1
-_Input_Read_pDown_10000_1082:
+_Input_Read_pDown_10000_1078:
 	.ds 1
-_Input_Read_pUp_10000_1082:
+_Input_Read_pUp_10000_1078:
 	.ds 1
-_Input_Read_pJoy_10000_1082:
+_Input_Read_pJoy_10000_1078:
 	.ds 1
-_Input_Read_pJoy2_10000_1082:
+_Input_Read_pJoy2_10000_1078:
 	.ds 1
-_Input_Read_pGraph_10000_1082:
+_Input_Read_pGraph_10000_1078:
 	.ds 1
-_Input_Read_pSpace_10000_1082:
+_Input_Read_pSpace_10000_1078:
 	.ds 1
-_Input_Read_pF1_10000_1082:
+_Input_Read_pF1_10000_1078:
 	.ds 1
-_Input_Read_pEsc_10000_1082:
+_Input_Read_pEsc_10000_1078:
 	.ds 1
-_Input_Read_pM_10000_1082:
+_Input_Read_pM_10000_1078:
 	.ds 1
-_Input_Read_pRet_10000_1082:
+_Input_Read_pRet_10000_1078:
 	.ds 1
-_Input_Read_p1_10000_1082:
+_Input_Read_p1_10000_1078:
 	.ds 1
-_Input_Read_p2_10000_1082:
+_Input_Read_p2_10000_1078:
 	.ds 1
-_Input_Read_p3_10000_1082:
-	.ds 1
-_Fly_Eye_last_10000_1163:
+_Input_Read_p3_10000_1078:
 	.ds 1
 ;--------------------------------------------------------
 ; ram data
@@ -447,9 +457,6 @@ _g_SongName:
 	.area _GSINIT
 	.area _GSFINAL
 	.area _GSINIT
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1699: static u8 last = 0xFF;
-	ld	hl, #_Fly_Eye_last_10000_1163
-	ld	(hl), #0xff
 ;--------------------------------------------------------
 ; Home
 ;--------------------------------------------------------
@@ -459,13 +466,13 @@ _g_SongName:
 ; code
 ;--------------------------------------------------------
 	.area _CODE
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:548: static u16 NameAddr(u8 x, u8 y)
+;./tetris1.c:566: static u16 NameAddr(u8 x, u8 y)
 ;	---------------------------------
 ; Function NameAddr
 ; ---------------------------------
 _NameAddr:
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:550: return (u16)(VRAM_NT + ((u16)y << 5) + x);
+;./tetris1.c:568: return (u16)(VRAM_NT + ((u16)y << 5) + x);
 	ld	h, #0x00
 	add	hl, hl
 	add	hl, hl
@@ -477,7 +484,7 @@ _NameAddr:
 	ld	b, #0x00
 	add	hl, bc
 	ex	de, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:551: }
+;./tetris1.c:569: }
 	ret
 _g_RDPRIM	=	0xf380
 _g_WRPRIM	=	0xf385
@@ -1261,148 +1268,157 @@ _g_FontCol:
 _g_Fly:
 	.db #0x00	; 0
 	.db #0x00	; 0
-	.db #0x01	; 1
+	.db #0x00	; 0
 	.db #0x03	; 3
 	.db #0x03	; 3
 	.db #0x01	; 1
-	.db #0x0a	; 10
+	.db #0x0b	; 11
 	.db #0x0d	; 13
 	.db #0x01	; 1
 	.db #0x02	; 2
 	.db #0x02	; 2
-	.db #0x01	; 1
+	.db #0x02	; 2
 	.db #0x04	; 4
 	.db #0x00	; 0
 	.db #0x02	; 2
-	.db #0x0b	; 11
-	.db #0x09	; 9
-	.db #0x01	; 1
+	.db #0x13	; 19
+	.db #0x0d	; 13
+	.db #0x03	; 3
 	.db #0x06	; 6
-	.db #0x00	; 0
-	.db #0x11	; 17
+	.db #0x06	; 6
+	.db #0x01	; 1
 	.db #0x08	; 8
 	.db #0x00	; 0
 	.db #0x02	; 2
-	.db #0x0d	; 13
-	.db #0x0e	; 14
-	.db #0x00	; 0
-	.db #0x05	; 5
-	.db #0x00	; 0
-	.db #0x11	; 17
-	.db #0x08	; 8
-	.db #0x03	; 3
-	.db #0x00	; 0
-	.db #0x0d	; 13
-	.db #0x0d	; 13
-	.db #0x00	; 0
-	.db #0x05	; 5
-	.db #0x00	; 0
-	.db #0x11	; 17
-	.db #0x08	; 8
-	.db #0x05	; 5
-	.db #0x00	; 0
-	.db #0x0d	; 13
 	.db #0x0c	; 12
+	.db #0x0a	; 10
 	.db #0x00	; 0
-	.db #0x00	; 0
-	.db #0x00	; 0
-	.db #0x01	; 1
-	.db #0x0b	; 11
+	.db #0x05	; 5
+	.db #0x02	; 2
+	.db #0x07	; 7
+	.db #0x08	; 8
 	.db #0x03	; 3
-	.db #0x01	; 1
+	.db #0x00	; 0
+	.db #0x13	; 19
 	.db #0x09	; 9
-	.db #0x0b	; 11
+	.db #0x03	; 3
+	.db #0x05	; 5
 	.db #0x01	; 1
-	.db #0x02	; 2
-	.db #0x02	; 2
-	.db #0x11	; 17
+	.db #0x05	; 5
+	.db #0x08	; 8
+	.db #0x05	; 5
+	.db #0x00	; 0
+	.db #0x0e	; 14
 	.db #0x0c	; 12
 	.db #0x00	; 0
 	.db #0x02	; 2
-	.db #0x0d	; 13
-	.db #0x08	; 8
 	.db #0x02	; 2
+	.db #0x02	; 2
+	.db #0x0c	; 12
+	.db #0x00	; 0
+	.db #0x02	; 2
+	.db #0x12	; 18
+	.db #0x09	; 9
+	.db #0x01	; 1
 	.db #0x00	; 0
 	.db #0x00	; 0
-	.db #0x10	; 16
+	.db #0x01	; 1
 	.db #0x0e	; 14
 	.db #0x03	; 3
 	.db #0x01	; 1
-	.db #0x0d	; 13
-	.db #0x0a	; 10
+	.db #0x0f	; 15
+	.db #0x08	; 8
 	.db #0x00	; 0
 	.db #0x06	; 6
 	.db #0x06	; 6
-	.db #0x07	; 7
+	.db #0x00	; 0
 	.db #0x10	; 16
 	.db #0x00	; 0
 	.db #0x02	; 2
+	.db #0x0a	; 10
+	.db #0x0b	; 11
+	.db #0x01	; 1
+	.db #0x06	; 6
+	.db #0x06	; 6
+	.db #0x01	; 1
 	.db #0x11	; 17
+	.db #0x02	; 2
+	.db #0x00	; 0
+	.db #0x0d	; 13
+	.db #0x0d	; 13
+	.db #0x01	; 1
+	.db #0x03	; 3
+	.db #0x03	; 3
+	.db #0x03	; 3
+	.db #0x11	; 17
+	.db #0x04	; 4
+	.db #0x01	; 1
+	.db #0x0c	; 12
+	.db #0x09	; 9
+	.db #0x00	; 0
+	.db #0x00	; 0
+	.db #0x00	; 0
+	.db #0x07	; 7
+	.db #0x0f	; 15
+	.db #0x14	; 20
+	.db #0x00	; 0
+	.db #0x0f	; 15
+	.db #0x0a	; 10
+	.db #0x00	; 0
+	.db #0x05	; 5
+	.db #0x05	; 5
+	.db #0x05	; 5
+	.db #0x15	; 21
+	.db #0x01	; 1
+	.db #0x01	; 1
+	.db #0x11	; 17
+	.db #0x0d	; 13
+	.db #0x01	; 1
+	.db #0x05	; 5
+	.db #0x02	; 2
+	.db #0x05	; 5
+	.db #0x15	; 21
+	.db #0x04	; 4
+	.db #0x03	; 3
+	.db #0x10	; 16
+	.db #0x0a	; 10
+	.db #0x02	; 2
+	.db #0x06	; 6
+	.db #0x06	; 6
+	.db #0x05	; 5
+	.db #0x19	; 25
+	.db #0x00	; 0
+	.db #0x02	; 2
+	.db #0x0e	; 14
+	.db #0x0f	; 15
+	.db #0x00	; 0
+	.db #0x05	; 5
+	.db #0x02	; 2
+	.db #0x05	; 5
+	.db #0x19	; 25
+	.db #0x03	; 3
+	.db #0x00	; 0
+	.db #0x12	; 18
 	.db #0x0f	; 15
 	.db #0x00	; 0
 	.db #0x06	; 6
 	.db #0x06	; 6
-	.db #0x10	; 16
-	.db #0x11	; 17
-	.db #0x02	; 2
 	.db #0x00	; 0
-	.db #0x12	; 18
-	.db #0x0a	; 10
+	.db #0x19	; 25
+	.db #0x05	; 5
 	.db #0x00	; 0
+	.db #0x0b	; 11
+	.db #0x0e	; 14
 	.db #0x03	; 3
+	.db #0x00	; 0
+	.db #0x00	; 0
+	.db #0x01	; 1
+	.db #0x0b	; 11
 	.db #0x03	; 3
-	.db #0x11	; 17
-	.db #0x11	; 17
-	.db #0x04	; 4
 	.db #0x01	; 1
 	.db #0x0f	; 15
 	.db #0x09	; 9
 	.db #0x00	; 0
-	.db #0x05	; 5
-	.db #0x02	; 2
-	.db #0x07	; 7
-	.db #0x15	; 21
-	.db #0x01	; 1
-	.db #0x01	; 1
-	.db #0x12	; 18
-	.db #0x08	; 8
-	.db #0x02	; 2
-	.db #0x05	; 5
-	.db #0x05	; 5
-	.db #0x07	; 7
-	.db #0x15	; 21
-	.db #0x04	; 4
-	.db #0x03	; 3
-	.db #0x10	; 16
-	.db #0x0a	; 10
-	.db #0x01	; 1
-	.db #0x06	; 6
-	.db #0x00	; 0
-	.db #0x11	; 17
-	.db #0x19	; 25
-	.db #0x00	; 0
-	.db #0x02	; 2
-	.db #0x0d	; 13
-	.db #0x0f	; 15
-	.db #0x00	; 0
-	.db #0x05	; 5
-	.db #0x01	; 1
-	.db #0x07	; 7
-	.db #0x19	; 25
-	.db #0x03	; 3
-	.db #0x00	; 0
-	.db #0x11	; 17
-	.db #0x0c	; 12
-	.db #0x00	; 0
-	.db #0x06	; 6
-	.db #0x00	; 0
-	.db #0x05	; 5
-	.db #0x19	; 25
-	.db #0x05	; 5
-	.db #0x00	; 0
-	.db #0x12	; 18
-	.db #0x0d	; 13
-	.db #0x01	; 1
 _g_Ease:
 	.db #0x00	; 0
 	.db #0x00	; 0
@@ -1699,22 +1715,22 @@ _g_Pow10:
 	.byte #0x64, #0x00, #0x00, #0x00	; 100
 	.byte #0x0a, #0x00, #0x00, #0x00	; 10
 	.byte #0x01, #0x00, #0x00, #0x00	; 1
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:554: static void Put(u8 x, u8 y, u8 tile)
+;./tetris1.c:572: static void Put(u8 x, u8 y, u8 tile)
 ;	---------------------------------
 ; Function Put
 ; ---------------------------------
 _Put:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:556: VDP_Poke_16K(tile, NameAddr(x, y));
+;./tetris1.c:574: VDP_Poke_16K(tile, NameAddr(x, y));
 	call	_NameAddr
 	ld	iy, #2
 	add	iy, sp
 	ld	a, 0 (iy)
 	call	_VDP_Poke_16K
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:557: }
+;./tetris1.c:575: }
 	pop	hl
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:560: static void Fill(u8 x, u8 y, u8 w, u8 h, u8 tile)
+;./tetris1.c:578: static void Fill(u8 x, u8 y, u8 w, u8 h, u8 tile)
 ;	---------------------------------
 ; Function Fill
 ; ---------------------------------
@@ -1725,14 +1741,14 @@ _Fill:
 	dec	sp
 	ld	-1 (ix), a
 	ld	b, l
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:562: while (h--)
+;./tetris1.c:580: while (h--)
 	ld	c, 5 (ix)
 00101$:
 	ld	a, c
 	dec	c
 	or	a, a
 	jr	z, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:564: VDP_FillVRAM_16K(tile, NameAddr(x, y), w);
+;./tetris1.c:582: VDP_FillVRAM_16K(tile, NameAddr(x, y), w);
 	ld	e, 4 (ix)
 	ld	d, #0x00
 	push	bc
@@ -1747,37 +1763,37 @@ _Fill:
 	ld	a, 6 (ix)
 	call	_VDP_FillVRAM_16K
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:565: y++;
+;./tetris1.c:583: y++;
 	inc	b
 	jp	00101$
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:567: }
+;./tetris1.c:585: }
 	inc	sp
 	pop	ix
 	pop	hl
 	pop	af
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:570: static void Cls(void)
+;./tetris1.c:588: static void Cls(void)
 ;	---------------------------------
 ; Function Cls
 ; ---------------------------------
 _Cls:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:572: VDP_FillVRAM_16K(T_BLANK, VRAM_NT, 32 * 24);
+;./tetris1.c:590: VDP_FillVRAM_16K(T_BLANK, VRAM_NT, 32 * 24);
 	ld	hl, #0x0300
 	push	hl
 	ld	de, #0x1800
 	ld	a, #0x20
 	call	_VDP_FillVRAM_16K
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:573: }
+;./tetris1.c:591: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:576: static u8 Len(const c8* s)
+;./tetris1.c:594: static u8 Len(const c8* s)
 ;	---------------------------------
 ; Function Len
 ; ---------------------------------
 _Len:
 	ex	de, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:580: while (s[n])
+;./tetris1.c:598: while (s[n])
 	ld	c, #0x00
 00101$:
 	ld	l, c
@@ -1786,15 +1802,15 @@ _Len:
 	ld	a, (hl)
 	or	a, a
 	jr	z, 00103$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:581: n++;
+;./tetris1.c:599: n++;
 	inc	c
 	jp	00101$
 00103$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:582: return n;
+;./tetris1.c:600: return n;
 	ld	a, c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:583: }
+;./tetris1.c:601: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:587: static void Text(u8 x, u8 y, const c8* s, u8 font)
+;./tetris1.c:605: static void Text(u8 x, u8 y, const c8* s, u8 font)
 ;	---------------------------------
 ; Function Text
 ; ---------------------------------
@@ -1805,7 +1821,7 @@ _Text:
 	push	af
 	ld	c, a
 	ld	-2 (ix), l
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:591: while (*s)
+;./tetris1.c:609: while (*s)
 	ld	e, 4 (ix)
 	ld	d, 5 (ix)
 	ld	-1 (ix), #0x00
@@ -1814,9 +1830,9 @@ _Text:
 	ld	b, a
 	or	a, a
 	jr	z, 00103$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:593: u8 c = (u8)*s++;
+;./tetris1.c:611: u8 c = (u8)*s++;
 	inc	de
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:594: g_Buf[n++] = (c > ' ') ? (u8)(c + font) : T_BLANK;
+;./tetris1.c:612: g_Buf[n++] = (c > ' ') ? (u8)(c + font) : T_BLANK;
 	ld	a, #<(_g_Buf)
 	add	a, -1 (ix)
 	ld	l, a
@@ -1837,11 +1853,11 @@ _Text:
 	ld	(hl), b
 	jp	00101$
 00103$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:596: if (n)
+;./tetris1.c:614: if (n)
 	ld	a, -1 (ix)
 	or	a, a
 	jr	z, 00106$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:597: VDP_WriteVRAM_16K(g_Buf, NameAddr(x, y), n);
+;./tetris1.c:615: VDP_WriteVRAM_16K(g_Buf, NameAddr(x, y), n);
 	ld	e, -1 (ix)
 	ld	d, #0x00
 	push	de
@@ -1855,14 +1871,14 @@ _Text:
 	ld	hl, #_g_Buf
 	call	_VDP_WriteVRAM_16K
 00106$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:598: }
+;./tetris1.c:616: }
 	ld	sp, ix
 	pop	ix
 	pop	hl
 	pop	af
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:601: static void TextC(u8 x0, u8 w, u8 y, const c8* s, u8 font)
+;./tetris1.c:619: static void TextC(u8 x0, u8 w, u8 y, const c8* s, u8 font)
 ;	---------------------------------
 ; Function TextC
 ; ---------------------------------
@@ -1871,7 +1887,7 @@ _TextC:
 	ld	ix,	#0
 	add	ix, sp
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:603: Text((u8)(x0 + (w - Len(s)) / 2), y, s, font);
+;./tetris1.c:621: Text((u8)(x0 + (w - Len(s)) / 2), y, s, font);
 	ld	h, #0x00
 	push	hl
 	push	bc
@@ -1903,13 +1919,13 @@ _TextC:
 	push	hl
 	ld	l, 4 (ix)
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:604: }
+;./tetris1.c:622: }
 	pop	ix
 	pop	hl
 	pop	af
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:607: static void Num(u8 x, u8 y, u32 v, u8 cols)
+;./tetris1.c:625: static void Num(u8 x, u8 y, u32 v, u8 cols)
 ;	---------------------------------
 ; Function Num
 ; ---------------------------------
@@ -1922,12 +1938,12 @@ _Num:
 	ld	sp, iy
 	ld	-3 (ix), a
 	ld	-4 (ix), l
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:609: u8 i, n = 0, lead = TRUE;
+;./tetris1.c:627: u8 i, n = 0, lead = TRUE;
 	ld	-8 (ix), #0x01
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:611: for (i = 0; i < 8; i++)
+;./tetris1.c:629: for (i = 0; i < 8; i++)
 	ld	-2 (ix), #0x00
 	ld	-1 (ix), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:615: while (v >= g_Pow10[i])
+;./tetris1.c:633: while (v >= g_Pow10[i])
 00124$:
 	ld	-6 (ix), #0x00
 00101$:
@@ -1952,7 +1968,7 @@ _Num:
 	ld	a, 7 (ix)
 	sbc	a, -9 (ix)
 	jr	c, 00130$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:617: v -= g_Pow10[i];
+;./tetris1.c:635: v -= g_Pow10[i];
 	ld	a, 4 (ix)
 	sub	a, -12 (ix)
 	ld	4 (ix), a
@@ -1965,11 +1981,11 @@ _Num:
 	ld	a, 7 (ix)
 	sbc	a, -9 (ix)
 	ld	7 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:618: d++;
+;./tetris1.c:636: d++;
 	inc	-6 (ix)
 	jp	00101$
 00130$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:620: if (d || !lead || (i == 7))
+;./tetris1.c:638: if (d || !lead || (i == 7))
 	ld	a, -6 (ix)
 	ld	-5 (ix), a
 	or	a, a
@@ -1981,9 +1997,9 @@ _Num:
 	sub	a, #0x07
 	jr	nz, 00113$
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:622: lead = FALSE;
+;./tetris1.c:640: lead = FALSE;
 	ld	-8 (ix), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:623: g_Buf[n++] = (u8)('0' + d);
+;./tetris1.c:641: g_Buf[n++] = (u8)('0' + d);
 	ld	a, #<(_g_Buf)
 	add	a, -2 (ix)
 	ld	-7 (ix), a
@@ -1998,19 +2014,19 @@ _Num:
 	ld	h, -6 (ix)
 	ld	(hl), a
 00113$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:611: for (i = 0; i < 8; i++)
+;./tetris1.c:629: for (i = 0; i < 8; i++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x08
 	jp	c, 00124$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:626: while (n < cols)
+;./tetris1.c:644: while (n < cols)
 	ld	a, -2 (ix)
 	ld	-1 (ix), a
 00109$:
 	ld	a, -1 (ix)
 	sub	a, 8 (ix)
 	jr	nc, 00111$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:627: g_Buf[n++] = T_BLANK;
+;./tetris1.c:645: g_Buf[n++] = T_BLANK;
 	ld	a, #<(_g_Buf)
 	add	a, -1 (ix)
 	ld	-6 (ix), a
@@ -2023,7 +2039,7 @@ _Num:
 	ld	(hl), #0x20
 	jp	00109$
 00111$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:628: VDP_WriteVRAM_16K(g_Buf, NameAddr(x, y), n);
+;./tetris1.c:646: VDP_WriteVRAM_16K(g_Buf, NameAddr(x, y), n);
 	ld	c, -1 (ix)
 	ld	b, #0x00
 	push	bc
@@ -2032,7 +2048,7 @@ _Num:
 	call	_NameAddr
 	ld	hl, #_g_Buf
 	call	_VDP_WriteVRAM_16K
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:629: }
+;./tetris1.c:647: }
 	ld	sp, ix
 	pop	ix
 	pop	hl
@@ -2040,20 +2056,20 @@ _Num:
 	pop	af
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:637: static void Tile_Load(u8 idx, const u8* pat, const u8* col)
+;./tetris1.c:655: static void Tile_Load(u8 idx, const u8* pat, const u8* col)
 ;	---------------------------------
 ; Function Tile_Load
 ; ---------------------------------
 _Tile_Load:
 	ld	b, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:639: VDP_LoadPattern_GM2(pat, 1, idx);
+;./tetris1.c:657: VDP_LoadPattern_GM2(pat, 1, idx);
 	push	bc
 	ld	c, #0x01
 	push	bc
 	ex	de, hl
 	call	_VDP_LoadPattern_GM2
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:640: VDP_LoadColor_GM2(col, 1, idx);
+;./tetris1.c:658: VDP_LoadColor_GM2(col, 1, idx);
 	ld	c, #0x01
 	push	bc
 	ld	hl, #4
@@ -2063,11 +2079,56 @@ _Tile_Load:
 	ld	h, (hl)
 	ld	l, a
 	call	_VDP_LoadColor_GM2
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:641: }
+;./tetris1.c:659: }
 	pop	hl
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:645: static void Icon_Make(u8 k)
+;./tetris1.c:663: static void Tile_Color(u8 idx, u8 c)
+;	---------------------------------
+; Function Tile_Color
+; ---------------------------------
+_Tile_Color:
+	push	ix
+	ld	ix,	#0
+	add	ix, sp
+	ld	iy, #-8
+	add	iy, sp
+	ld	sp, iy
+	ld	b, a
+;./tetris1.c:668: for (j = 0; j < 8; j++)
+	ld	a, l
+	add	a, a
+	add	a, a
+	add	a, a
+	add	a, a
+	or	a, #0x01
+	ld	c, a
+	ld	e, #0x00
+00102$:
+;./tetris1.c:669: col[j] = (u8)((c << 4) | C_PAGE);
+	push	de
+	ld	d, #0x00
+	ld	hl, #2
+	add	hl, sp
+	add	hl, de
+	pop	de
+	ld	(hl), c
+;./tetris1.c:668: for (j = 0; j < 8; j++)
+	inc	e
+	ld	a, e
+	sub	a, #0x08
+	jr	c, 00102$
+;./tetris1.c:670: VDP_LoadColor_GM2(col, 1, idx);
+	ld	c, #0x01
+	push	bc
+	ld	hl, #2
+	add	hl, sp
+	call	_VDP_LoadColor_GM2
+;./tetris1.c:671: }
+	ld	sp, ix
+	pop	ix
+	ret
+;./tetris1.c:675: static void Icon_Make(u8 k)
 ;	---------------------------------
 ; Function Icon_Make
 ; ---------------------------------
@@ -2079,7 +2140,7 @@ _Icon_Make:
 	add	hl, sp
 	ld	sp, hl
 	ld	-3 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:648: const u8* s = g_Shape[k][0];
+;./tetris1.c:678: const u8* s = g_Shape[k][0];
 	ld	bc, #_g_Shape+0
 	ld	l, -3 (ix)
 	ld	h, #0x00
@@ -2091,7 +2152,7 @@ _Icon_Make:
 	add	hl, bc
 	ld	-16 (ix), l
 	ld	-15 (ix), h
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:649: const u8* c = g_BrickCol[k];
+;./tetris1.c:679: const u8* c = g_BrickCol[k];
 	ld	c, -3 (ix)
 	ld	b, #0x00
 	ld	l, c
@@ -2110,19 +2171,19 @@ _Icon_Make:
 	ld	-14 (ix), a
 	ld	a, -1 (ix)
 	ld	-13 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:650: u8 i, minx = 3, maxx = 0, miny = 3, maxy = 0, x0, y0;
+;./tetris1.c:680: u8 i, minx = 3, maxx = 0, miny = 3, maxy = 0, x0, y0;
 	ld	-12 (ix), #0x03
 	ld	-9 (ix), #0x00
 	ld	-11 (ix), #0x03
 	ld	-2 (ix), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:652: for (i = 0; i < 16; i++)
+;./tetris1.c:682: for (i = 0; i < 16; i++)
 	ld	a, -14 (ix)
 	ld	-8 (ix), a
 	ld	a, -13 (ix)
 	ld	-7 (ix), a
 	ld	-1 (ix), #0x00
 00113$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:654: pat[i] = 0;
+;./tetris1.c:684: pat[i] = 0;
 	ld	e, -1 (ix)
 	ld	d, #0x00
 	ld	hl, #0
@@ -2131,7 +2192,7 @@ _Icon_Make:
 	ld	-5 (ix), l
 	ld	-4 (ix), h
 	ld	(hl), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:655: col[i] = (u8)((c[1] << 4) | C_PAGE);
+;./tetris1.c:685: col[i] = (u8)((c[1] << 4) | C_PAGE);
 	ld	e, -1 (ix)
 	ld	d, #0x00
 	ld	hl, #16
@@ -2153,15 +2214,15 @@ _Icon_Make:
 	ld	l, -6 (ix)
 	ld	h, -5 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:652: for (i = 0; i < 16; i++)
+;./tetris1.c:682: for (i = 0; i < 16; i++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x10
 	jr	c, 00113$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:657: for (i = 0; i < 4; i++)
+;./tetris1.c:687: for (i = 0; i < 4; i++)
 	ld	-1 (ix), #0x00
 00115$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:659: u8 x = s[i * 2], y = s[i * 2 + 1];
+;./tetris1.c:689: u8 x = s[i * 2], y = s[i * 2 + 1];
 	ld	a, -1 (ix)
 	ld	-5 (ix), a
 	ld	-4 (ix), #0x00
@@ -2189,38 +2250,38 @@ _Icon_Make:
 	ld	-5 (ix), l
 	ld	-4 (ix), h
 	ld	c, (hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:661: if (x < minx) minx = x;
+;./tetris1.c:691: if (x < minx) minx = x;
 	ld	a, -8 (ix)
 	sub	a, -12 (ix)
 	jr	nc, 00103$
 	ld	a, -8 (ix)
 	ld	-12 (ix), a
 00103$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:662: if (x > maxx) maxx = x;
+;./tetris1.c:692: if (x > maxx) maxx = x;
 	ld	a, -9 (ix)
 	sub	a, -8 (ix)
 	jr	nc, 00105$
 	ld	a, -8 (ix)
 	ld	-9 (ix), a
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:663: if (y < miny) miny = y;
+;./tetris1.c:693: if (y < miny) miny = y;
 	ld	a, c
 	sub	a, -11 (ix)
 	jr	nc, 00107$
 	ld	-11 (ix), c
 00107$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:664: if (y > maxy) maxy = y;
+;./tetris1.c:694: if (y > maxy) maxy = y;
 	ld	a, -2 (ix)
 	sub	a, c
 	jr	nc, 00116$
 	ld	-2 (ix), c
 00116$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:657: for (i = 0; i < 4; i++)
+;./tetris1.c:687: for (i = 0; i < 4; i++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x04
 	jp	c, 00115$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:666: x0 = (u8)((16 - (maxx - minx + 1) * 4) / 2);
+;./tetris1.c:696: x0 = (u8)((16 - (maxx - minx + 1) * 4) / 2);
 	ld	l, -9 (ix)
 	ld	h, #0x00
 	ld	c, -12 (ix)
@@ -2246,7 +2307,7 @@ _Icon_Make:
 	sra	d
 	rr	e
 	ld	-10 (ix), e
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:667: y0 = (u8)((8 - (maxy - miny + 1) * 4) / 2);
+;./tetris1.c:697: y0 = (u8)((8 - (maxy - miny + 1) * 4) / 2);
 	ld	l, -2 (ix)
 	ld	h, #0x00
 	ld	c, -11 (ix)
@@ -2272,10 +2333,10 @@ _Icon_Make:
 	sra	d
 	rr	e
 	ld	-9 (ix), e
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:668: for (i = 0; i < 4; i++)
+;./tetris1.c:698: for (i = 0; i < 4; i++)
 	ld	-2 (ix), #0x00
 00119$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:670: u8 px = (u8)(x0 + (s[i * 2] - minx) * 4);
+;./tetris1.c:700: u8 px = (u8)(x0 + (s[i * 2] - minx) * 4);
 	ld	a, -2 (ix)
 	ld	-5 (ix), a
 	ld	-4 (ix), #0x00
@@ -2297,7 +2358,7 @@ _Icon_Make:
 	ld	-1 (ix), a
 	add	a, -6 (ix)
 	ld	-1 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:671: u8 py = (u8)(y0 + (s[i * 2 + 1] - miny) * 4);
+;./tetris1.c:701: u8 py = (u8)(y0 + (s[i * 2 + 1] - miny) * 4);
 	ld	l, -5 (ix)
 	ld	h, #0x00
 	inc	hl
@@ -2322,7 +2383,7 @@ _Icon_Make:
 	add	a, -6 (ix)
 	ld	-4 (ix), a
 	ld	-8 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:674: u16 bits = (u16)(0xE000 >> px);
+;./tetris1.c:704: u16 bits = (u16)(0xE000 >> px);
 	ld	b, -1 (ix)
 	ld	-5 (ix), #0x00
 	ld	-4 (ix), #0xe0
@@ -2336,12 +2397,12 @@ _Icon_Make:
 	ld	a, -5 (ix)
 	ld	-7 (ix), a
 	ld	a, -4 (ix)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:677: for (r = 0; r < 3; r++)
+;./tetris1.c:707: for (r = 0; r < 3; r++)
 	ld	-6 (ix), a
 	ld	-5 (ix), a
 	ld	-1 (ix), #0x00
 00117$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:679: pat[py + r] |= (u8)(bits >> 8);
+;./tetris1.c:709: pat[py + r] |= (u8)(bits >> 8);
 	ld	a, -8 (ix)
 	add	a, -1 (ix)
 	ld	e, a
@@ -2352,7 +2413,7 @@ _Icon_Make:
 	ld	a, (hl)
 	or	a, -5 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:680: pat[8 + py + r] |= (u8)bits;
+;./tetris1.c:710: pat[8 + py + r] |= (u8)bits;
 	ld	a, -8 (ix)
 	add	a, #0x08
 	ld	-4 (ix), a
@@ -2369,12 +2430,12 @@ _Icon_Make:
 	ld	c, -7 (ix)
 	or	a, c
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:677: for (r = 0; r < 3; r++)
+;./tetris1.c:707: for (r = 0; r < 3; r++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x03
 	jr	c, 00117$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:682: col[py] = (u8)((c[0] << 4) | C_PAGE);
+;./tetris1.c:712: col[py] = (u8)((c[0] << 4) | C_PAGE);
 	ld	e, -8 (ix)
 	ld	d, #0x00
 	ld	hl, #16
@@ -2391,7 +2452,7 @@ _Icon_Make:
 	or	a, #0x01
 	ld	c, a
 	ld	(de), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:683: col[8 + py] = col[py];
+;./tetris1.c:713: col[8 + py] = col[py];
 	ld	a, -4 (ix)
 	ld	e, a
 	rlca
@@ -2401,12 +2462,12 @@ _Icon_Make:
 	add	hl, sp
 	add	hl, de
 	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:668: for (i = 0; i < 4; i++)
+;./tetris1.c:698: for (i = 0; i < 4; i++)
 	inc	-2 (ix)
 	ld	a, -2 (ix)
 	sub	a, #0x04
 	jp	c, 00119$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:685: Tile_Load((u8)(T_ICON + k * 2), pat, col);
+;./tetris1.c:715: Tile_Load((u8)(T_ICON + k * 2), pat, col);
 	ld	a, -3 (ix)
 	add	a, a
 	ld	c, a
@@ -2420,7 +2481,7 @@ _Icon_Make:
 	ex	de, hl
 	call	_Tile_Load
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:686: Tile_Load((u8)(T_ICON + k * 2 + 1), pat + 8, col + 8);
+;./tetris1.c:716: Tile_Load((u8)(T_ICON + k * 2 + 1), pat + 8, col + 8);
 	ld	hl, #8
 	add	hl, sp
 	ex	de, hl
@@ -2430,11 +2491,11 @@ _Icon_Make:
 	add	hl, sp
 	push	hl
 	call	_Tile_Load
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:687: }
+;./tetris1.c:717: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:690: static void Brick_Load(u8 idx, u8 light, u8 base, u8 dark)
+;./tetris1.c:720: static void Brick_Load(u8 idx, u8 light, u8 base, u8 dark)
 ;	---------------------------------
 ; Function Brick_Load
 ; ---------------------------------
@@ -2446,7 +2507,7 @@ _Brick_Load:
 	add	iy, sp
 	ld	sp, iy
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:695: col[0] = (u8)((light << 4) | dark);
+;./tetris1.c:725: col[0] = (u8)((light << 4) | dark);
 	ld	a, l
 	add	a, a
 	add	a, a
@@ -2454,7 +2515,7 @@ _Brick_Load:
 	add	a, a
 	or	a, 5 (ix)
 	ld	-8 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:696: for (j = 1; j < 7; j++)
+;./tetris1.c:726: for (j = 1; j < 7; j++)
 	ld	a, 4 (ix)
 	add	a, a
 	add	a, a
@@ -2464,7 +2525,7 @@ _Brick_Load:
 	ld	d, a
 	ld	e, #0x01
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:697: col[j] = (u8)((base << 4) | dark);
+;./tetris1.c:727: col[j] = (u8)((base << 4) | dark);
 	push	de
 	ld	d, #0x00
 	ld	hl, #2
@@ -2472,12 +2533,12 @@ _Brick_Load:
 	add	hl, de
 	pop	de
 	ld	(hl), d
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:696: for (j = 1; j < 7; j++)
+;./tetris1.c:726: for (j = 1; j < 7; j++)
 	inc	e
 	ld	a, e
 	sub	a, #0x07
 	jr	c, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:698: col[7] = (u8)((dark << 4) | dark);
+;./tetris1.c:728: col[7] = (u8)((dark << 4) | dark);
 	ld	a, 5 (ix)
 	add	a, a
 	add	a, a
@@ -2485,20 +2546,20 @@ _Brick_Load:
 	add	a, a
 	or	a, 5 (ix)
 	ld	-1 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:699: Tile_Load(idx, g_PatBrick, col);
+;./tetris1.c:729: Tile_Load(idx, g_PatBrick, col);
 	ld	hl, #0
 	add	hl, sp
 	push	hl
 	ld	de, #_g_PatBrick
 	ld	a, c
 	call	_Tile_Load
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:700: }
+;./tetris1.c:730: }
 	ld	sp, ix
 	pop	ix
 	pop	hl
 	pop	af
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:703: static void Gfx_Init(void)
+;./tetris1.c:733: static void Gfx_Init(void)
 ;	---------------------------------
 ; Function Gfx_Init
 ; ---------------------------------
@@ -2509,10 +2570,10 @@ _Gfx_Init:
 	ld	hl, #-18
 	add	hl, sp
 	ld	sp, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:709: for (i = 0; i < 8; i++)
+;./tetris1.c:739: for (i = 0; i < 8; i++)
 	ld	-1 (ix), #0x00
 00118$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:711: const u8* c = g_BrickCol[i];
+;./tetris1.c:741: const u8* c = g_BrickCol[i];
 	ld	c, -1 (ix)
 	ld	b, #0x00
 	ld	l, c
@@ -2522,7 +2583,7 @@ _Gfx_Init:
 	ld	de, #_g_BrickCol
 	add	hl, de
 	ex	de, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:713: col[0] = (u8)((c[0] << 4) | c[2]);
+;./tetris1.c:743: col[0] = (u8)((c[0] << 4) | c[2]);
 	ld	hl, #0
 	add	hl, sp
 	ld	c, l
@@ -2540,14 +2601,14 @@ _Gfx_Init:
 	ld	a, (hl)
 	or	a, -2 (ix)
 	ld	(bc), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:714: for (j = 1; j < 7; j++)
+;./tetris1.c:744: for (j = 1; j < 7; j++)
 	ld	-7 (ix), e
 	ld	-6 (ix), d
 	ld	-5 (ix), l
 	ld	-4 (ix), h
 	ld	e, #0x01
 00116$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:715: col[j] = (u8)((c[1] << 4) | c[2]);
+;./tetris1.c:745: col[j] = (u8)((c[1] << 4) | c[2]);
 	ld	a, c
 	add	a, e
 	ld	-3 (ix), a
@@ -2568,12 +2629,12 @@ _Gfx_Init:
 	ld	l, -3 (ix)
 	ld	h, -2 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:714: for (j = 1; j < 7; j++)
+;./tetris1.c:744: for (j = 1; j < 7; j++)
 	inc	e
 	ld	a, e
 	sub	a, #0x07
 	jr	c, 00116$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:716: col[7] = (u8)((c[2] << 4) | c[2]);
+;./tetris1.c:746: col[7] = (u8)((c[2] << 4) | c[2]);
 	ld	l, -5 (ix)
 	ld	h, -4 (ix)
 	ld	e, (hl)
@@ -2584,7 +2645,7 @@ _Gfx_Init:
 	add	a, a
 	or	a, e
 	ld	-11 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:717: Tile_Load((u8)(i + 1), g_PatBrick, col);
+;./tetris1.c:747: Tile_Load((u8)(i + 1), g_PatBrick, col);
 	ld	l, c
 	ld	h, b
 	ld	de, #_g_PatBrick
@@ -2594,39 +2655,39 @@ _Gfx_Init:
 	push	hl
 	call	_Tile_Load
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:709: for (i = 0; i < 8; i++)
+;./tetris1.c:739: for (i = 0; i < 8; i++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x08
 	jp	c, 00118$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:721: Brick_Load(C1_NAVY + 1, C_LBLUE, C_DBLUE, C_BLACK);
+;./tetris1.c:751: Brick_Load(C1_NAVY + 1, C_LBLUE, C_DBLUE, C_BLACK);
 	push	bc
 	ld	hl, #0x104
 	push	hl
 	ld	l, #0x05
 	ld	a, #0x11
 	call	_Brick_Load
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:722: Brick_Load(C1_LIGHT + 1, C_WHITE, C_WHITE, C_GRAY);
+;./tetris1.c:752: Brick_Load(C1_LIGHT + 1, C_WHITE, C_WHITE, C_GRAY);
 	ld	hl, #0xe0f
 	push	hl
 	ld	l, #0x0f
 	ld	a, #0x12
 	call	_Brick_Load
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:725: for (j = 0; j < 8; j++)
+;./tetris1.c:755: for (j = 0; j < 8; j++)
 	ld	e, #0x00
 00120$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:726: col[j] = (u8)((C_DRED << 4) | C_PAGE);
+;./tetris1.c:756: col[j] = (u8)((C_DRED << 4) | C_PAGE);
 	ld	l, e
 	ld	h, #0x00
 	add	hl, bc
 	ld	(hl), #0x61
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:725: for (j = 0; j < 8; j++)
+;./tetris1.c:755: for (j = 0; j < 8; j++)
 	inc	e
 	ld	a, e
 	sub	a, #0x08
 	jr	c, 00120$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:727: Tile_Load(T_EYE, g_PatBrick, col);
+;./tetris1.c:757: Tile_Load(T_EYE, g_PatBrick, col);
 	ld	e, c
 	ld	d, b
 	push	bc
@@ -2635,10 +2696,10 @@ _Gfx_Init:
 	ld	a, #0x13
 	call	_Tile_Load
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:730: for (j = 0; j < 8; j++)
+;./tetris1.c:761: for (j = 0; j < 8; j++)
 	ld	e, #0x00
 00122$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:731: col[j] = (j == 7) ? (u8)((C_GRAY << 4) | C_GRAY) : (u8)((C_WHITE << 4) | C_WHITE);
+;./tetris1.c:762: col[j] = (j == 7) ? (u8)((C_GRAY << 4) | C_GRAY) : (u8)((C_WHITE << 4) | C_WHITE);
 	ld	l, e
 	ld	h, #0x00
 	add	hl, bc
@@ -2649,12 +2710,12 @@ _Gfx_Init:
 	ld	a, #0xff
 00149$:
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:730: for (j = 0; j < 8; j++)
+;./tetris1.c:761: for (j = 0; j < 8; j++)
 	inc	e
 	ld	a, e
 	sub	a, #0x08
 	jr	c, 00122$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:732: Tile_Load(T_FLASH, g_PatFull, col);
+;./tetris1.c:763: Tile_Load(T_FLASH, g_PatFull, col);
 	ld	e, c
 	ld	d, b
 	push	bc
@@ -2663,23 +2724,23 @@ _Gfx_Init:
 	ld	a, #0x09
 	call	_Tile_Load
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:735: for (j = 0; j < 8; j++)
+;./tetris1.c:766: for (j = 0; j < 8; j++)
 	ld	e, #0x00
 00124$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:736: col[j] = (u8)((C_LBLUE << 4) | C_PAGE);
+;./tetris1.c:767: col[j] = (u8)((C_LBLUE << 4) | C_PAGE);
 	ld	l, e
 	ld	h, #0x00
 	add	hl, bc
 	ld	(hl), #0x51
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:735: for (j = 0; j < 8; j++)
+;./tetris1.c:766: for (j = 0; j < 8; j++)
 	inc	e
 	ld	a, e
 	sub	a, #0x08
 	jr	c, 00124$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:737: for (i = 0; i < 6; i++)
+;./tetris1.c:768: for (i = 0; i < 6; i++)
 	ld	l, #0x00
 00126$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:738: Tile_Load((u8)(T_BOX_TL + i), g_PatBox[i], col);
+;./tetris1.c:769: Tile_Load((u8)(T_BOX_TL + i), g_PatBox[i], col);
 	push	bc
 	pop	iy
 	ld	e, l
@@ -2703,25 +2764,25 @@ _Gfx_Init:
 	call	_Tile_Load
 	pop	bc
 	pop	hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:737: for (i = 0; i < 6; i++)
+;./tetris1.c:768: for (i = 0; i < 6; i++)
 	inc	l
 	ld	a, l
 	sub	a, #0x06
 	jr	c, 00126$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:741: for (j = 0; j < 8; j++)
+;./tetris1.c:772: for (j = 0; j < 8; j++)
 	ld	e, #0x00
 00128$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:742: col[j] = (u8)((C_DBLUE << 4) | C_BLACK);
+;./tetris1.c:773: col[j] = (u8)((C_DBLUE << 4) | C_BLACK);
 	ld	l, e
 	ld	h, #0x00
 	add	hl, bc
 	ld	(hl), #0x41
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:741: for (j = 0; j < 8; j++)
+;./tetris1.c:772: for (j = 0; j < 8; j++)
 	inc	e
 	ld	a, e
 	sub	a, #0x08
 	jr	c, 00128$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:743: Tile_Load(T_WELL, g_PatWell, col);
+;./tetris1.c:774: Tile_Load(T_WELL, g_PatWell, col);
 	ld	e, c
 	ld	d, b
 	push	bc
@@ -2730,20 +2791,20 @@ _Gfx_Init:
 	ld	a, #0x10
 	call	_Tile_Load
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:746: for (j = 0; j < 8; j++)
+;./tetris1.c:777: for (j = 0; j < 8; j++)
 	ld	e, #0x00
 00130$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:747: col[j] = (u8)((C_PAGE << 4) | C_PAGE);
+;./tetris1.c:778: col[j] = (u8)((C_PAGE << 4) | C_PAGE);
 	ld	l, e
 	ld	h, #0x00
 	add	hl, bc
 	ld	(hl), #0x11
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:746: for (j = 0; j < 8; j++)
+;./tetris1.c:777: for (j = 0; j < 8; j++)
 	inc	e
 	ld	a, e
 	sub	a, #0x08
 	jr	c, 00130$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:748: VDP_LoadColor_GM2(col, 1, T_BLANK);
+;./tetris1.c:779: VDP_LoadColor_GM2(col, 1, T_BLANK);
 	ld	l, c
 	ld	h, b
 	push	bc
@@ -2751,17 +2812,17 @@ _Gfx_Init:
 	push	de
 	call	_VDP_LoadColor_GM2
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:751: for (i = 0; i < 3; i++)
+;./tetris1.c:782: for (i = 0; i < 3; i++)
 	ld	e, #0x00
 00136$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:753: u8 base = (u8)(FONT_FIRST + i * 0x40);
+;./tetris1.c:784: u8 base = (u8)(FONT_FIRST + i * 0x40);
 	ld	a, e
 	rrca
 	rrca
 	and	a, #0xc0
 	add	a, #0x21
 	ld	-4 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:755: VDP_LoadPattern_GM2(g_Font_MGL_Sys1 + 4, FONT_COUNT, base);
+;./tetris1.c:786: VDP_LoadPattern_GM2(g_Font_MGL_Sys1 + 4, FONT_COUNT, base);
 	push	bc
 	push	de
 	ld	h, -4 (ix)
@@ -2771,10 +2832,10 @@ _Gfx_Init:
 	call	_VDP_LoadPattern_GM2
 	pop	de
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:756: for (j = 0; j < 8; j++)
+;./tetris1.c:787: for (j = 0; j < 8; j++)
 	ld	-1 (ix), #0x00
 00132$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:757: col[j] = (u8)((g_FontCol[i][(j < 5) ? 0 : 1] << 4) | C_PAGE);
+;./tetris1.c:788: col[j] = (u8)((g_FontCol[i][(j < 5) ? 0 : 1] << 4) | C_PAGE);
 	ld	a, -1 (ix)
 	add	a, c
 	ld	-3 (ix), a
@@ -2812,15 +2873,15 @@ _Gfx_Init:
 	ld	l, -3 (ix)
 	ld	h, -2 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:756: for (j = 0; j < 8; j++)
+;./tetris1.c:787: for (j = 0; j < 8; j++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x08
 	jr	c, 00132$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:758: for (j = 0; j < FONT_COUNT; j++)
+;./tetris1.c:789: for (j = 0; j < FONT_COUNT; j++)
 	ld	d, #0x00
 00134$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:759: VDP_LoadColor_GM2(col, 1, (u8)(base + j));
+;./tetris1.c:790: VDP_LoadColor_GM2(col, 1, (u8)(base + j));
 	ld	a, -4 (ix)
 	add	a, d
 	ld	l, c
@@ -2833,36 +2894,36 @@ _Gfx_Init:
 	call	_VDP_LoadColor_GM2
 	pop	de
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:758: for (j = 0; j < FONT_COUNT; j++)
+;./tetris1.c:789: for (j = 0; j < FONT_COUNT; j++)
 	inc	d
 	ld	a, d
 	sub	a, #0x3f
 	jr	c, 00134$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:751: for (i = 0; i < 3; i++)
+;./tetris1.c:782: for (i = 0; i < 3; i++)
 	inc	e
 	ld	a, e
 	sub	a, #0x03
 	jp	c, 00136$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:763: for (i = 0; i < 7; i++)
+;./tetris1.c:794: for (i = 0; i < 7; i++)
 	ld	c, #0x00
 00138$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:764: Icon_Make(i);
+;./tetris1.c:795: Icon_Make(i);
 	push	bc
 	ld	a, c
 	call	_Icon_Make
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:763: for (i = 0; i < 7; i++)
+;./tetris1.c:794: for (i = 0; i < 7; i++)
 	inc	c
 	ld	a, c
 	sub	a, #0x07
 	jr	c, 00138$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:767: for (i = 0; i < 7; i++)
+;./tetris1.c:798: for (i = 0; i < 7; i++)
 	ld	c, #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:769: for (j = 0; j < 4; j++)
+;./tetris1.c:800: for (j = 0; j < 4; j++)
 00211$:
 	ld	e, #0x00
 00142$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:771: const u8* s = g_Shape[i][j];
+;./tetris1.c:802: const u8* s = g_Shape[i][j];
 	ld	-10 (ix), c
 	ld	-9 (ix), #0x00
 	ld	l, -10 (ix)
@@ -2888,14 +2949,14 @@ _Gfx_Init:
 	adc	a, h
 	ld	-8 (ix), b
 	ld	-7 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:774: for (b = 0; b < 4; b++)
+;./tetris1.c:805: for (b = 0; b < 4; b++)
 	ld	a, e
 	add	a, a
 	add	a, a
 	ld	-6 (ix), a
 	ld	b, #0x00
 00140$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:775: g_ShapeOff[i][j][b] = (u8)((s[b * 2 + 1] << 5) + s[b * 2]);
+;./tetris1.c:806: g_ShapeOff[i][j][b] = (u8)((s[b * 2 + 1] << 5) + s[b * 2]);
 	ld	l, -10 (ix)
 	ld	h, #0x00
 	add	hl, hl
@@ -2952,32 +3013,32 @@ _Gfx_Init:
 	ld	l, -5 (ix)
 	ld	h, -4 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:774: for (b = 0; b < 4; b++)
+;./tetris1.c:805: for (b = 0; b < 4; b++)
 	inc	b
 	ld	a, b
 	sub	a, #0x04
 	jr	c, 00140$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:769: for (j = 0; j < 4; j++)
+;./tetris1.c:800: for (j = 0; j < 4; j++)
 	inc	e
 	ld	a, e
 	sub	a, #0x04
 	jp	c, 00142$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:767: for (i = 0; i < 7; i++)
+;./tetris1.c:798: for (i = 0; i < 7; i++)
 	inc	c
 	ld	a, c
 	sub	a, #0x07
 	jp	c, 00211$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:778: }
+;./tetris1.c:809: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:784: static void Brick(u8 cx, u8 cy, u8 id)
+;./tetris1.c:815: static void Brick(u8 cx, u8 cy, u8 id)
 ;	---------------------------------
 ; Function Brick
 ; ---------------------------------
 _Brick:
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:786: Put((u8)(WELL_X + cx), (u8)(WELL_Y + cy), id ? id : T_WELL);
+;./tetris1.c:817: Put((u8)(WELL_X + cx), (u8)(WELL_Y + cy), id ? id : T_WELL);
 	ld	iy, #2
 	add	iy, sp
 	ld	a, 0 (iy)
@@ -2995,18 +3056,18 @@ _Brick:
 	push	bc
 	inc	sp
 	call	_Put
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:787: }
+;./tetris1.c:818: }
 	pop	hl
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:790: static void EraseCell(u8 cx, u8 cy)
+;./tetris1.c:821: static void EraseCell(u8 cx, u8 cy)
 ;	---------------------------------
 ; Function EraseCell
 ; ---------------------------------
 _EraseCell:
 	ld	c, a
 	ld	b, l
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:792: Brick(cx, cy, g_Field[(u8)(cy * 10 + cx)]);
+;./tetris1.c:823: Brick(cx, cy, g_Field[(u8)(cy * 10 + cx)]);
 	ld	a, b
 	ld	e, a
 	add	a, a
@@ -3024,14 +3085,14 @@ _EraseCell:
 	ld	l, b
 	ld	a, c
 	call	_Brick
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:793: }
+;./tetris1.c:824: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:796: static void Frame(void)
+;./tetris1.c:827: static void Frame(void)
 ;	---------------------------------
 ; Function Frame
 ; ---------------------------------
 _Frame:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:798: Fill(WELL_X - 1, WELL_Y - 1, 12, 1, T_FRAME);
+;./tetris1.c:829: Fill(WELL_X - 1, WELL_Y - 1, 12, 1, T_FRAME);
 	ld	hl, #0x801
 	push	hl
 	ld	a, #0x0c
@@ -3040,7 +3101,7 @@ _Frame:
 	ld	l, #0x01
 	ld	a, #0x0a
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:799: Fill(WELL_X - 1, WELL_Y + 20, 12, 1, T_FRAME);
+;./tetris1.c:830: Fill(WELL_X - 1, WELL_Y + 20, 12, 1, T_FRAME);
 	ld	hl, #0x801
 	push	hl
 	ld	a, #0x0c
@@ -3049,7 +3110,7 @@ _Frame:
 	ld	l, #0x16
 	ld	a, #0x0a
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:800: Fill(WELL_X - 1, WELL_Y, 1, 20, T_FRAME);
+;./tetris1.c:831: Fill(WELL_X - 1, WELL_Y, 1, 20, T_FRAME);
 	ld	hl, #0x814
 	push	hl
 	ld	a, #0x01
@@ -3058,7 +3119,7 @@ _Frame:
 	ld	l, #0x02
 	ld	a, #0x0a
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:801: Fill(WELL_X + 10, WELL_Y, 1, 20, T_FRAME);
+;./tetris1.c:832: Fill(WELL_X + 10, WELL_Y, 1, 20, T_FRAME);
 	ld	hl, #0x814
 	push	hl
 	ld	a, #0x01
@@ -3067,7 +3128,7 @@ _Frame:
 	ld	l, #0x02
 	ld	a, #0x15
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:802: Fill(WELL_X, WELL_Y, 10, 20, T_WELL);
+;./tetris1.c:833: Fill(WELL_X, WELL_Y, 10, 20, T_WELL);
 	ld	hl, #0x1014
 	push	hl
 	ld	a, #0x0a
@@ -3076,9 +3137,9 @@ _Frame:
 	ld	l, #0x02
 	ld	a, #0x0b
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:803: }
+;./tetris1.c:834: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:806: static void Field_Paint(void)
+;./tetris1.c:837: static void Field_Paint(void)
 ;	---------------------------------
 ; Function Field_Paint
 ; ---------------------------------
@@ -3087,19 +3148,19 @@ _Field_Paint:
 	ld	ix,	#0
 	add	ix, sp
 	dec	sp
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:809: const u8* f = g_Field;
+;./tetris1.c:840: const u8* f = g_Field;
 	ld	bc, #_g_Field+0
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:811: for (y = 0; y < 20; y++)
+;./tetris1.c:842: for (y = 0; y < 20; y++)
 	ld	-1 (ix), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:813: for (x = 0; x < 10; x++)
+;./tetris1.c:844: for (x = 0; x < 10; x++)
 00116$:
 	ld	e, #0x00
 00103$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:815: u8 id = *f++;
+;./tetris1.c:846: u8 id = *f++;
 	ld	a, (bc)
 	ld	d, a
 	inc	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:816: g_Buf[x] = id ? id : T_WELL;
+;./tetris1.c:847: g_Buf[x] = id ? id : T_WELL;
 	ld	a, #<(_g_Buf)
 	add	a, e
 	ld	l, a
@@ -3112,12 +3173,12 @@ _Field_Paint:
 00110$:
 	ld	h, a
 	ld	(hl), d
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:813: for (x = 0; x < 10; x++)
+;./tetris1.c:844: for (x = 0; x < 10; x++)
 	inc	e
 	ld	a, e
 	sub	a, #0x0a
 	jr	c, 00103$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:818: VDP_WriteVRAM_16K(g_Buf, NameAddr(WELL_X, (u8)(WELL_Y + y)), 10);
+;./tetris1.c:849: VDP_WriteVRAM_16K(g_Buf, NameAddr(WELL_X, (u8)(WELL_Y + y)), 10);
 	ld	l, -1 (ix)
 	inc	l
 	inc	l
@@ -3129,22 +3190,22 @@ _Field_Paint:
 	ld	hl, #_g_Buf
 	call	_VDP_WriteVRAM_16K
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:811: for (y = 0; y < 20; y++)
+;./tetris1.c:842: for (y = 0; y < 20; y++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x14
 	jr	c, 00116$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:820: }
+;./tetris1.c:851: }
 	inc	sp
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:823: static void Well_Band(u8 y, u8 h)
+;./tetris1.c:854: static void Well_Band(u8 y, u8 h)
 ;	---------------------------------
 ; Function Well_Band
 ; ---------------------------------
 _Well_Band:
 	ld	b, l
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:825: Fill(WELL_X, (u8)(WELL_Y + y), 10, h, T_BLANK);
+;./tetris1.c:856: Fill(WELL_X, (u8)(WELL_Y + y), 10, h, T_BLANK);
 	add	a, #0x02
 	ld	h, #0x20
 	push	hl
@@ -3157,14 +3218,14 @@ _Well_Band:
 	ld	l, a
 	ld	a, #0x0b
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:826: }
+;./tetris1.c:857: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:829: static void WellText(u8 y, const c8* s, u8 font)
+;./tetris1.c:860: static void WellText(u8 y, const c8* s, u8 font)
 ;	---------------------------------
 ; Function WellText
 ; ---------------------------------
 _WellText:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:831: TextC(WELL_X, 10, (u8)(WELL_Y + y), s, font);
+;./tetris1.c:862: TextC(WELL_X, 10, (u8)(WELL_Y + y), s, font);
 	add	a, #0x02
 	ld	iy, #2
 	add	iy, sp
@@ -3177,16 +3238,16 @@ _WellText:
 	ld	l, #0x0a
 	ld	a, #0x0b
 	call	_TextC
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:832: }
+;./tetris1.c:863: }
 	pop	hl
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:835: static void Header(void)
+;./tetris1.c:866: static void Header(void)
 ;	---------------------------------
 ; Function Header
 ; ---------------------------------
 _Header:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:837: Text(WELL_X - 1, 0, "TETRIS", F_YELLOW);
+;./tetris1.c:868: Text(WELL_X - 1, 0, "TETRIS", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
@@ -3195,7 +3256,7 @@ _Header:
 	ld	l, #0x00
 	ld	a, #0x0a
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:838: Text(WELL_X + 6, 0, "WAVE", F_WHITE);
+;./tetris1.c:869: Text(WELL_X + 6, 0, "WAVE", F_WHITE);
 	xor	a, a
 	push	af
 	inc	sp
@@ -3204,7 +3265,7 @@ _Header:
 	ld	l, #0x00
 	ld	a, #0x11
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:839: }
+;./tetris1.c:870: }
 	ret
 ___str_0:
 	.ascii "TETRIS"
@@ -3212,94 +3273,94 @@ ___str_0:
 ___str_1:
 	.ascii "WAVE"
 	.db 0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:850: static void Mixer(u8 off)
+;./tetris1.c:881: static void Mixer(u8 off)
 ;	---------------------------------
 ; Function Mixer
 ; ---------------------------------
 _Mixer:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:852: PSG_SetRegister(7, (u8)(0x80 | (off & 0x3F)));
+;./tetris1.c:883: PSG_SetRegister(7, (u8)(0x80 | (off & 0x3F)));
 	and	a, #0x3f
 	or	a, #0x80
 	ld	l, a
 	ld	a, #0x07
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:853: }
+;./tetris1.c:884: }
 	jp	_PSG_SetRegister
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:856: static void Psg_Silence(void)
+;./tetris1.c:887: static void Psg_Silence(void)
 ;	---------------------------------
 ; Function Psg_Silence
 ; ---------------------------------
 _Psg_Silence:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:858: Mixer(0x3F);
+;./tetris1.c:889: Mixer(0x3F);
 	ld	a, #0x3f
 	call	_Mixer
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:859: PSG_SetVolume(0, 0);
+;./tetris1.c:890: PSG_SetVolume(0, 0);
 	xor	a, a
 	ld	l, a
 	call	_PSG_SetVolume
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:860: PSG_SetVolume(1, 0);
+;./tetris1.c:891: PSG_SetVolume(1, 0);
 	ld	l, #0x00
 	ld	a, #0x01
 	call	_PSG_SetVolume
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:861: PSG_SetVolume(2, 0);
+;./tetris1.c:892: PSG_SetVolume(2, 0);
 	ld	l, #0x00
 	ld	a, #0x02
 	call	_PSG_SetVolume
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:862: g_SfxT = 0;
+;./tetris1.c:893: g_SfxT = 0;
 	xor	a, a
 	ld	(#_g_SfxT), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:863: }
+;./tetris1.c:894: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:866: static void Sfx_Beep(u16 period, u8 time)
+;./tetris1.c:897: static void Sfx_Beep(u16 period, u8 time)
 ;	---------------------------------
 ; Function Sfx_Beep
 ; ---------------------------------
 _Sfx_Beep:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:868: Mixer(0x3E);
+;./tetris1.c:899: Mixer(0x3E);
 	push	hl
 	ld	a, #0x3e
 	call	_Mixer
 	pop	de
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:869: PSG_SetTone(0, period);
+;./tetris1.c:900: PSG_SetTone(0, period);
 	xor	a, a
 	call	_PSG_SetTone
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:870: PSG_SetVolume(0, 12);
+;./tetris1.c:901: PSG_SetVolume(0, 12);
 	ld	l, #0x0c
 	xor	a, a
 	call	_PSG_SetVolume
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:871: g_SfxT = time;
+;./tetris1.c:902: g_SfxT = time;
 	ld	iy, #2
 	add	iy, sp
 	ld	a, 0 (iy)
 	ld	(#_g_SfxT), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:872: }
+;./tetris1.c:903: }
 	pop	hl
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:875: static void Sfx_Tick(void)
+;./tetris1.c:906: static void Sfx_Tick(void)
 ;	---------------------------------
 ; Function Sfx_Tick
 ; ---------------------------------
 _Sfx_Tick:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:877: if (!g_SfxT)
+;./tetris1.c:908: if (!g_SfxT)
 	ld	a, (_g_SfxT+0)
 	or	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:878: return;
+;./tetris1.c:909: return;
 	ret	z
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:879: g_SfxT--;
+;./tetris1.c:910: g_SfxT--;
 	ld	hl, #_g_SfxT
 	dec	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:880: if (!g_SfxT)
+;./tetris1.c:911: if (!g_SfxT)
 	ld	a, (_g_SfxT+0)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:882: PSG_SetVolume(0, 0);
+;./tetris1.c:913: PSG_SetVolume(0, 0);
 	or	a,a
 	jr	nz, 00104$
 	ld	l, a
 	call	_PSG_SetVolume
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:883: Mixer(0x3F);
+;./tetris1.c:914: Mixer(0x3F);
 	ld	a, #0x3f
 	jp	_Mixer
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:886: PSG_SetVolume(0, (g_SfxT > 12) ? 12 : g_SfxT);
+;./tetris1.c:917: PSG_SetVolume(0, (g_SfxT > 12) ? 12 : g_SfxT);
 	ld	a, #0x0c
 	ld	hl, #_g_SfxT
 	sub	a, (hl)
@@ -3311,31 +3372,31 @@ _Sfx_Tick:
 	ld	l, a
 00109$:
 	xor	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:887: }
+;./tetris1.c:918: }
 	jp	_PSG_SetVolume
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:890: static void Music_Play(void)
+;./tetris1.c:921: static void Music_Play(void)
 ;	---------------------------------
 ; Function Music_Play
 ; ---------------------------------
 _Music_Play:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:892: WaveGame_PlayLoop((u8)(g_Song + 1));
+;./tetris1.c:923: WaveGame_PlayLoop((u8)(g_Song + 1));
 	ld	a, (_g_Song)
 	inc	a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/device/wavegame.h:84: inline void WaveGame_PlayLoop(u8 song) { io_WaveGame = WAVEGAME_CMD_PLAY_LOOP | (song & 0b00111111); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/device/wavegame.h:84: inline void WaveGame_PlayLoop(u8 song) { g_PortWaveGame = WAVEGAME_CMD_PLAY_LOOP | (song & 0b00111111); }
 	and	a, #0x3f
 	or	a, #0x80
-	out	(_io_WaveGame), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:893: g_WaveHold = 0;
+	out	(_g_PortWaveGame), a
+;./tetris1.c:924: g_WaveHold = 0;
 	xor	a, a
 	ld	(#_g_WaveHold), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:894: }
+;./tetris1.c:925: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:897: static void Music_Name(void)
+;./tetris1.c:928: static void Music_Name(void)
 ;	---------------------------------
 ; Function Music_Name
 ; ---------------------------------
 _Music_Name:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:899: u8 x = (u8)((32 - (7 + Len(g_SongName[g_Song]))) / 2);
+;./tetris1.c:930: u8 x = (u8)((32 - (7 + Len(g_SongName[g_Song]))) / 2);
 	ld	a, (_g_Song)
 	ld	h, #0x00
 	ld	l, a
@@ -3365,7 +3426,7 @@ _Music_Name:
 00103$:
 	sra	d
 	rr	e
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:901: Fill(0, FOOT_Y, 32, 1, T_BLANK);
+;./tetris1.c:932: Fill(0, FOOT_Y, 32, 1, T_BLANK);
 	push	de
 	ld	hl, #0x2001
 	push	hl
@@ -3376,7 +3437,7 @@ _Music_Name:
 	xor	a, a
 	call	_Fill
 	pop	de
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:902: Text(x, FOOT_Y, "MUSIC", F_CYAN);
+;./tetris1.c:933: Text(x, FOOT_Y, "MUSIC", F_CYAN);
 	push	de
 	ld	a, #0x40
 	push	af
@@ -3387,7 +3448,7 @@ _Music_Name:
 	ld	a, e
 	call	_Text
 	pop	de
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:903: Text((u8)(x + 7), FOOT_Y, g_SongName[g_Song], F_WHITE);
+;./tetris1.c:934: Text((u8)(x + 7), FOOT_Y, g_SongName[g_Song], F_WHITE);
 	ld	a, (_g_Song)
 	ld	h, #0x00
 	ld	l, a
@@ -3405,57 +3466,57 @@ _Music_Name:
 	push	bc
 	ld	l, #0x17
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:904: }
+;./tetris1.c:935: }
 	ret
 ___str_2:
 	.ascii "MUSIC"
 	.db 0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:906: static void SelectSong(u8 n)
+;./tetris1.c:937: static void SelectSong(u8 n)
 ;	---------------------------------
 ; Function SelectSong
 ; ---------------------------------
 _SelectSong:
 	ld	(#_g_Song), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:909: Music_Play();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:910: }
+;./tetris1.c:940: Music_Play();
+;./tetris1.c:941: }
 	jp	_Music_Play
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:913: static void Song_Keys(void)
+;./tetris1.c:944: static void Song_Keys(void)
 ;	---------------------------------
 ; Function Song_Keys
 ; ---------------------------------
 _Song_Keys:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:915: if (g_Edge1)
+;./tetris1.c:946: if (g_Edge1)
 	ld	a, (_g_Edge1+0)
 	or	a, a
 	jr	z, 00111$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:916: SelectSong(0);
+;./tetris1.c:947: SelectSong(0);
 	xor	a, a
 	call	_SelectSong
 	jp	_Music_Name
 00111$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:917: else if (g_Edge2)
+;./tetris1.c:948: else if (g_Edge2)
 	ld	a, (_g_Edge2+0)
 	or	a, a
 	jr	z, 00108$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:918: SelectSong(1);
+;./tetris1.c:949: SelectSong(1);
 	ld	a, #0x01
 	call	_SelectSong
 	jp	_Music_Name
 00108$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:919: else if (g_Edge3)
+;./tetris1.c:950: else if (g_Edge3)
 	ld	a, (_g_Edge3+0)
 	or	a, a
 	jr	z, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:920: SelectSong(2);
+;./tetris1.c:951: SelectSong(2);
 	ld	a, #0x02
 	call	_SelectSong
 	jp	_Music_Name
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:921: else if (g_EdgeM)
+;./tetris1.c:952: else if (g_EdgeM)
 	ld	a, (_g_EdgeM+0)
 	or	a, a
 	ret	z
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:922: SelectSong((u8)((g_Song + 1) % 3));
+;./tetris1.c:953: SelectSong((u8)((g_Song + 1) % 3));
 	ld	a, (_g_Song)
 	ld	h, #0x00
 	ld	l, a
@@ -3464,26 +3525,26 @@ _Song_Keys:
 	call	__modsint
 	ld	a, e
 	call	_SelectSong
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:924: return;
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:925: Music_Name();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:926: }
+;./tetris1.c:955: return;
+;./tetris1.c:956: Music_Name();
+;./tetris1.c:957: }
 	jp	_Music_Name
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:932: static u8 Grav(u8 level)
+;./tetris1.c:963: static u8 Grav(u8 level)
 ;	---------------------------------
 ; Function Grav
 ; ---------------------------------
 _Grav:
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:934: u8 f = g_Grav60[level];
+;./tetris1.c:965: u8 f = g_Grav60[level];
 	ld	hl, #_g_Grav60
 	ld	b, #0x00
 	add	hl, bc
 	ld	e, (hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:936: if (g_Hz50)
+;./tetris1.c:967: if (g_Hz50)
 	ld	a, (_g_Hz50+0)
 	or	a, a
 	jr	z, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:938: f = (u8)(((u16)f * 5) / 6);
+;./tetris1.c:969: f = (u8)(((u16)f * 5) / 6);
 	ld	d, #0x00
 	ld	l, e
 	ld	h, d
@@ -3492,18 +3553,18 @@ _Grav:
 	add	hl, de
 	ld	de, #0x0006
 	call	__divuint
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:939: if (!f)
+;./tetris1.c:970: if (!f)
 	ld	a, e
 	or	a, a
 	jr	nz, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:940: f = 1;
+;./tetris1.c:971: f = 1;
 	ld	e, #0x01
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:942: return f;
+;./tetris1.c:973: return f;
 	ld	a, e
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:943: }
+;./tetris1.c:974: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:947: static u8 Fit(i8 px, i8 py, u8 rot)
+;./tetris1.c:978: static u8 Fit(i8 px, i8 py, u8 rot)
 ;	---------------------------------
 ; Function Fit
 ; ---------------------------------
@@ -3514,7 +3575,7 @@ _Fit:
 	push	af
 	ld	-1 (ix), a
 	ld	-2 (ix), l
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:950: const u8* s = g_Shape[g_Kind][rot];
+;./tetris1.c:981: const u8* s = g_Shape[g_Kind][rot];
 	ld	bc, #_g_Shape+0
 	ld	a, (_g_Kind)
 	ld	l, a
@@ -3533,10 +3594,10 @@ _Fit:
 	ld	d, #0x00
 	add	hl, de
 	ex	de, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:952: for (i = 0; i < 4; i++)
+;./tetris1.c:983: for (i = 0; i < 4; i++)
 	ld	c, #0x00
 00109$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:954: i8 x = (i8)(px + (i8)s[i * 2]);
+;./tetris1.c:985: i8 x = (i8)(px + (i8)s[i * 2]);
 	ld	l, c
 	ld	h, #0x00
 	add	hl, hl
@@ -3545,14 +3606,14 @@ _Fit:
 	add	iy, de
 	ld	a, (iy)
 	add	a, -1 (ix)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:955: i8 y = (i8)(py + (i8)s[i * 2 + 1]);
+;./tetris1.c:986: i8 y = (i8)(py + (i8)s[i * 2 + 1]);
 	inc	hl
 	ld	b, a
 	add	hl, de
 	ld	a, (hl)
 	add	a, -2 (ix)
 	ld	l, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:957: if ((x < 0) || (x >= 10) || (y >= 20))
+;./tetris1.c:988: if ((x < 0) || (x >= 10) || (y >= 20))
 	bit	7, b
 	jr	nz, 00101$
 	ld	a, b
@@ -3564,11 +3625,11 @@ _Fit:
 	sub	a, #0x94
 	jr	c, 00102$
 00101$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:958: return FALSE;
+;./tetris1.c:989: return FALSE;
 	xor	a, a
 	jp	00111$
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:959: if ((y >= 0) && g_Field[(u8)y * 10 + (u8)x])
+;./tetris1.c:990: if ((y >= 0) && g_Field[(u8)y * 10 + (u8)x])
 	bit	7, l
 	jr	nz, 00110$
 	push	de
@@ -3588,25 +3649,25 @@ _Fit:
 	ld	a, (hl)
 	or	a, a
 	jr	z, 00110$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:960: return FALSE;
+;./tetris1.c:991: return FALSE;
 	xor	a, a
 	jp	00111$
 00110$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:952: for (i = 0; i < 4; i++)
+;./tetris1.c:983: for (i = 0; i < 4; i++)
 	inc	c
 	ld	a, c
 	sub	a, #0x04
 	jr	c, 00109$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:962: return TRUE;
+;./tetris1.c:993: return TRUE;
 	ld	a, #0x01
 00111$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:963: }
+;./tetris1.c:994: }
 	ld	sp, ix
 	pop	ix
 	pop	hl
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:968: static void DrawActive(u8 show)
+;./tetris1.c:999: static void DrawActive(u8 show)
 ;	---------------------------------
 ; Function DrawActive
 ; ---------------------------------
@@ -3617,7 +3678,7 @@ _DrawActive:
 	push	af
 	dec	sp
 	ld	-2 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:971: const u8* s = g_Shape[g_Kind][g_Rot];
+;./tetris1.c:1002: const u8* s = g_Shape[g_Kind][g_Rot];
 	ld	bc, #_g_Shape+0
 	ld	a, (_g_Kind)
 	ld	l, a
@@ -3636,10 +3697,10 @@ _DrawActive:
 	ld	d, #0x00
 	add	hl, de
 	ex	de, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:973: for (i = 0; i < 4; i++)
+;./tetris1.c:1004: for (i = 0; i < 4; i++)
 	ld	-1 (ix), #0x00
 00111$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:975: i8 x = (i8)(g_PX + (i8)s[i * 2]);
+;./tetris1.c:1006: i8 x = (i8)(g_PX + (i8)s[i * 2]);
 	ld	c, -1 (ix)
 	ld	b, #0x00
 	sla	c
@@ -3651,7 +3712,7 @@ _DrawActive:
 	ld	hl, #_g_PX
 	add	a, (hl)
 	ld	-3 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:976: i8 y = (i8)(g_PY + (i8)s[i * 2 + 1]);
+;./tetris1.c:1007: i8 y = (i8)(g_PY + (i8)s[i * 2 + 1]);
 	inc	bc
 	ld	h, b
 	ld	l, c
@@ -3660,7 +3721,7 @@ _DrawActive:
 	ld	hl, #_g_PY
 	add	a, (hl)
 	ld	l, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:978: if ((x < 0) || (x >= 10) || (y < 0) || (y >= 20))
+;./tetris1.c:1009: if ((x < 0) || (x >= 10) || (y < 0) || (y >= 20))
 	bit	7, -3 (ix)
 	jr	nz, 00109$
 	ld	a, -3 (ix)
@@ -3673,13 +3734,13 @@ _DrawActive:
 	xor	a, #0x80
 	sub	a, #0x94
 	jr	nc, 00109$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:981: Brick((u8)x, (u8)y, (u8)(g_Kind + 1));
+;./tetris1.c:1012: Brick((u8)x, (u8)y, (u8)(g_Kind + 1));
 	ld	c, -3 (ix)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:980: if (show)
+;./tetris1.c:1011: if (show)
 	ld	a, -2 (ix)
 	or	a, a
 	jr	z, 00107$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:981: Brick((u8)x, (u8)y, (u8)(g_Kind + 1));
+;./tetris1.c:1012: Brick((u8)x, (u8)y, (u8)(g_Kind + 1));
 	ld	a, (_g_Kind+0)
 	inc	a
 	push	de
@@ -3690,22 +3751,22 @@ _DrawActive:
 	pop	de
 	jp	00109$
 00107$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:983: EraseCell((u8)x, (u8)y);
+;./tetris1.c:1014: EraseCell((u8)x, (u8)y);
 	push	de
 	ld	a, c
 	call	_EraseCell
 	pop	de
 00109$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:973: for (i = 0; i < 4; i++)
+;./tetris1.c:1004: for (i = 0; i < 4; i++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x04
 	jr	c, 00111$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:985: }
+;./tetris1.c:1016: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:988: static void Preview(void)
+;./tetris1.c:1019: static void Preview(void)
 ;	---------------------------------
 ; Function Preview
 ; ---------------------------------
@@ -3714,7 +3775,7 @@ _Preview:
 	ld	ix,	#0
 	add	ix, sp
 	dec	sp
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:991: const u8* s = g_Shape[g_Next][0];
+;./tetris1.c:1022: const u8* s = g_Shape[g_Next][0];
 	ld	bc, #_g_Shape+0
 	ld	a, (_g_Next)
 	ld	h, #0x00
@@ -3725,7 +3786,7 @@ _Preview:
 	add	hl, hl
 	add	hl, hl
 	add	hl, bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:993: Fill(PREV_X, PREV_Y, 4, 3, T_WELL);
+;./tetris1.c:1024: Fill(PREV_X, PREV_Y, 4, 3, T_WELL);
 	push	hl
 	ld	hl, #0x1003
 	push	hl
@@ -3736,10 +3797,10 @@ _Preview:
 	ld	a, #0x18
 	call	_Fill
 	pop	de
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:994: for (i = 0; i < 4; i++)
+;./tetris1.c:1025: for (i = 0; i < 4; i++)
 	ld	-1 (ix), #0x00
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:995: Put((u8)(PREV_X + s[i * 2]), (u8)(PREV_Y + s[i * 2 + 1]), (u8)(g_Next + 1));
+;./tetris1.c:1026: Put((u8)(PREV_X + s[i * 2]), (u8)(PREV_Y + s[i * 2 + 1]), (u8)(g_Next + 1));
 	ld	a, (_g_Next)
 	inc	a
 	ld	c, a
@@ -3763,28 +3824,28 @@ _Preview:
 	ld	l, b
 	call	_Put
 	pop	de
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:994: for (i = 0; i < 4; i++)
+;./tetris1.c:1025: for (i = 0; i < 4; i++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x04
 	jr	c, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:996: }
+;./tetris1.c:1027: }
 	inc	sp
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:999: static void Preview_Box(void)
+;./tetris1.c:1030: static void Preview_Box(void)
 ;	---------------------------------
 ; Function Preview_Box
 ; ---------------------------------
 _Preview_Box:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1001: Put(PREV_X - 1, PREV_Y - 1, T_BOX_TL);
+;./tetris1.c:1032: Put(PREV_X - 1, PREV_Y - 1, T_BOX_TL);
 	ld	a, #0x0a
 	push	af
 	inc	sp
 	ld	l, #0x03
 	ld	a, #0x17
 	call	_Put
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1002: Fill(PREV_X, PREV_Y - 1, 4, 1, T_BOX_H);
+;./tetris1.c:1033: Fill(PREV_X, PREV_Y - 1, 4, 1, T_BOX_H);
 	ld	hl, #0xb01
 	push	hl
 	ld	a, #0x04
@@ -3793,14 +3854,14 @@ _Preview_Box:
 	ld	l, #0x03
 	ld	a, #0x18
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1003: Put(PREV_X + 4, PREV_Y - 1, T_BOX_TR);
+;./tetris1.c:1034: Put(PREV_X + 4, PREV_Y - 1, T_BOX_TR);
 	ld	a, #0x0c
 	push	af
 	inc	sp
 	ld	l, #0x03
 	ld	a, #0x1c
 	call	_Put
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1004: Fill(PREV_X - 1, PREV_Y, 1, 3, T_BOX_V);
+;./tetris1.c:1035: Fill(PREV_X - 1, PREV_Y, 1, 3, T_BOX_V);
 	ld	hl, #0xd03
 	push	hl
 	ld	a, #0x01
@@ -3809,7 +3870,7 @@ _Preview_Box:
 	ld	l, #0x04
 	ld	a, #0x17
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1005: Fill(PREV_X + 4, PREV_Y, 1, 3, T_BOX_V);
+;./tetris1.c:1036: Fill(PREV_X + 4, PREV_Y, 1, 3, T_BOX_V);
 	ld	hl, #0xd03
 	push	hl
 	ld	a, #0x01
@@ -3818,14 +3879,14 @@ _Preview_Box:
 	ld	l, #0x04
 	ld	a, #0x1c
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1006: Put(PREV_X - 1, PREV_Y + 3, T_BOX_BL);
+;./tetris1.c:1037: Put(PREV_X - 1, PREV_Y + 3, T_BOX_BL);
 	ld	a, #0x0e
 	push	af
 	inc	sp
 	ld	l, #0x07
 	ld	a, #0x17
 	call	_Put
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1007: Fill(PREV_X, PREV_Y + 3, 4, 1, T_BOX_H);
+;./tetris1.c:1038: Fill(PREV_X, PREV_Y + 3, 4, 1, T_BOX_H);
 	ld	hl, #0xb01
 	push	hl
 	ld	a, #0x04
@@ -3834,21 +3895,21 @@ _Preview_Box:
 	ld	l, #0x07
 	ld	a, #0x18
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1008: Put(PREV_X + 4, PREV_Y + 3, T_BOX_BR);
+;./tetris1.c:1039: Put(PREV_X + 4, PREV_Y + 3, T_BOX_BR);
 	ld	a, #0x0f
 	push	af
 	inc	sp
 	ld	l, #0x07
 	ld	a, #0x1c
 	call	_Put
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1009: }
+;./tetris1.c:1040: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1012: static void Hud_Figures(void)
+;./tetris1.c:1043: static void Hud_Figures(void)
 ;	---------------------------------
 ; Function Hud_Figures
 ; ---------------------------------
 _Hud_Figures:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1014: Num(LEFT_X, 3, g_Score, 8);
+;./tetris1.c:1045: Num(LEFT_X, 3, g_Score, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -3859,7 +3920,7 @@ _Hud_Figures:
 	ld	l, #0x03
 	ld	a, #0x01
 	call	_Num
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1015: Num(LEFT_X, 9, (u32)g_Level + 1, 3);
+;./tetris1.c:1046: Num(LEFT_X, 9, (u32)g_Level + 1, 3);
 	ld	a, (_g_Level)
 	ld	c, a
 	ld	b, #0x00
@@ -3876,7 +3937,7 @@ _Hud_Figures:
 	ld	l, #0x09
 	ld	a, #0x01
 	call	_Num
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1016: Num(LEFT_X, 12, g_Lines, 4);
+;./tetris1.c:1047: Num(LEFT_X, 12, g_Lines, 4);
 	ld	hl, (_g_Lines)
 	ld	bc, #0x0000
 	ld	a, #0x04
@@ -3887,9 +3948,9 @@ _Hud_Figures:
 	ld	l, #0x0c
 	ld	a, #0x01
 	call	_Num
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1017: }
+;./tetris1.c:1048: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1020: static void Stat_Num(u8 k)
+;./tetris1.c:1051: static void Stat_Num(u8 k)
 ;	---------------------------------
 ; Function Stat_Num
 ; ---------------------------------
@@ -3899,7 +3960,7 @@ _Stat_Num:
 	add	ix, sp
 	dec	sp
 	ld	-1 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1022: u16 n = g_Stat[k];
+;./tetris1.c:1053: u16 n = g_Stat[k];
 	ld	bc, #_g_Stat+0
 	ld	l, -1 (ix)
 	ld	h, #0x00
@@ -3908,7 +3969,7 @@ _Stat_Num:
 	ld	c, (hl)
 	inc	hl
 	ld	b, (hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1024: g_Buf[0] = (u8)('0' + n / 100);
+;./tetris1.c:1055: g_Buf[0] = (u8)('0' + n / 100);
 	push	bc
 	ld	de, #0x0064
 	ld	l, c
@@ -3918,7 +3979,7 @@ _Stat_Num:
 	ld	a, e
 	add	a, #0x30
 	ld	(#_g_Buf), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1025: g_Buf[1] = (u8)('0' + (n / 10) % 10);
+;./tetris1.c:1056: g_Buf[1] = (u8)('0' + (n / 10) % 10);
 	push	bc
 	ld	de, #0x000a
 	ld	l, c
@@ -3931,7 +3992,7 @@ _Stat_Num:
 	ld	a, e
 	add	a, #0x30
 	ld	(#(_g_Buf + 1)), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1026: g_Buf[2] = (u8)('0' + n % 10);
+;./tetris1.c:1057: g_Buf[2] = (u8)('0' + n % 10);
 	ld	de, #0x000a
 	ld	l, c
 	ld	h, b
@@ -3939,7 +4000,7 @@ _Stat_Num:
 	ld	a, e
 	add	a, #0x30
 	ld	(#(_g_Buf + 2)), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1027: VDP_WriteVRAM_16K(g_Buf, NameAddr(RIGHT_X + 3, (u8)(STAT_Y + k)), 3);
+;./tetris1.c:1058: VDP_WriteVRAM_16K(g_Buf, NameAddr(RIGHT_X + 3, (u8)(STAT_Y + k)), 3);
 	ld	a, -1 (ix)
 	add	a, #0x0f
 	ld	l, a
@@ -3949,19 +4010,19 @@ _Stat_Num:
 	push	hl
 	ld	hl, #_g_Buf
 	call	_VDP_WriteVRAM_16K
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1028: }
+;./tetris1.c:1059: }
 	inc	sp
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1031: static void Stat_Draw(void)
+;./tetris1.c:1062: static void Stat_Draw(void)
 ;	---------------------------------
 ; Function Stat_Draw
 ; ---------------------------------
 _Stat_Draw:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1035: for (k = 0; k < 7; k++)
+;./tetris1.c:1066: for (k = 0; k < 7; k++)
 	ld	e, #0x00
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1037: Put(RIGHT_X, (u8)(STAT_Y + k), (u8)(T_ICON + k * 2));
+;./tetris1.c:1068: Put(RIGHT_X, (u8)(STAT_Y + k), (u8)(T_ICON + k * 2));
 	ld	a, e
 	add	a, a
 	ld	h, a
@@ -3978,7 +4039,7 @@ _Stat_Draw:
 	call	_Put
 	pop	de
 	pop	hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1038: Put(RIGHT_X + 1, (u8)(STAT_Y + k), (u8)(T_ICON + k * 2 + 1));
+;./tetris1.c:1069: Put(RIGHT_X + 1, (u8)(STAT_Y + k), (u8)(T_ICON + k * 2 + 1));
 	ld	a, h
 	add	a, #0xe1
 	push	de
@@ -3987,24 +4048,24 @@ _Stat_Draw:
 	ld	a, #0x18
 	call	_Put
 	pop	de
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1039: Stat_Num(k);
+;./tetris1.c:1070: Stat_Num(k);
 	push	de
 	ld	a, e
 	call	_Stat_Num
 	pop	de
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1035: for (k = 0; k < 7; k++)
+;./tetris1.c:1066: for (k = 0; k < 7; k++)
 	inc	e
 	ld	a, e
 	sub	a, #0x07
 	jr	c, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1041: }
+;./tetris1.c:1072: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1044: static void Hud(void)
+;./tetris1.c:1075: static void Hud(void)
 ;	---------------------------------
 ; Function Hud
 ; ---------------------------------
 _Hud:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1046: Text(LEFT_X, 2, "POINTS", F_CYAN);
+;./tetris1.c:1077: Text(LEFT_X, 2, "POINTS", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -4013,7 +4074,7 @@ _Hud:
 	ld	l, #0x02
 	ld	a, #0x01
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1047: Text(LEFT_X, 5, "RECORD", F_CYAN);
+;./tetris1.c:1078: Text(LEFT_X, 5, "RECORD", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -4022,7 +4083,7 @@ _Hud:
 	ld	l, #0x05
 	ld	a, #0x01
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1048: Num(LEFT_X, 6, g_Hi, 8);
+;./tetris1.c:1079: Num(LEFT_X, 6, g_Hi, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -4033,7 +4094,7 @@ _Hud:
 	ld	l, #0x06
 	ld	a, #0x01
 	call	_Num
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1049: Text(LEFT_X, 8, "LEVEL", F_CYAN);
+;./tetris1.c:1080: Text(LEFT_X, 8, "LEVEL", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -4042,7 +4103,7 @@ _Hud:
 	ld	l, #0x08
 	ld	a, #0x01
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1050: Text(LEFT_X, 11, "LINES", F_CYAN);
+;./tetris1.c:1081: Text(LEFT_X, 11, "LINES", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -4051,7 +4112,7 @@ _Hud:
 	ld	l, #0x0b
 	ld	a, #0x01
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1051: Text(RIGHT_X, 2, "NEXT", F_CYAN);
+;./tetris1.c:1082: Text(RIGHT_X, 2, "NEXT", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -4060,9 +4121,9 @@ _Hud:
 	ld	l, #0x02
 	ld	a, #0x17
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1052: Preview_Box();
+;./tetris1.c:1083: Preview_Box();
 	call	_Preview_Box
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1053: Text(RIGHT_X, 9, "F1 PAUSE", F_CYAN);
+;./tetris1.c:1084: Text(RIGHT_X, 9, "F1 PAUSE", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -4071,7 +4132,7 @@ _Hud:
 	ld	l, #0x09
 	ld	a, #0x17
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1054: Text(RIGHT_X, 10, "M MUSIC", F_CYAN);
+;./tetris1.c:1085: Text(RIGHT_X, 10, "M MUSIC", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -4080,7 +4141,7 @@ _Hud:
 	ld	l, #0x0a
 	ld	a, #0x17
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1055: Text(RIGHT_X, 11, "ESC QUIT", F_CYAN);
+;./tetris1.c:1086: Text(RIGHT_X, 11, "ESC QUIT", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -4089,14 +4150,14 @@ _Hud:
 	ld	l, #0x0b
 	ld	a, #0x17
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1056: Stat_Draw();
+;./tetris1.c:1087: Stat_Draw();
 	call	_Stat_Draw
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1057: Hud_Figures();
+;./tetris1.c:1088: Hud_Figures();
 	call	_Hud_Figures
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1058: Preview();
+;./tetris1.c:1089: Preview();
 	call	_Preview
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1059: Music_Name();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1060: }
+;./tetris1.c:1090: Music_Name();
+;./tetris1.c:1091: }
 	jp	_Music_Name
 ___str_3:
 	.ascii "POINTS"
@@ -4122,43 +4183,43 @@ ___str_9:
 ___str_10:
 	.ascii "ESC QUIT"
 	.db 0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1064: static u8 NextRand(void)
+;./tetris1.c:1095: static u8 NextRand(void)
 ;	---------------------------------
 ; Function NextRand
 ; ---------------------------------
 _NextRand:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1066: u8 p = Math_GetRandom8() % 7;
+;./tetris1.c:1097: u8 p = Math_GetRandom8() % 7;
 	call	_Math_GetRandom8
 	ld	l, #0x07
 	call	__moduchar
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1068: if (p == g_Last)
+;./tetris1.c:1099: if (p == g_Last)
 	ld	a, (_g_Last)
 	sub	a, e
 	jr	nz, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1069: p = Math_GetRandom8() % 7;
+;./tetris1.c:1100: p = Math_GetRandom8() % 7;
 	call	_Math_GetRandom8
 	ld	l, #0x07
 	call	__moduchar
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1070: g_Last = p;
+;./tetris1.c:1101: g_Last = p;
 	ld	hl, #_g_Last
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1071: return p;
+;./tetris1.c:1102: return p;
 	ld	a,e
 	ld	(hl),a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1072: }
+;./tetris1.c:1103: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1079: static void Spawn(void)
+;./tetris1.c:1110: static void Spawn(void)
 ;	---------------------------------
 ; Function Spawn
 ; ---------------------------------
 _Spawn:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1081: g_Kind = g_Next;
+;./tetris1.c:1112: g_Kind = g_Next;
 	ld	a, (_g_Next+0)
 	ld	(#_g_Kind), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1082: g_Next = NextRand();
+;./tetris1.c:1113: g_Next = NextRand();
 	call	_NextRand
 	ld	(#_g_Next), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1083: if (g_Stat[g_Kind] < 999)
+;./tetris1.c:1114: if (g_Stat[g_Kind] < 999)
 	ld	bc, #_g_Stat+0
 	ld	a, (_g_Kind)
 	ld	l, a
@@ -4176,30 +4237,30 @@ _Spawn:
 	ld	a, d
 	sbc	a, #0x03
 	jr	nc, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1084: g_Stat[g_Kind]++;
+;./tetris1.c:1115: g_Stat[g_Kind]++;
 	inc	bc
 	ld	(hl), c
 	inc	hl
 	ld	(hl), b
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1085: Stat_Num(g_Kind);
+;./tetris1.c:1116: Stat_Num(g_Kind);
 	ld	a, (_g_Kind)
 	call	_Stat_Num
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1086: g_Rot = 0;
+;./tetris1.c:1117: g_Rot = 0;
 	xor	a, a
 	ld	(#_g_Rot), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1087: g_PX = 3;
+;./tetris1.c:1118: g_PX = 3;
 	ld	hl, #_g_PX
 	ld	(hl), #0x03
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1088: g_PY = 0;
+;./tetris1.c:1119: g_PY = 0;
 	xor	a, a
 	ld	(#_g_PY), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1089: g_Fall = g_Period;
+;./tetris1.c:1120: g_Fall = g_Period;
 	ld	a, (_g_Period+0)
 	ld	(#_g_Fall), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1090: Preview();
+;./tetris1.c:1121: Preview();
 	call	_Preview
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1091: if (!Fit(g_PX, g_PY, 0))
+;./tetris1.c:1122: if (!Fit(g_PX, g_PY, 0))
 	xor	a, a
 	push	af
 	inc	sp
@@ -4209,21 +4270,21 @@ _Spawn:
 	call	_Fit
 	or	a, a
 	jr	nz, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1093: DrawActive(TRUE);
+;./tetris1.c:1124: DrawActive(TRUE);
 	ld	a, #0x01
 	call	_DrawActive
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1094: GoOver();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1095: return;
+;./tetris1.c:1125: GoOver();
+;./tetris1.c:1126: return;
 	jp	_GoOver
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1097: g_State = ST_PLAY;
+;./tetris1.c:1128: g_State = ST_PLAY;
 	ld	hl, #_g_State
 	ld	(hl), #0x02
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1098: DrawActive(TRUE);
+;./tetris1.c:1129: DrawActive(TRUE);
 	ld	a, #0x01
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1099: }
+;./tetris1.c:1130: }
 	jp	_DrawActive
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1102: static u8 FindLines(void)
+;./tetris1.c:1133: static u8 FindLines(void)
 ;	---------------------------------
 ; Function FindLines
 ; ---------------------------------
@@ -4233,16 +4294,16 @@ _FindLines:
 	add	ix, sp
 	push	af
 	push	af
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1106: for (y = 0; y < 20; y++)
+;./tetris1.c:1137: for (y = 0; y < 20; y++)
 	ld	-3 (ix), #0x00
 	ld	-2 (ix), #0x00
 00109$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1108: u8 x, full = TRUE;
+;./tetris1.c:1139: u8 x, full = TRUE;
 	ld	-4 (ix), #0x01
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1110: for (x = 0; x < 10; x++)
+;./tetris1.c:1141: for (x = 0; x < 10; x++)
 	ld	-1 (ix), #0x00
 00107$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1112: if (!g_Field[y * 10 + x])
+;./tetris1.c:1143: if (!g_Field[y * 10 + x])
 	ld	a, -2 (ix)
 	ld	c, a
 	add	a, a
@@ -4259,22 +4320,22 @@ _FindLines:
 	ld	a, (hl)
 	or	a, a
 	jr	nz, 00108$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1114: full = FALSE;
+;./tetris1.c:1145: full = FALSE;
 	ld	-4 (ix), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1115: break;
+;./tetris1.c:1146: break;
 	jp	00103$
 00108$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1110: for (x = 0; x < 10; x++)
+;./tetris1.c:1141: for (x = 0; x < 10; x++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x0a
 	jr	c, 00107$
 00103$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1118: if (full)
+;./tetris1.c:1149: if (full)
 	ld	a, -4 (ix)
 	or	a, a
 	jr	z, 00110$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1119: g_ClearY[n++] = y;
+;./tetris1.c:1150: g_ClearY[n++] = y;
 	ld	a, #<(_g_ClearY)
 	add	a, -3 (ix)
 	ld	l, a
@@ -4285,33 +4346,33 @@ _FindLines:
 	ld	a, -2 (ix)
 	ld	(hl), a
 00110$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1106: for (y = 0; y < 20; y++)
+;./tetris1.c:1137: for (y = 0; y < 20; y++)
 	inc	-2 (ix)
 	ld	a, -2 (ix)
 	sub	a, #0x14
 	jr	c, 00109$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1121: g_ClearN = n;
+;./tetris1.c:1152: g_ClearN = n;
 	ld	a, -3 (ix)
 	ld	(#_g_ClearN), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1122: return n;
+;./tetris1.c:1153: return n;
 	ld	a, -3 (ix)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1123: }
+;./tetris1.c:1154: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1126: static void FlashLines(void)
+;./tetris1.c:1157: static void FlashLines(void)
 ;	---------------------------------
 ; Function FlashLines
 ; ---------------------------------
 _FlashLines:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1130: for (i = 0; i < g_ClearN; i++)
+;./tetris1.c:1161: for (i = 0; i < g_ClearN; i++)
 	ld	c, #0x00
 00103$:
 	ld	a, c
 	ld	hl, #_g_ClearN
 	sub	a, (hl)
 	ret	nc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1131: Fill(WELL_X, (u8)(WELL_Y + g_ClearY[i]), 10, 1, T_FLASH);
+;./tetris1.c:1162: Fill(WELL_X, (u8)(WELL_Y + g_ClearY[i]), 10, 1, T_FLASH);
 	ld	hl, #_g_ClearY
 	ld	b, #0x00
 	add	hl, bc
@@ -4327,11 +4388,11 @@ _FlashLines:
 	ld	a, #0x0b
 	call	_Fill
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1130: for (i = 0; i < g_ClearN; i++)
+;./tetris1.c:1161: for (i = 0; i < g_ClearN; i++)
 	inc	c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1132: }
+;./tetris1.c:1163: }
 	jp	00103$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1136: static void Collapse(void)
+;./tetris1.c:1167: static void Collapse(void)
 ;	---------------------------------
 ; Function Collapse
 ; ---------------------------------
@@ -4342,17 +4403,17 @@ _Collapse:
 	ld	hl, #-8
 	add	hl, sp
 	ld	sp, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1140: while (y >= 0)
+;./tetris1.c:1171: while (y >= 0)
 	ld	-2 (ix), #0x13
 00110$:
 	bit	7, -2 (ix)
 	jp	nz, 00122$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1142: u8 x, full = TRUE;
+;./tetris1.c:1173: u8 x, full = TRUE;
 	ld	-4 (ix), #0x01
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1144: for (x = 0; x < 10; x++)
+;./tetris1.c:1175: for (x = 0; x < 10; x++)
 	ld	-1 (ix), #0x00
 00113$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1146: if (!g_Field[(u8)y * 10 + x])
+;./tetris1.c:1177: if (!g_Field[(u8)y * 10 + x])
 	ld	a, -2 (ix)
 	ld	-3 (ix), a
 	ld	c, a
@@ -4379,35 +4440,35 @@ _Collapse:
 	ld	a, (hl)
 	or	a, a
 	jr	nz, 00114$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1148: full = FALSE;
+;./tetris1.c:1179: full = FALSE;
 	ld	-4 (ix), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1149: break;
+;./tetris1.c:1180: break;
 	jp	00103$
 00114$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1144: for (x = 0; x < 10; x++)
+;./tetris1.c:1175: for (x = 0; x < 10; x++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x0a
 	jr	c, 00113$
 00103$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1152: if (full)
+;./tetris1.c:1183: if (full)
 	ld	a, -4 (ix)
 	or	a, a
 	jp	z, 00108$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1156: for (yy = y; yy > 0; yy--)
+;./tetris1.c:1187: for (yy = y; yy > 0; yy--)
 	ld	a, -2 (ix)
 	ld	-8 (ix), a
 00118$:
 	xor	a, a
 	sub	a, -8 (ix)
 	jr	nc, 00143$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1158: for (x = 0; x < 10; x++)
+;./tetris1.c:1189: for (x = 0; x < 10; x++)
 	ld	a, -8 (ix)
 	dec	a
 	ld	-7 (ix), a
 	ld	-1 (ix), #0x00
 00115$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1159: g_Field[(u8)yy * 10 + x] = g_Field[(u8)(yy - 1) * 10 + x];
+;./tetris1.c:1190: g_Field[(u8)yy * 10 + x] = g_Field[(u8)(yy - 1) * 10 + x];
 	ld	a, -8 (ix)
 	ld	c, a
 	add	a, a
@@ -4441,41 +4502,41 @@ _Collapse:
 	ld	h, -5 (ix)
 	ld	a, -3 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1158: for (x = 0; x < 10; x++)
+;./tetris1.c:1189: for (x = 0; x < 10; x++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x0a
 	jr	c, 00115$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1156: for (yy = y; yy > 0; yy--)
+;./tetris1.c:1187: for (yy = y; yy > 0; yy--)
 	ld	a, -7 (ix)
 	ld	-8 (ix), a
 	jp	00118$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1161: for (x = 0; x < 10; x++)
+;./tetris1.c:1192: for (x = 0; x < 10; x++)
 00143$:
 	ld	c, #0x00
 00120$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1162: g_Field[x] = 0;
+;./tetris1.c:1193: g_Field[x] = 0;
 	ld	l, c
 	ld	h, #0x00
 	ld	de, #_g_Field
 	add	hl, de
 	ld	(hl), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1161: for (x = 0; x < 10; x++)
+;./tetris1.c:1192: for (x = 0; x < 10; x++)
 	inc	c
 	ld	a, c
 	sub	a, #0x0a
 	jr	c, 00120$
 	jp	00110$
 00108$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1165: y--;
+;./tetris1.c:1196: y--;
 	dec	-2 (ix)
 	jp	00110$
 00122$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1167: }
+;./tetris1.c:1198: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1171: static void AddScore(void)
+;./tetris1.c:1202: static void AddScore(void)
 ;	---------------------------------
 ; Function AddScore
 ; ---------------------------------
@@ -4484,7 +4545,7 @@ _AddScore:
 	ld	ix,	#0
 	add	ix, sp
 	push	af
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1173: g_Score += (u32)g_Pts[g_ClearN] * (u32)(g_Level + 1);
+;./tetris1.c:1204: g_Score += (u32)g_Pts[g_ClearN] * (u32)(g_Level + 1);
 	ld	bc, #_g_Pts+0
 	ld	a, (_g_ClearN+0)
 	ld	-2 (ix), a
@@ -4529,13 +4590,13 @@ _AddScore:
 	ld	a, b
 	adc	a, (hl)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1174: g_Lines = (u16)(g_Lines + g_ClearN);
+;./tetris1.c:1205: g_Lines = (u16)(g_Lines + g_ClearN);
 	ld	hl, (_g_Lines)
 	pop	bc
 	push	bc
 	add	hl, bc
 	ld	(_g_Lines), hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1175: while ((g_Level < 20) && (g_Lines >= (u16)(g_Level + 1) * 10))
+;./tetris1.c:1206: while ((g_Level < 20) && (g_Lines >= (u16)(g_Level + 1) * 10))
 00102$:
 	ld	a, (_g_Level+0)
 	sub	a, #0x14
@@ -4555,22 +4616,22 @@ _AddScore:
 	xor	a, a
 	sbc	hl, de
 	jr	c, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1177: g_Level++;
+;./tetris1.c:1208: g_Level++;
 	ld	hl, #_g_Level
 	inc	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1178: g_Period = Grav(g_Level);
+;./tetris1.c:1209: g_Period = Grav(g_Level);
 	ld	a, (_g_Level)
 	call	_Grav
 	ld	(#_g_Period), a
 	jp	00102$
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1180: Hud_Figures();
+;./tetris1.c:1211: Hud_Figures();
 	call	_Hud_Figures
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1181: }
+;./tetris1.c:1212: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1185: static void Piece_Lock(void)
+;./tetris1.c:1216: static void Piece_Lock(void)
 ;	---------------------------------
 ; Function Piece_Lock
 ; ---------------------------------
@@ -4580,7 +4641,7 @@ _Piece_Lock:
 	add	ix, sp
 	push	af
 	dec	sp
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1188: const u8* s = g_Shape[g_Kind][g_Rot];
+;./tetris1.c:1219: const u8* s = g_Shape[g_Kind][g_Rot];
 	ld	bc, #_g_Shape+0
 	ld	a, (_g_Kind)
 	ld	h, #0x00
@@ -4600,10 +4661,10 @@ _Piece_Lock:
 	ld	a, #0x00
 	adc	a, h
 	ld	b, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1190: for (i = 0; i < 4; i++)
+;./tetris1.c:1221: for (i = 0; i < 4; i++)
 	ld	e, #0x00
 00109$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1192: i8 x = (i8)(g_PX + (i8)s[i * 2]);
+;./tetris1.c:1223: i8 x = (i8)(g_PX + (i8)s[i * 2]);
 	ld	l, e
 	ld	h, #0x00
 	add	hl, hl
@@ -4615,7 +4676,7 @@ _Piece_Lock:
 	ld	hl, #_g_PX
 	add	a, (hl)
 	ld	-1 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1193: i8 y = (i8)(g_PY + (i8)s[i * 2 + 1]);
+;./tetris1.c:1224: i8 y = (i8)(g_PY + (i8)s[i * 2 + 1]);
 	pop	hl
 	push	hl
 	inc	hl
@@ -4624,7 +4685,7 @@ _Piece_Lock:
 	ld	hl, #_g_PY
 	add	a, (hl)
 	ld	d, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1195: if ((x >= 0) && (x < 10) && (y >= 0) && (y < 20))
+;./tetris1.c:1226: if ((x >= 0) && (x < 10) && (y >= 0) && (y < 20))
 	bit	7, -1 (ix)
 	jr	nz, 00110$
 	ld	a, -1 (ix)
@@ -4637,7 +4698,7 @@ _Piece_Lock:
 	xor	a, #0x80
 	sub	a, #0x94
 	jr	nc, 00110$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1196: g_Field[(u8)y * 10 + (u8)x] = (u8)(g_Kind + 1);
+;./tetris1.c:1227: g_Field[(u8)y * 10 + (u8)x] = (u8)(g_Kind + 1);
 	ld	a, d
 	push	de
 	ld	e, a
@@ -4657,24 +4718,24 @@ _Piece_Lock:
 	inc	a
 	ld	(hl), a
 00110$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1190: for (i = 0; i < 4; i++)
+;./tetris1.c:1221: for (i = 0; i < 4; i++)
 	inc	e
 	ld	a, e
 	sub	a, #0x04
 	jr	c, 00109$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1198: Sfx_Beep(0x220, 8);
+;./tetris1.c:1229: Sfx_Beep(0x220, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
 	ld	hl, #0x0220
 	call	_Sfx_Beep
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1199: if (FindLines())
+;./tetris1.c:1230: if (FindLines())
 	call	_FindLines
 	or	a, a
 	jr	z, 00108$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1201: FlashLines();
+;./tetris1.c:1232: FlashLines();
 	call	_FlashLines
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1202: g_ClearT = g_Hz50 ? 15 : 18;
+;./tetris1.c:1233: g_ClearT = g_Hz50 ? 15 : 18;
 	ld	a, (_g_Hz50+0)
 	or	a, a
 	ld	a, #0x0f
@@ -4682,26 +4743,26 @@ _Piece_Lock:
 	ld	a, #0x12
 00114$:
 	ld	(#_g_ClearT), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1203: g_State = ST_CLEAR;
+;./tetris1.c:1234: g_State = ST_CLEAR;
 	ld	hl, #_g_State
 	ld	(hl), #0x03
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1204: return;
+;./tetris1.c:1235: return;
 	jp	00111$
 00108$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1206: Spawn();
+;./tetris1.c:1237: Spawn();
 	call	_Spawn
 00111$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1207: }
+;./tetris1.c:1238: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1210: static void MoveX(i8 d)
+;./tetris1.c:1241: static void MoveX(i8 d)
 ;	---------------------------------
 ; Function MoveX
 ; ---------------------------------
 _MoveX:
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1212: if (!Fit((i8)(g_PX + d), g_PY, g_Rot))
+;./tetris1.c:1243: if (!Fit((i8)(g_PX + d), g_PY, g_Rot))
 	ld	a, (_g_PX+0)
 	add	a, c
 	ld	b, a
@@ -4715,30 +4776,30 @@ _MoveX:
 	call	_Fit
 	pop	bc
 	or	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1213: return;
+;./tetris1.c:1244: return;
 	ret	z
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1214: DrawActive(FALSE);
+;./tetris1.c:1245: DrawActive(FALSE);
 	push	bc
 	xor	a, a
 	call	_DrawActive
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1215: g_PX = (i8)(g_PX + d);
+;./tetris1.c:1246: g_PX = (i8)(g_PX + d);
 	ld	hl, #_g_PX
 	ld	a, c
 	add	a, (hl)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1216: DrawActive(TRUE);
+;./tetris1.c:1247: DrawActive(TRUE);
 	ld	a, #0x01
 	call	_DrawActive
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1217: Sfx_Beep(0x140, 4);
+;./tetris1.c:1248: Sfx_Beep(0x140, 4);
 	ld	a, #0x04
 	push	af
 	inc	sp
 	ld	hl, #0x0140
 	call	_Sfx_Beep
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1218: }
+;./tetris1.c:1249: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1223: static void Rotate(u8 step)
+;./tetris1.c:1254: static void Rotate(u8 step)
 ;	---------------------------------
 ; Function Rotate
 ; ---------------------------------
@@ -4748,26 +4809,26 @@ _Rotate:
 	add	ix, sp
 	push	af
 	push	af
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1225: u8 nrot = (u8)((g_Rot + step) & 3);
+;./tetris1.c:1256: u8 nrot = (u8)((g_Rot + step) & 3);
 	ld	hl, #_g_Rot
 	add	a, (hl)
 	and	a, #0x03
 	ld	-1 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1229: test[0] = g_PX;
+;./tetris1.c:1260: test[0] = g_PX;
 	ld	a, (_g_PX+0)
 	ld	-4 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1230: test[1] = (i8)(g_PX - 1);
+;./tetris1.c:1261: test[1] = (i8)(g_PX - 1);
 	ld	a, (_g_PX+0)
 	dec	a
 	ld	-3 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1231: test[2] = (i8)(g_PX + 1);
+;./tetris1.c:1262: test[2] = (i8)(g_PX + 1);
 	ld	a, (_g_PX+0)
 	inc	a
 	ld	-2 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1232: for (i = 0; i < 3; i++)
+;./tetris1.c:1263: for (i = 0; i < 3; i++)
 	ld	e, #0x00
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1234: if (Fit(test[i], g_PY, nrot))
+;./tetris1.c:1265: if (Fit(test[i], g_PY, nrot))
 	push	de
 	ld	d, #0x00
 	ld	hl, #2
@@ -4791,147 +4852,147 @@ _Rotate:
 	pop	bc
 	or	a, a
 	jr	z, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1236: DrawActive(FALSE);
+;./tetris1.c:1267: DrawActive(FALSE);
 	push	bc
 	xor	a, a
 	call	_DrawActive
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1237: g_PX = test[i];
+;./tetris1.c:1268: g_PX = test[i];
 	ld	a, (bc)
 	ld	(#_g_PX), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1238: g_Rot = nrot;
+;./tetris1.c:1269: g_Rot = nrot;
 	ld	a, -1 (ix)
 	ld	(#_g_Rot), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1239: DrawActive(TRUE);
+;./tetris1.c:1270: DrawActive(TRUE);
 	ld	a, #0x01
 	call	_DrawActive
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1240: Sfx_Beep(0x0C0, 4);
+;./tetris1.c:1271: Sfx_Beep(0x0C0, 4);
 	ld	a, #0x04
 	push	af
 	inc	sp
 	ld	hl, #0x00c0
 	call	_Sfx_Beep
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1241: return;
+;./tetris1.c:1272: return;
 	jp	00106$
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1232: for (i = 0; i < 3; i++)
+;./tetris1.c:1263: for (i = 0; i < 3; i++)
 	inc	e
 	ld	a, e
 	sub	a, #0x03
 	jr	c, 00104$
 00106$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1244: }
+;./tetris1.c:1275: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1248: static void Shift(void)
+;./tetris1.c:1279: static void Shift(void)
 ;	---------------------------------
 ; Function Shift
 ; ---------------------------------
 _Shift:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1250: if (g_HoldLeft && !g_HoldRight)
+;./tetris1.c:1281: if (g_HoldLeft && !g_HoldRight)
 	ld	a, (_g_HoldLeft+0)
 	or	a, a
 	jr	z, 00118$
 	ld	a, (_g_HoldRight+0)
 	or	a, a
 	jr	nz, 00118$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1252: if (g_EdgeLeft)
+;./tetris1.c:1283: if (g_EdgeLeft)
 	ld	a, (_g_EdgeLeft+0)
 	or	a, a
 	jr	z, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1254: MoveX(-1);
+;./tetris1.c:1285: MoveX(-1);
 	ld	a, #0xff
 	call	_MoveX
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1255: g_Das = g_DasDelay;
+;./tetris1.c:1286: g_Das = g_DasDelay;
 	ld	a, (_g_DasDelay+0)
 	ld	(#_g_Das), a
 	ret
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1257: else if (g_Das)
+;./tetris1.c:1288: else if (g_Das)
 	ld	a, (_g_Das+0)
 	or	a, a
 	jr	z, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1258: g_Das--;
+;./tetris1.c:1289: g_Das--;
 	ld	hl, #_g_Das
 	dec	(hl)
 	ret
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1261: MoveX(-1);
+;./tetris1.c:1292: MoveX(-1);
 	ld	a, #0xff
 	call	_MoveX
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1262: g_Das = g_DasRate;
+;./tetris1.c:1293: g_Das = g_DasRate;
 	ld	a, (_g_DasRate+0)
 	ld	(#_g_Das), a
 	ret
 00118$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1265: else if (g_HoldRight && !g_HoldLeft)
+;./tetris1.c:1296: else if (g_HoldRight && !g_HoldLeft)
 	ld	a, (_g_HoldRight+0)
 	or	a, a
 	jr	z, 00114$
 	ld	a, (_g_HoldLeft+0)
 	or	a, a
 	jr	nz, 00114$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1267: if (g_EdgeRight)
+;./tetris1.c:1298: if (g_EdgeRight)
 	ld	a, (_g_EdgeRight+0)
 	or	a, a
 	jr	z, 00111$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1269: MoveX(1);
+;./tetris1.c:1300: MoveX(1);
 	ld	a, #0x01
 	call	_MoveX
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1270: g_Das = g_DasDelay;
+;./tetris1.c:1301: g_Das = g_DasDelay;
 	ld	a, (_g_DasDelay+0)
 	ld	(#_g_Das), a
 	ret
 00111$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1272: else if (g_Das)
+;./tetris1.c:1303: else if (g_Das)
 	ld	a, (_g_Das+0)
 	or	a, a
 	jr	z, 00108$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1273: g_Das--;
+;./tetris1.c:1304: g_Das--;
 	ld	hl, #_g_Das
 	dec	(hl)
 	ret
 00108$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1276: MoveX(1);
+;./tetris1.c:1307: MoveX(1);
 	ld	a, #0x01
 	call	_MoveX
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1277: g_Das = g_DasRate;
+;./tetris1.c:1308: g_Das = g_DasRate;
 	ld	a, (_g_DasRate+0)
 	ld	(#_g_Das), a
 	ret
 00114$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1281: g_Das = 0;
+;./tetris1.c:1312: g_Das = 0;
 	xor	a, a
 	ld	(#_g_Das), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1282: }
+;./tetris1.c:1313: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1287: static void Fall(void)
+;./tetris1.c:1318: static void Fall(void)
 ;	---------------------------------
 ; Function Fall
 ; ---------------------------------
 _Fall:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1289: u8 fast = g_Period;
+;./tetris1.c:1320: u8 fast = g_Period;
 	ld	a, (_g_Period)
 	ld	c, a
 	ld	b, c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1291: if (fast > 2)
+;./tetris1.c:1322: if (fast > 2)
 	ld	a, #0x02
 	sub	a, c
 	jr	nc, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1292: fast = 2;
+;./tetris1.c:1323: fast = 2;
 	ld	b, #0x02
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1295: if (g_EdgeDown)
+;./tetris1.c:1326: if (g_EdgeDown)
 	ld	a, (_g_EdgeDown+0)
 	or	a, a
 	jr	z, 00107$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1296: g_Fall = 0;
+;./tetris1.c:1327: g_Fall = 0;
 	xor	a, a
 	ld	(#_g_Fall), a
 	jp	00108$
 00107$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1297: else if (g_HoldDown && (g_Fall > fast))
+;./tetris1.c:1328: else if (g_HoldDown && (g_Fall > fast))
 	ld	a, (_g_HoldDown+0)
 	or	a, a
 	jr	z, 00108$
@@ -4939,27 +5000,27 @@ _Fall:
 	ld	hl, #_g_Fall
 	sub	a, (hl)
 	jr	nc, 00108$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1298: g_Fall = fast;
+;./tetris1.c:1329: g_Fall = fast;
 	ld	hl, #_g_Fall
 	ld	(hl), b
 00108$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1299: if (g_Fall)
+;./tetris1.c:1330: if (g_Fall)
 	ld	a, (_g_Fall+0)
 	or	a, a
 	jr	z, 00110$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1300: g_Fall--;
+;./tetris1.c:1331: g_Fall--;
 	ld	hl, #_g_Fall
 	dec	(hl)
 00110$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1301: if (g_Fall)
+;./tetris1.c:1332: if (g_Fall)
 	ld	a, (_g_Fall+0)
 	or	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1302: return;
+;./tetris1.c:1333: return;
 	ret	nz
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1303: g_Fall = g_Period;
+;./tetris1.c:1334: g_Fall = g_Period;
 	ld	hl, #_g_Fall
 	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1304: if (Fit(g_PX, (i8)(g_PY + 1), g_Rot))
+;./tetris1.c:1335: if (Fit(g_PX, (i8)(g_PY + 1), g_Rot))
 	ld	a, (_g_PY+0)
 	inc	a
 	ld	iy, #_g_Rot
@@ -4971,20 +5032,20 @@ _Fall:
 	call	_Fit
 	or	a, a
 	jp	z, _Piece_Lock
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1306: DrawActive(FALSE);
+;./tetris1.c:1337: DrawActive(FALSE);
 	xor	a, a
 	call	_DrawActive
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1307: g_PY++;
+;./tetris1.c:1338: g_PY++;
 	ld	hl, #_g_PY
 	inc	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1308: DrawActive(TRUE);
+;./tetris1.c:1339: DrawActive(TRUE);
 	ld	a, #0x01
 	call	_DrawActive
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1309: if (g_HoldDown)
+;./tetris1.c:1340: if (g_HoldDown)
 	ld	a, (_g_HoldDown+0)
 	or	a, a
 	ret	z
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1311: g_Score++;
+;./tetris1.c:1342: g_Score++;
 	ld	iy, #_g_Score
 	inc	0 (iy)
 	jr	nz, 00184$
@@ -4994,7 +5055,7 @@ _Fall:
 	jr	nz, 00184$
 	inc	3 (iy)
 00184$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1312: Num(LEFT_X, 3, g_Score, 8);
+;./tetris1.c:1343: Num(LEFT_X, 3, g_Score, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -5005,10 +5066,10 @@ _Fall:
 	ld	l, #0x03
 	ld	a, #0x01
 	call	_Num
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1316: Piece_Lock();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1317: }
+;./tetris1.c:1347: Piece_Lock();
+;./tetris1.c:1348: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1323: static void Logo(void)
+;./tetris1.c:1354: static void Logo(void)
 ;	---------------------------------
 ; Function Logo
 ; ---------------------------------
@@ -5019,13 +5080,13 @@ _Logo:
 	ld	hl, #-20
 	add	hl, sp
 	ld	sp, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1326: const Fly* f = g_Fly;
+;./tetris1.c:1357: const Fly* f = g_Fly;
 	ld	-4 (ix), #<(_g_Fly)
 	ld	-3 (ix), #>(_g_Fly)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1328: for (i = 0; i < FLY_N; i++, f++)
+;./tetris1.c:1359: for (i = 0; i < FLY_N; i++, f++)
 	ld	-2 (ix), #0x00
 00108$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1330: const u8* s = g_Shape[f->k0][f->sr];
+;./tetris1.c:1361: const u8* s = g_Shape[f->k0][f->sr];
 	ld	a, -4 (ix)
 	ld	-16 (ix), a
 	ld	a, -3 (ix)
@@ -5072,7 +5133,7 @@ _Logo:
 	ld	-14 (ix), a
 	ld	a, -5 (ix)
 	ld	-13 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1332: if (f->sy >= FLY_ROWS)	// sobe de baixo: nao faz parte do logotipo
+;./tetris1.c:1363: if (f->sy >= FLY_ROWS)	// sobe de baixo: nao faz parte do logotipo
 	ld	de, #0x0004
 	ld	l, -4 (ix)
 	ld	h, -3 (ix)
@@ -5082,7 +5143,7 @@ _Logo:
 	ld	a, (hl)
 	sub	a, #0x14
 	jp	nc, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1335: for (j = 0; j < 4; j++)
+;./tetris1.c:1366: for (j = 0; j < 4; j++)
 	ld	a, -6 (ix)
 	ld	-12 (ix), a
 	ld	a, -5 (ix)
@@ -5093,7 +5154,7 @@ _Logo:
 	ld	-9 (ix), a
 	ld	-1 (ix), #0x00
 00106$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1336: Put((u8)(f->sx + s[j * 2]), (u8)(f->sy + s[j * 2 + 1]), (u8)(f->k0 + 1));
+;./tetris1.c:1367: Put((u8)(f->sx + s[j * 2]), (u8)(f->sy + s[j * 2 + 1]), (u8)(f->k0 + 1));
 	ld	l, -16 (ix)
 	ld	h, -15 (ix)
 	ld	a, (hl)
@@ -5145,13 +5206,13 @@ _Logo:
 	ld	l, -6 (ix)
 	ld	a, -5 (ix)
 	call	_Put
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1335: for (j = 0; j < 4; j++)
+;./tetris1.c:1366: for (j = 0; j < 4; j++)
 	inc	-1 (ix)
 	ld	a, -1 (ix)
 	sub	a, #0x04
 	jr	c, 00106$
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1328: for (i = 0; i < FLY_N; i++, f++)
+;./tetris1.c:1359: for (i = 0; i < FLY_N; i++, f++)
 	inc	-2 (ix)
 	ld	de, #0x0009
 	ld	l, -4 (ix)
@@ -5160,13 +5221,13 @@ _Logo:
 	ld	-4 (ix), l
 	ld	-3 (ix), h
 	ld	a, -2 (ix)
-	sub	a, #0x10
+	sub	a, #0x11
 	jp	c, 00108$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1338: }
+;./tetris1.c:1369: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1342: static void Fly_Put(u8 k, u8 c, u8 r, u8 x, u8 y)
+;./tetris1.c:1373: static void Fly_Put(u8 k, u8 c, u8 r, u8 x, u8 y)
 ;	---------------------------------
 ; Function Fly_Put
 ; ---------------------------------
@@ -5176,7 +5237,7 @@ _Fly_Put:
 	add	ix, sp
 	ld	b, a
 	ld	c, l
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1344: u8* p = g_Scr + ((u16)y << 5) + x;
+;./tetris1.c:1375: u8* p = g_Scr + ((u16)y << 5) + x;
 	ld	de, #_g_Scr+0
 	ld	l, 6 (ix)
 	ld	h, #0x00
@@ -5191,7 +5252,7 @@ _Fly_Put:
 	ld	h, #0x00
 	add	hl, de
 	ex	de, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1345: const u8* o = g_ShapeOff[k][r];
+;./tetris1.c:1376: const u8* o = g_ShapeOff[k][r];
 	ld	l, b
 	ld	h, #0x00
 	add	hl, hl
@@ -5214,14 +5275,14 @@ _Fly_Put:
 	ld	h, a
 	push	hl
 	pop	iy
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1346: u8 id = (u8)(c + 1);
+;./tetris1.c:1377: u8 id = (u8)(c + 1);
 	inc	c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1348: p[o[0]] = id;
+;./tetris1.c:1379: p[o[0]] = id;
 	ld	l, (iy)
 	ld	h, #0x00
 	add	hl, de
 	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1349: p[o[1]] = id;
+;./tetris1.c:1380: p[o[1]] = id;
 	push	iy
 	pop	hl
 	inc	hl
@@ -5229,7 +5290,7 @@ _Fly_Put:
 	ld	h, #0x00
 	add	hl, de
 	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1350: p[o[2]] = id;
+;./tetris1.c:1381: p[o[2]] = id;
 	push	iy
 	pop	hl
 	inc	hl
@@ -5238,18 +5299,18 @@ _Fly_Put:
 	ld	h, #0x00
 	add	hl, de
 	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1351: p[o[3]] = id;
+;./tetris1.c:1382: p[o[3]] = id;
 	ld	l, 3 (iy)
 	ld	h, #0x00
 	add	hl, de
 	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1352: }
+;./tetris1.c:1383: }
 	pop	ix
 	pop	hl
 	pop	af
 	inc	sp
 	jp	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1367: static void Fly_Init(void)
+;./tetris1.c:1398: static void Fly_Init(void)
 ;	---------------------------------
 ; Function Fly_Init
 ; ---------------------------------
@@ -5260,14 +5321,14 @@ _Fly_Init:
 	ld	hl, #-7
 	add	hl, sp
 	ld	sp, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1370: const Fly* f = g_Fly;
+;./tetris1.c:1401: const Fly* f = g_Fly;
 	ld	bc, #_g_Fly+0
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1371: FlyPos* p = g_FlyP;
+;./tetris1.c:1402: FlyPos* p = g_FlyP;
 	ld	de, #_g_FlyP+0
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1373: for (i = 0; i < FLY_N; i++, f++, p++)
+;./tetris1.c:1404: for (i = 0; i < FLY_N; i++, f++, p++)
 	ld	-1 (ix), #0x00
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1375: p->x = (u16)f->sx << 5;
+;./tetris1.c:1406: p->x = (u16)f->sx << 5;
 	ld	-5 (ix), e
 	ld	-4 (ix), d
 	push	bc
@@ -5291,7 +5352,7 @@ _Fly_Init:
 	inc	hl
 	ld	a, -2 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1376: p->y = (u16)f->sy << 5;
+;./tetris1.c:1407: p->y = (u16)f->sy << 5;
 	ld	hl, #0x0002
 	add	hl, de
 	ex	(sp), hl
@@ -5315,7 +5376,7 @@ _Fly_Init:
 	inc	hl
 	ld	a, -2 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1377: p->dx = (i8)(f->tx - f->sx);
+;./tetris1.c:1408: p->dx = (i8)(f->tx - f->sx);
 	ld	hl, #0x0004
 	add	hl, de
 	ld	-3 (ix), l
@@ -5332,7 +5393,7 @@ _Fly_Init:
 	ld	l, -3 (ix)
 	ld	h, -2 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1378: p->dy = (i8)(f->ty - f->sy);
+;./tetris1.c:1409: p->dy = (i8)(f->ty - f->sy);
 	ld	hl, #0x0005
 	add	hl, de
 	ld	-3 (ix), l
@@ -5346,11 +5407,11 @@ _Fly_Init:
 	ld	l, -3 (ix)
 	ld	h, -2 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1379: p->r = 0;
+;./tetris1.c:1410: p->r = 0;
 	ld	hl, #0x0006
 	add	hl, de
 	ld	(hl), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1380: p->turns = (u8)(((f->tr - f->sr) & 3) + 4);
+;./tetris1.c:1411: p->turns = (u8)(((f->tr - f->sr) & 3) + 4);
 	ld	hl, #0x0007
 	add	hl, de
 	ld	-3 (ix), l
@@ -5371,7 +5432,7 @@ _Fly_Init:
 	ld	l, -3 (ix)
 	ld	h, -2 (ix)
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1373: for (i = 0; i < FLY_N; i++, f++, p++)
+;./tetris1.c:1404: for (i = 0; i < FLY_N; i++, f++, p++)
 	inc	-1 (ix)
 	ld	hl, #0x0009
 	add	hl, bc
@@ -5381,13 +5442,13 @@ _Fly_Init:
 	add	hl, de
 	ex	de, hl
 	ld	a, -1 (ix)
-	sub	a, #0x10
+	sub	a, #0x11
 	jp	c, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1382: }
+;./tetris1.c:1413: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1390: static void Fly_Draw(void)
+;./tetris1.c:1421: static void Fly_Draw(void)
 ;	---------------------------------
 ; Function Fly_Draw
 ; ---------------------------------
@@ -5395,28 +5456,28 @@ _Fly_Draw:
 	push	ix
 	ld	ix,	#0
 	add	ix, sp
-	ld	hl, #-32
+	ld	hl, #-33
 	add	hl, sp
 	ld	sp, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1393: u8 start = 0;
+;./tetris1.c:1424: u8 start = 0;
 	ld	-10 (ix), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1395: const Fly* f = g_Fly;
+;./tetris1.c:1426: const Fly* f = g_Fly;
 	ld	-5 (ix), #<(_g_Fly)
 	ld	-4 (ix), #>(_g_Fly)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1397: for (i = 0; i < FLY_N; i++, f++, start += FLY_GAP)
+;./tetris1.c:1428: for (i = 0; i < FLY_N; i++, f++, start += FLY_GAP)
 	ld	-1 (ix), #0x00
 	ld	-3 (ix), #0x00
 00119$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1400: t = (u8)(g_FlyT - start);
+;./tetris1.c:1431: t = (u8)(g_FlyT - start);
 	ld	a, (_g_FlyT+0)
 	sub	a, -10 (ix)
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1401: if (g_FlyT <= start)
+;./tetris1.c:1432: if (g_FlyT <= start)
 	ld	a, -10 (ix)
 	ld	hl, #_g_FlyT
 	sub	a, (hl)
 	jr	c, 00110$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1402: Fly_Put(f->k0, f->k0, f->sr, f->sx, f->sy);
+;./tetris1.c:1433: Fly_Put(f->k0, f->k0, f->sr, f->sx, f->sy);
 	ld	c, -5 (ix)
 	ld	b, -4 (ix)
 	ld	hl, #4
@@ -5446,11 +5507,11 @@ _Fly_Draw:
 	call	_Fly_Put
 	jp	00120$
 00110$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1403: else if (t >= FLY_LEN)
+;./tetris1.c:1434: else if (t >= FLY_LEN)
 	ld	a, c
 	sub	a, #0x20
 	jr	c, 00107$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1405: Fly_Put(f->k1, f->c1, f->tr, f->tx, f->ty);
+;./tetris1.c:1436: Fly_Put(f->k1, f->c1, f->tr, f->tx, f->ty);
 	ld	e, -5 (ix)
 	ld	d, -4 (ix)
 	ld	hl, #7
@@ -5487,11 +5548,11 @@ _Fly_Draw:
 	ld	a, h
 	call	_Fly_Put
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1406: if (t == FLY_LEN)
+;./tetris1.c:1437: if (t == FLY_LEN)
 	ld	a, c
 	sub	a, #0x20
 	jp	nz, 00120$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1407: Sfx_Beep(0x220, 6);
+;./tetris1.c:1438: Sfx_Beep(0x220, 6);
 	ld	a, #0x06
 	push	af
 	inc	sp
@@ -5499,7 +5560,7 @@ _Fly_Draw:
 	call	_Sfx_Beep
 	jp	00120$
 00107$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1411: FlyPos* p = &g_FlyP[i];
+;./tetris1.c:1442: FlyPos* p = &g_FlyP[i];
 	ld	l, -3 (ix)
 	ld	h, #0x00
 	add	hl, hl
@@ -5508,7 +5569,7 @@ _Fly_Draw:
 	ld	de, #_g_FlyP
 	add	hl, de
 	ex	de, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1412: u8 de = (u8)(g_Ease[t] - g_Ease[t - 1]);
+;./tetris1.c:1443: u8 de = (u8)(g_Ease[t] - g_Ease[t - 1]);
 	ld	hl, #_g_Ease
 	ld	b, #0x00
 	add	hl, bc
@@ -5524,11 +5585,11 @@ _Fly_Draw:
 	ld	a, l
 	sub	a, c
 	ld	-2 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1414: while (de--)
+;./tetris1.c:1445: while (de--)
 	push	de
 	pop	iy
-	ld	-28 (ix), e
-	ld	-27 (ix), d
+	ld	-29 (ix), e
+	ld	-28 (ix), d
 	ld	-9 (ix), e
 	ld	-8 (ix), d
 00103$:
@@ -5536,7 +5597,7 @@ _Fly_Draw:
 	dec	-2 (ix)
 	or	a, a
 	jr	z, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1416: p->x += (i16)p->dx;
+;./tetris1.c:1447: p->x += (i16)p->dx;
 	ld	c, e
 	ld	b, d
 	ld	a, (bc)
@@ -5561,7 +5622,7 @@ _Fly_Draw:
 	inc	bc
 	ld	a, h
 	ld	(bc), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1417: p->y += (i16)p->dy;
+;./tetris1.c:1448: p->y += (i16)p->dy;
 	ld	c, e
 	ld	b, d
 	inc	bc
@@ -5572,8 +5633,8 @@ _Fly_Draw:
 	ld	a, (bc)
 	ld	-6 (ix), a
 	dec	bc
-	ld	l, -28 (ix)
-	ld	h, -27 (ix)
+	ld	l, -29 (ix)
+	ld	h, -28 (ix)
 	inc	hl
 	inc	hl
 	inc	hl
@@ -5595,7 +5656,7 @@ _Fly_Draw:
 	inc	bc
 	ld	a, h
 	ld	(bc), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1418: p->r += p->turns;
+;./tetris1.c:1449: p->r += p->turns;
 	ld	hl, #0x0006
 	add	hl, de
 	ld	c, l
@@ -5611,7 +5672,7 @@ _Fly_Draw:
 	ld	(bc), a
 	jp	00103$
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1420: fly[n++] = i;
+;./tetris1.c:1451: fly[n++] = i;
 	ld	e, -1 (ix)
 	ld	d, #0x00
 	ld	hl, #6
@@ -5621,7 +5682,7 @@ _Fly_Draw:
 	ld	a, -3 (ix)
 	ld	(hl), a
 00120$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1397: for (i = 0; i < FLY_N; i++, f++, start += FLY_GAP)
+;./tetris1.c:1428: for (i = 0; i < FLY_N; i++, f++, start += FLY_GAP)
 	inc	-3 (ix)
 	ld	de, #0x0009
 	ld	l, -5 (ix)
@@ -5633,9 +5694,9 @@ _Fly_Draw:
 	add	a, #0x03
 	ld	-10 (ix), a
 	ld	a, -3 (ix)
-	sub	a, #0x10
+	sub	a, #0x11
 	jp	c, 00119$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1423: while (n--)
+;./tetris1.c:1454: while (n--)
 00116$:
 	ld	a, -1 (ix)
 	ld	-2 (ix), a
@@ -5643,7 +5704,7 @@ _Fly_Draw:
 	ld	a, -2 (ix)
 	or	a, a
 	jp	z, 00121$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1428: i = fly[n];
+;./tetris1.c:1459: i = fly[n];
 	ld	e, -1 (ix)
 	ld	d, #0x00
 	ld	hl, #6
@@ -5652,7 +5713,7 @@ _Fly_Draw:
 	ld	-3 (ix), l
 	ld	-2 (ix), h
 	ld	a, (hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1429: f = &g_Fly[i];
+;./tetris1.c:1460: f = &g_Fly[i];
 	ld	-4 (ix), a
 	ld	c, a
 	ld	b, #0x00
@@ -5674,7 +5735,7 @@ _Fly_Draw:
 	ld	-10 (ix), a
 	ld	a, -2 (ix)
 	ld	-9 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1430: p = &g_FlyP[i];
+;./tetris1.c:1461: p = &g_FlyP[i];
 	ld	a, -4 (ix)
 	ld	-3 (ix), a
 	ld	-2 (ix), #0x00
@@ -5692,7 +5753,7 @@ _Fly_Draw:
 	ld	a, #>(_g_FlyP)
 	adc	a, -5 (ix)
 	ld	-2 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1431: e = g_Ease[(u8)(g_FlyT - i * FLY_GAP)];
+;./tetris1.c:1462: e = g_Ease[(u8)(g_FlyT - i * FLY_GAP)];
 	ld	a, -4 (ix)
 	ld	c, a
 	add	a, a
@@ -5710,25 +5771,25 @@ _Fly_Draw:
 	ld	-4 (ix), h
 	ld	a, (hl)
 	ld	-8 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1434: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
+;./tetris1.c:1465: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
 	ld	a, -3 (ix)
-	ld	-32 (ix), a
+	ld	-33 (ix), a
 	ld	a, -2 (ix)
-	ld	-31 (ix), a
+	ld	-32 (ix), a
 	ld	a, -3 (ix)
 	ld	-6 (ix), a
 	ld	a, -2 (ix)
 	ld	-5 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1433: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
+;./tetris1.c:1464: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
 	ld	a, -10 (ix)
-	ld	-30 (ix), a
+	ld	-31 (ix), a
 	ld	a, -9 (ix)
-	ld	-29 (ix), a
+	ld	-30 (ix), a
 	ld	a, -3 (ix)
-	ld	-28 (ix), a
+	ld	-29 (ix), a
 	ld	a, -2 (ix)
-	ld	-27 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1434: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
+	ld	-28 (ix), a
+;./tetris1.c:1465: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
 	pop	hl
 	push	hl
 	inc	hl
@@ -5745,7 +5806,7 @@ _Fly_Draw:
 	inc	hl
 	ld	a, (hl)
 	ld	-5 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1433: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
+;./tetris1.c:1464: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
 	pop	bc
 	pop	hl
 	push	hl
@@ -5754,25 +5815,25 @@ _Fly_Draw:
 	add	hl, de
 	ld	a, (hl)
 	ld	-7 (ix), a
-	ld	l, -28 (ix)
-	ld	h, -27 (ix)
+	ld	l, -29 (ix)
+	ld	h, -28 (ix)
 	ld	de, #0x0006
 	add	hl, de
 	ld	a, (hl)
 	ld	-2 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1434: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
+;./tetris1.c:1465: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
 	ld	a, -6 (ix)
-	ld	-28 (ix), a
+	ld	-29 (ix), a
 	ld	a, -5 (ix)
-	ld	-27 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1433: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
+	ld	-28 (ix), a
+;./tetris1.c:1464: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
 	ld	a, -2 (ix)
 	rlca
 	rlca
 	rlca
 	and	a, #0x07
 	ld	-2 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1434: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
+;./tetris1.c:1465: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
 	ld	de, #0x0010
 	ld	l, -4 (ix)
 	ld	h, -3 (ix)
@@ -5780,16 +5841,16 @@ _Fly_Draw:
 	ld	-6 (ix), l
 	ld	-5 (ix), h
 	ld	de, #0x0010
-	ld	l, -28 (ix)
-	ld	h, -27 (ix)
+	ld	l, -29 (ix)
+	ld	h, -28 (ix)
 	add	hl, de
 	ld	-4 (ix), l
 	ld	-3 (ix), h
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1433: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
+;./tetris1.c:1464: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
 	ld	a, -7 (ix)
 	add	a, -2 (ix)
 	ld	-2 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1434: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
+;./tetris1.c:1465: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
 	srl	-5 (ix)
 	rr	-6 (ix)
 	srl	-5 (ix)
@@ -5810,20 +5871,20 @@ _Fly_Draw:
 	rr	-4 (ix)
 	srl	-3 (ix)
 	rr	-4 (ix)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1433: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
+;./tetris1.c:1464: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
 	ld	a, -2 (ix)
 	and	a, #0x03
 	ld	-2 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1434: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
+;./tetris1.c:1465: (u8)((p->x + 16) >> 5), (u8)((p->y + 16) >> 5));
 	ld	a, -6 (ix)
 	ld	-5 (ix), a
 	ld	a, -4 (ix)
 	ld	-3 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1432: if (e < FLY_LEN / 2)
+;./tetris1.c:1463: if (e < FLY_LEN / 2)
 	ld	a, -8 (ix)
 	sub	a, #0x10
 	jr	nc, 00114$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1433: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
+;./tetris1.c:1464: Fly_Put(f->k0, f->k0, (u8)((f->sr + (p->r >> 5)) & 3),
 	ld	l, -10 (ix)
 	ld	h, -9 (ix)
 	ld	a, (hl)
@@ -5839,7 +5900,7 @@ _Fly_Draw:
 	call	_Fly_Put
 	jp	00116$
 00114$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1436: Fly_Put(f->k1, f->c1, (u8)((f->sr + (p->r >> 5)) & 3),
+;./tetris1.c:1467: Fly_Put(f->k1, f->c1, (u8)((f->sr + (p->r >> 5)) & 3),
 	ld	l, -10 (ix)
 	ld	h, -9 (ix)
 	inc	hl
@@ -5862,11 +5923,11 @@ _Fly_Draw:
 	call	_Fly_Put
 	jp	00116$
 00121$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1439: }
+;./tetris1.c:1470: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1442: static void Level_Draw(void)
+;./tetris1.c:1473: static void Level_Draw(void)
 ;	---------------------------------
 ; Function Level_Draw
 ; ---------------------------------
@@ -5877,28 +5938,28 @@ _Level_Draw:
 	ld	hl, #-8
 	add	hl, sp
 	ld	sp, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1445: u8 n = (u8)(g_StartLevel + 1);
+;./tetris1.c:1476: u8 n = (u8)(g_StartLevel + 1);
 	ld	a, (_g_StartLevel)
 	inc	a
 	ld	d, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1448: b[i++] = '<';
+;./tetris1.c:1479: b[i++] = '<';
 	ld	-8 (ix), #0x3c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1449: b[i++] = ' ';
+;./tetris1.c:1480: b[i++] = ' ';
 	ld	c, #0x02
 	ld	-7 (ix), #0x20
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1450: if (n >= 10)
+;./tetris1.c:1481: if (n >= 10)
 	ld	a, d
 	sub	a, #0x0a
 	jr	c, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1452: b[i++] = '1';
+;./tetris1.c:1483: b[i++] = '1';
 	ld	c, #0x03
 	ld	-6 (ix), #0x31
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1453: n -= 10;
+;./tetris1.c:1484: n -= 10;
 	ld	a, d
 	add	a, #0xf6
 	ld	d, a
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1455: b[i++] = (c8)('0' + n);
+;./tetris1.c:1486: b[i++] = (c8)('0' + n);
 	ld	e, c
 	inc	c
 	push	de
@@ -5910,7 +5971,7 @@ _Level_Draw:
 	ld	a, d
 	add	a, #0x30
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1456: b[i++] = ' ';
+;./tetris1.c:1487: b[i++] = ' ';
 	ld	e, c
 	inc	c
 	ld	d, #0x00
@@ -5918,7 +5979,7 @@ _Level_Draw:
 	add	hl, sp
 	add	hl, de
 	ld	(hl), #0x20
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1457: b[i++] = '>';
+;./tetris1.c:1488: b[i++] = '>';
 	ld	e, c
 	inc	c
 	ld	d, #0x00
@@ -5926,14 +5987,14 @@ _Level_Draw:
 	add	hl, sp
 	add	hl, de
 	ld	(hl), #0x3e
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1458: b[i] = 0;
+;./tetris1.c:1489: b[i] = 0;
 	ld	e, c
 	ld	d, #0x00
 	ld	hl, #0
 	add	hl, sp
 	add	hl, de
 	ld	(hl), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1459: Fill(17, 14, 8, 1, T_BLANK);
+;./tetris1.c:1490: Fill(17, 14, 8, 1, T_BLANK);
 	ld	hl, #0x2001
 	push	hl
 	ld	a, #0x08
@@ -5942,7 +6003,7 @@ _Level_Draw:
 	ld	l, #0x0e
 	ld	a, #0x11
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1460: Text(17, 14, b, F_WHITE);
+;./tetris1.c:1491: Text(17, 14, b, F_WHITE);
 	xor	a, a
 	push	af
 	inc	sp
@@ -5952,20 +6013,20 @@ _Level_Draw:
 	ld	l, #0x0e
 	ld	a, #0x11
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1461: }
+;./tetris1.c:1492: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1464: static void GoTitle(void)
+;./tetris1.c:1495: static void GoTitle(void)
 ;	---------------------------------
 ; Function GoTitle
 ; ---------------------------------
 _GoTitle:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1466: Cls();
+;./tetris1.c:1497: Cls();
 	call	_Cls
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1467: Logo();
+;./tetris1.c:1498: Logo();
 	call	_Logo
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1468: TextC(0, 32, 8, "W A V E", F_WHITE);
+;./tetris1.c:1499: TextC(0, 32, 8, "W A V E", F_WHITE);
 	xor	a, a
 	push	af
 	inc	sp
@@ -5977,7 +6038,21 @@ _GoTitle:
 	ld	l, #0x20
 	xor	a, a
 	call	_TextC
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1469: Text(8, 10, "RECORD", F_CYAN);
+;./tetris1.c:1500: Put(10, 8, T_FRAME);	// blocos cinza dos lados de WAVE, um espaco antes e depois
+	ld	a, #0x08
+	push	af
+	inc	sp
+	ld	l, #0x08
+	ld	a, #0x0a
+	call	_Put
+;./tetris1.c:1501: Put(20, 8, T_FRAME);
+	ld	a, #0x08
+	push	af
+	inc	sp
+	ld	l, #0x08
+	ld	a, #0x14
+	call	_Put
+;./tetris1.c:1502: Text(8, 10, "RECORD", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -5986,7 +6061,7 @@ _GoTitle:
 	ld	l, #0x0a
 	ld	a, #0x08
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1470: Num(17, 10, g_Hi, 8);
+;./tetris1.c:1503: Num(17, 10, g_Hi, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -5997,7 +6072,7 @@ _GoTitle:
 	ld	l, #0x0a
 	ld	a, #0x11
 	call	_Num
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1471: Text(8, 12, "LAST", F_CYAN);
+;./tetris1.c:1504: Text(8, 12, "LAST", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -6006,7 +6081,7 @@ _GoTitle:
 	ld	l, #0x0c
 	ld	a, #0x08
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1472: Num(17, 12, g_Score, 8);
+;./tetris1.c:1505: Num(17, 12, g_Score, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -6017,7 +6092,7 @@ _GoTitle:
 	ld	l, #0x0c
 	ld	a, #0x11
 	call	_Num
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1473: Text(8, 14, "LEVEL", F_CYAN);
+;./tetris1.c:1506: Text(8, 14, "LEVEL", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -6026,9 +6101,9 @@ _GoTitle:
 	ld	l, #0x0e
 	ld	a, #0x08
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1474: Level_Draw();
+;./tetris1.c:1507: Level_Draw();
 	call	_Level_Draw
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1475: Text(9, 17, "PRESS", F_CYAN);
+;./tetris1.c:1508: Text(9, 17, "PRESS", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -6037,7 +6112,7 @@ _GoTitle:
 	ld	l, #0x11
 	ld	a, #0x09
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1476: Text(16, 17, "SPACE", F_YELLOW);
+;./tetris1.c:1509: Text(16, 17, "SPACE", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
@@ -6046,7 +6121,7 @@ _GoTitle:
 	ld	l, #0x11
 	ld	a, #0x10
 	call	_Text
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1477: TextC(0, 32, 20, "F1 PAUSE   M MUSIC", F_CYAN);
+;./tetris1.c:1510: TextC(0, 32, 20, "F1 PAUSE   M MUSIC", F_CYAN);
 	ld	a, #0x40
 	push	af
 	inc	sp
@@ -6058,18 +6133,18 @@ _GoTitle:
 	ld	l, #0x20
 	xor	a, a
 	call	_TextC
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1478: Music_Name();
+;./tetris1.c:1511: Music_Name();
 	call	_Music_Name
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1479: g_Tick = 0;
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1480: g_Paused = 0;
+;./tetris1.c:1512: g_Tick = 0;
+;./tetris1.c:1513: g_Paused = 0;
 	xor	a, a
 	ld	(#_g_Tick), a
 	ld	(#_g_Paused), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1481: g_State = ST_TITLE;
+;./tetris1.c:1514: g_State = ST_TITLE;
 	xor	a, a
 	ld	(#_g_State), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1482: Music_Play();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1483: }
+;./tetris1.c:1515: Music_Play();
+;./tetris1.c:1516: }
 	jp	_Music_Play
 ___str_11:
 	.ascii "W A V E"
@@ -6092,12 +6167,12 @@ ___str_16:
 ___str_17:
 	.ascii "F1 PAUSE   M MUSIC"
 	.db 0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1488: static void GoFly(void)
+;./tetris1.c:1521: static void GoFly(void)
 ;	---------------------------------
 ; Function GoFly
 ; ---------------------------------
 _GoFly:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1490: Fill(0, FLY_ROWS, 32, FOOT_Y - FLY_ROWS, T_BLANK);
+;./tetris1.c:1523: Fill(0, FLY_ROWS, 32, FOOT_Y - FLY_ROWS, T_BLANK);
 	ld	hl, #0x2003
 	push	hl
 	ld	a, #0x20
@@ -6106,29 +6181,36 @@ _GoFly:
 	ld	l, #0x14
 	xor	a, a
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1491: Fly_Init();
+;./tetris1.c:1526: g_EyeLast = C_DRED;
+	ld	hl, #_g_EyeLast
+	ld	(hl), #0x06
+;./tetris1.c:1527: Tile_Color(T_EYE, C_DRED);
+	ld	l, #0x06
+	ld	a, #0x13
+	call	_Tile_Color
+;./tetris1.c:1529: Fly_Init();
 	call	_Fly_Init
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1492: g_FlyT = 0;
+;./tetris1.c:1530: g_FlyT = 0;
 	xor	a, a
 	ld	(#_g_FlyT), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1493: g_State = ST_FLY;
+;./tetris1.c:1531: g_State = ST_FLY;
 	ld	hl, #_g_State
 	ld	(hl), #0x01
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1494: }
+;./tetris1.c:1532: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1497: static void GoPlay(void)
+;./tetris1.c:1535: static void GoPlay(void)
 ;	---------------------------------
 ; Function GoPlay
 ; ---------------------------------
 _GoPlay:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1501: for (i = 0; i < 200; i++)
+;./tetris1.c:1539: for (i = 0; i < 200; i++)
 	ld	bc, #0x0000
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1502: g_Field[i] = 0;
+;./tetris1.c:1540: g_Field[i] = 0;
 	ld	hl, #_g_Field
 	add	hl, bc
 	ld	(hl), #0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1501: for (i = 0; i < 200; i++)
+;./tetris1.c:1539: for (i = 0; i < 200; i++)
 	inc	bc
 	ld	e, c
 	ld	d, b
@@ -6137,27 +6219,27 @@ _GoPlay:
 	ld	a, d
 	sbc	a, #0x00
 	jr	c, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1503: g_Level = g_StartLevel;
+;./tetris1.c:1541: g_Level = g_StartLevel;
 	ld	a, (_g_StartLevel+0)
 	ld	(#_g_Level), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1504: g_Lines = 0;
+;./tetris1.c:1542: g_Lines = 0;
 	ld	hl, #0x0000
 	ld	(_g_Lines), hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1505: g_Score = 0;
+;./tetris1.c:1543: g_Score = 0;
 	xor	a, a
 	ld	(_g_Score+0), a
 	ld	(_g_Score+1), a
 	ld	(_g_Score+2), a
 	ld	(_g_Score+3), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1506: g_Period = Grav(g_Level);
+;./tetris1.c:1544: g_Period = Grav(g_Level);
 	ld	a, (_g_Level)
 	call	_Grav
 	ld	(#_g_Period), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1507: for (i = 0; i < 7; i++)
+;./tetris1.c:1545: for (i = 0; i < 7; i++)
 	ld	bc, #_g_Stat+0
 	ld	de, #0x0000
 00107$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1508: g_Stat[i] = 0;
+;./tetris1.c:1546: g_Stat[i] = 0;
 	ld	l, e
 	ld	h, d
 	add	hl, hl
@@ -6166,7 +6248,7 @@ _GoPlay:
 	ld	(hl), a
 	inc	hl
 	ld	(hl), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1507: for (i = 0; i < 7; i++)
+;./tetris1.c:1545: for (i = 0; i < 7; i++)
 	inc	de
 	ld	l, e
 	ld	h, d
@@ -6175,40 +6257,40 @@ _GoPlay:
 	ld	a, h
 	sbc	a, #0x00
 	jr	c, 00107$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1509: g_Last = 7;
+;./tetris1.c:1547: g_Last = 7;
 	ld	hl, #_g_Last
 	ld	(hl), #0x07
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1510: g_Paused = 0;
+;./tetris1.c:1548: g_Paused = 0;
 	xor	a, a
 	ld	(#_g_Paused), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1511: g_Next = NextRand();
+;./tetris1.c:1549: g_Next = NextRand();
 	call	_NextRand
 	ld	(#_g_Next), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1512: Cls();
+;./tetris1.c:1550: Cls();
 	call	_Cls
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1513: Header();
+;./tetris1.c:1551: Header();
 	call	_Header
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1514: Frame();
+;./tetris1.c:1552: Frame();
 	call	_Frame
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1515: g_State = ST_PLAY;
+;./tetris1.c:1553: g_State = ST_PLAY;
 	ld	hl, #_g_State
 	ld	(hl), #0x02
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1516: Spawn();
+;./tetris1.c:1554: Spawn();
 	call	_Spawn
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1517: if (g_State != ST_PLAY)
+;./tetris1.c:1555: if (g_State != ST_PLAY)
 	ld	a, (_g_State)
 	sub	a, #0x02
 	jp	z, _Hud
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1518: return;
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1519: Hud();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1520: }
+;./tetris1.c:1556: return;
+;./tetris1.c:1557: Hud();
+;./tetris1.c:1558: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1523: static void GoOver(void)
+;./tetris1.c:1561: static void GoOver(void)
 ;	---------------------------------
 ; Function GoOver
 ; ---------------------------------
 _GoOver:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1525: u8 record = (g_Score > g_Hi);
+;./tetris1.c:1563: u8 record = (g_Score > g_Hi);
 	ld	hl, #_g_Hi
 	ld	a, (hl)
 	ld	iy, #_g_Score
@@ -6225,25 +6307,25 @@ _GoOver:
 	ld	a, #0x00
 	rla
 	ld	c, a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/device/wavegame.h:70: inline void WaveGame_Fade(u8 sec) { io_WaveGame = WAVEGAME_CMD_FADE | (sec & 0b00001111); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/device/wavegame.h:70: inline void WaveGame_Fade(u8 sec) { g_PortWaveGame = WAVEGAME_CMD_FADE | (sec & 0b00001111); }
 	ld	a, #0x02
-	out	(_io_WaveGame), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1528: g_WaveHold = 0;
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1529: g_Paused = 0;
+	out	(_g_PortWaveGame), a
+;./tetris1.c:1566: g_WaveHold = 0;
+;./tetris1.c:1567: g_Paused = 0;
 	xor	a, a
 	ld	(#_g_WaveHold), a
 	ld	(#_g_Paused), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1530: if (record)
+;./tetris1.c:1568: if (record)
 	ld	a, c
 	or	a, a
 	jr	z, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1532: g_Hi = g_Score;
+;./tetris1.c:1570: g_Hi = g_Score;
 	push	bc
 	ld	de, #_g_Hi
 	ld	hl, #_g_Score
 	ld	bc, #4
 	ldir
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1533: Num(LEFT_X, 6, g_Hi, 8);
+;./tetris1.c:1571: Num(LEFT_X, 6, g_Hi, 8);
 	ld	a, #0x08
 	push	af
 	inc	sp
@@ -6256,7 +6338,7 @@ _GoOver:
 	call	_Num
 	pop	bc
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1535: Well_Band(7, record ? 7 : 4);
+;./tetris1.c:1573: Well_Band(7, record ? 7 : 4);
 	ld	a, c
 	or	a, a
 	ld	l, #0x07
@@ -6266,14 +6348,14 @@ _GoOver:
 	push	bc
 	ld	a, #0x07
 	call	_Well_Band
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1536: WellText(8, "END OF", F_WHITE);
+;./tetris1.c:1574: WellText(8, "END OF", F_WHITE);
 	xor	a, a
 	push	af
 	inc	sp
 	ld	de, #___str_18
 	ld	a, #0x08
 	call	_WellText
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1537: WellText(9, "GAME", F_WHITE);
+;./tetris1.c:1575: WellText(9, "GAME", F_WHITE);
 	xor	a, a
 	push	af
 	inc	sp
@@ -6281,18 +6363,18 @@ _GoOver:
 	ld	a, #0x09
 	call	_WellText
 	pop	bc
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1538: if (record)
+;./tetris1.c:1576: if (record)
 	ld	a, c
 	or	a, a
 	jr	z, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1540: WellText(11, "NEW", F_YELLOW);
+;./tetris1.c:1578: WellText(11, "NEW", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
 	ld	de, #___str_20
 	ld	a, #0x0b
 	call	_WellText
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1541: WellText(12, "RECORD", F_YELLOW);
+;./tetris1.c:1579: WellText(12, "RECORD", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
@@ -6300,7 +6382,7 @@ _GoOver:
 	ld	a, #0x0c
 	call	_WellText
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1543: Fill(0, FOOT_Y, 32, 1, T_BLANK);
+;./tetris1.c:1581: Fill(0, FOOT_Y, 32, 1, T_BLANK);
 	ld	hl, #0x2001
 	push	hl
 	ld	a, #0x20
@@ -6309,7 +6391,7 @@ _GoOver:
 	ld	l, #0x17
 	xor	a, a
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1544: TextC(0, 32, FOOT_Y, "SPACE CONTINUES", F_WHITE);
+;./tetris1.c:1582: TextC(0, 32, FOOT_Y, "SPACE CONTINUES", F_WHITE);
 	xor	a, a
 	push	af
 	inc	sp
@@ -6321,10 +6403,10 @@ _GoOver:
 	ld	l, #0x20
 	xor	a, a
 	call	_TextC
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1545: g_State = ST_OVER;
+;./tetris1.c:1583: g_State = ST_OVER;
 	ld	hl, #_g_State
 	ld	(hl), #0x04
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1546: }
+;./tetris1.c:1584: }
 	ret
 ___str_18:
 	.ascii "END OF"
@@ -6341,7 +6423,7 @@ ___str_21:
 ___str_22:
 	.ascii "SPACE CONTINUES"
 	.db 0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1554: static void Input_Read(void)
+;./tetris1.c:1592: static void Input_Read(void)
 ;	---------------------------------
 ; Function Input_Read
 ; ---------------------------------
@@ -6352,16 +6434,16 @@ _Input_Read:
 	ld	hl, #-11
 	add	hl, sp
 	ld	sp, hl
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/joystick.h:157: u8 in = ~Joystick_Read(port);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/joystick.h:157: u8 in = ~Joystick_Read(port);
 	ld	l, #0x0f
 	call	_Joystick_Read
 	ld	a, l
 	cpl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1557: u8 dir = Joystick_GetDirection(JOY_PORT_1);
+;./tetris1.c:1595: u8 dir = Joystick_GetDirection(JOY_PORT_1);
 	and	a, #0x0f
 	ld	c, a
 	ld	b, c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1558: u8 left = Keyboard_IsKeyPressed(KEY_LEFT) || (dir & JOY_INPUT_DIR_LEFT);
+;./tetris1.c:1596: u8 left = Keyboard_IsKeyPressed(KEY_LEFT) || (dir & JOY_INPUT_DIR_LEFT);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -6376,7 +6458,7 @@ _Input_Read:
 	ld	a, #0x01
 00121$:
 	ld	-11 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1559: u8 right = Keyboard_IsKeyPressed(KEY_RIGHT) || (dir & JOY_INPUT_DIR_RIGHT);
+;./tetris1.c:1597: u8 right = Keyboard_IsKeyPressed(KEY_RIGHT) || (dir & JOY_INPUT_DIR_RIGHT);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -6393,7 +6475,7 @@ _Input_Read:
 00123$:
 	ld	e, #0x01
 00124$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1560: u8 down = Keyboard_IsKeyPressed(KEY_DOWN) || (dir & JOY_INPUT_DIR_DOWN);
+;./tetris1.c:1598: u8 down = Keyboard_IsKeyPressed(KEY_DOWN) || (dir & JOY_INPUT_DIR_DOWN);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -6408,7 +6490,7 @@ _Input_Read:
 00126$:
 	ld	c, #0x01
 00127$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1561: u8 up = Keyboard_IsKeyPressed(KEY_UP) || (dir & JOY_INPUT_DIR_UP);
+;./tetris1.c:1599: u8 up = Keyboard_IsKeyPressed(KEY_UP) || (dir & JOY_INPUT_DIR_UP);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -6421,29 +6503,29 @@ _Input_Read:
 	ld	a, #0x01
 00130$:
 	ld	-10 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/joystick.h:164: u8 in = Joystick_Read(port);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/joystick.h:164: u8 in = Joystick_Read(port);
 	ld	l, #0x0f
 	call	_Joystick_Read
 	ld	a, l
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1562: u8 joy = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_A);
+;./tetris1.c:1600: u8 joy = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_A);
 	and	a, #0x10
 	ld	a, #0x01
 	jr	z, 00396$
 	xor	a, a
 00396$:
 	ld	-9 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/joystick.h:164: u8 in = Joystick_Read(port);
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/joystick.h:164: u8 in = Joystick_Read(port);
 	ld	l, #0x0f
 	call	_Joystick_Read
 	ld	a, l
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1563: u8 joy2 = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_B);
+;./tetris1.c:1601: u8 joy2 = Joystick_IsButtonPressed(JOY_PORT_1, JOY_INPUT_TRIGGER_B);
 	and	a, #0x20
 	ld	a, #0x01
 	jr	z, 00398$
 	xor	a, a
 00398$:
 	ld	-8 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1564: u8 graph = Keyboard_IsKeyPressed(KEY_GRAPH);
+;./tetris1.c:1602: u8 graph = Keyboard_IsKeyPressed(KEY_GRAPH);
 	ld	l, #0x06
 	call	_Keyboard_Read
 	ld	a, l
@@ -6453,7 +6535,7 @@ _Input_Read:
 	xor	a, a
 00400$:
 	ld	-7 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1565: u8 space = Keyboard_IsKeyPressed(KEY_SPACE);
+;./tetris1.c:1603: u8 space = Keyboard_IsKeyPressed(KEY_SPACE);
 	ld	l, #0x08
 	call	_Keyboard_Read
 	ld	a, l
@@ -6463,7 +6545,7 @@ _Input_Read:
 	xor	a, a
 00402$:
 	ld	-6 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1566: u8 f1 = Keyboard_IsKeyPressed(KEY_F1);
+;./tetris1.c:1604: u8 f1 = Keyboard_IsKeyPressed(KEY_F1);
 	ld	l, #0x06
 	call	_Keyboard_Read
 	ld	a, l
@@ -6473,7 +6555,7 @@ _Input_Read:
 	xor	a, a
 00404$:
 	ld	-5 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1567: u8 esc = Keyboard_IsKeyPressed(KEY_ESC);
+;./tetris1.c:1605: u8 esc = Keyboard_IsKeyPressed(KEY_ESC);
 	ld	l, #0x07
 	call	_Keyboard_Read
 	ld	a, l
@@ -6483,7 +6565,7 @@ _Input_Read:
 	xor	a, a
 00406$:
 	ld	-4 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1568: u8 m = Keyboard_IsKeyPressed(KEY_M);
+;./tetris1.c:1606: u8 m = Keyboard_IsKeyPressed(KEY_M);
 	ld	l, #0x04
 	call	_Keyboard_Read
 	ld	a, l
@@ -6493,7 +6575,7 @@ _Input_Read:
 	xor	a, a
 00408$:
 	ld	-3 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1569: u8 ret = Keyboard_IsKeyPressed(KEY_RETURN);
+;./tetris1.c:1607: u8 ret = Keyboard_IsKeyPressed(KEY_RETURN);
 	ld	l, #0x07
 	call	_Keyboard_Read
 	ld	a, l
@@ -6503,7 +6585,7 @@ _Input_Read:
 	xor	a, a
 00410$:
 	ld	-2 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1570: u8 k1 = Keyboard_IsKeyPressed(KEY_1);
+;./tetris1.c:1608: u8 k1 = Keyboard_IsKeyPressed(KEY_1);
 	ld	l, #0x00
 	call	_Keyboard_Read
 	ld	a, l
@@ -6513,7 +6595,7 @@ _Input_Read:
 	xor	a, a
 00412$:
 	ld	-1 (ix), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1571: u8 k2 = Keyboard_IsKeyPressed(KEY_2);
+;./tetris1.c:1609: u8 k2 = Keyboard_IsKeyPressed(KEY_2);
 	ld	l, #0x00
 	call	_Keyboard_Read
 	ld	a, l
@@ -6523,7 +6605,7 @@ _Input_Read:
 	xor	a, a
 00414$:
 	ld	d, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1572: u8 k3 = Keyboard_IsKeyPressed(KEY_3);
+;./tetris1.c:1610: u8 k3 = Keyboard_IsKeyPressed(KEY_3);
 	ld	l, #0x00
 	call	_Keyboard_Read
 	ld	a, l
@@ -6533,20 +6615,20 @@ _Input_Read:
 	xor	a, a
 00416$:
 	ld	b, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1574: g_HoldLeft = left;
+;./tetris1.c:1612: g_HoldLeft = left;
 	ld	a, -11 (ix)
 	ld	(#_g_HoldLeft), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1575: g_HoldRight = right;
+;./tetris1.c:1613: g_HoldRight = right;
 	ld	hl, #_g_HoldRight
 	ld	(hl), e
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1576: g_HoldDown = down;
+;./tetris1.c:1614: g_HoldDown = down;
 	ld	hl, #_g_HoldDown
 	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1577: g_EdgeLeft = left && !pLeft;
+;./tetris1.c:1615: g_EdgeLeft = left && !pLeft;
 	ld	a, -11 (ix)
 	or	a, a
 	jr	z, 00131$
-	ld	a, (_Input_Read_pLeft_10000_1082+0)
+	ld	a, (_Input_Read_pLeft_10000_1078+0)
 	or	a, a
 	jr	z, 00132$
 00131$:
@@ -6556,11 +6638,11 @@ _Input_Read:
 	ld	a, #0x01
 00133$:
 	ld	(#_g_EdgeLeft), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1578: g_EdgeRight = right && !pRight;
+;./tetris1.c:1616: g_EdgeRight = right && !pRight;
 	ld	a, e
 	or	a, a
 	jr	z, 00134$
-	ld	a, (_Input_Read_pRight_10000_1082+0)
+	ld	a, (_Input_Read_pRight_10000_1078+0)
 	or	a, a
 	jr	z, 00135$
 00134$:
@@ -6570,11 +6652,11 @@ _Input_Read:
 	ld	a, #0x01
 00136$:
 	ld	(#_g_EdgeRight), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1579: g_EdgeDown = down && !pDown;
+;./tetris1.c:1617: g_EdgeDown = down && !pDown;
 	ld	a, c
 	or	a, a
 	jr	z, 00137$
-	ld	a, (_Input_Read_pDown_10000_1082+0)
+	ld	a, (_Input_Read_pDown_10000_1078+0)
 	or	a, a
 	jr	z, 00138$
 00137$:
@@ -6584,25 +6666,25 @@ _Input_Read:
 	ld	a, #0x01
 00139$:
 	ld	(#_g_EdgeDown), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1580: g_EdgeRot = (up && !pUp) || (space && !pSpace) || (joy && !pJoy);
+;./tetris1.c:1618: g_EdgeRot = (up && !pUp) || (space && !pSpace) || (joy && !pJoy);
 	ld	a, -10 (ix)
 	or	a, a
 	jr	z, 00148$
-	ld	a, (_Input_Read_pUp_10000_1082+0)
+	ld	a, (_Input_Read_pUp_10000_1078+0)
 	or	a, a
 	jr	z, 00141$
 00148$:
 	ld	a, -6 (ix)
 	or	a, a
 	jr	z, 00145$
-	ld	a, (_Input_Read_pSpace_10000_1082+0)
+	ld	a, (_Input_Read_pSpace_10000_1078+0)
 	or	a, a
 	jr	z, 00141$
 00145$:
 	ld	a, -9 (ix)
 	or	a, a
 	jr	z, 00140$
-	ld	a, (_Input_Read_pJoy_10000_1082+0)
+	ld	a, (_Input_Read_pJoy_10000_1078+0)
 	or	a, a
 	jr	z, 00141$
 00140$:
@@ -6612,18 +6694,18 @@ _Input_Read:
 	ld	a, #0x01
 00142$:
 	ld	(#_g_EdgeRot), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1581: g_EdgeRotL = (graph && !pGraph) || (joy2 && !pJoy2);
+;./tetris1.c:1619: g_EdgeRotL = (graph && !pGraph) || (joy2 && !pJoy2);
 	ld	a, -7 (ix)
 	or	a, a
 	jr	z, 00160$
-	ld	a, (_Input_Read_pGraph_10000_1082+0)
+	ld	a, (_Input_Read_pGraph_10000_1078+0)
 	or	a, a
 	jr	z, 00156$
 00160$:
 	ld	a, -8 (ix)
 	or	a, a
 	jr	z, 00155$
-	ld	a, (_Input_Read_pJoy2_10000_1082+0)
+	ld	a, (_Input_Read_pJoy2_10000_1078+0)
 	or	a, a
 	jr	z, 00156$
 00155$:
@@ -6633,11 +6715,11 @@ _Input_Read:
 	ld	a, #0x01
 00157$:
 	ld	(#_g_EdgeRotL), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1582: g_EdgeSpace = space && !pSpace;
+;./tetris1.c:1620: g_EdgeSpace = space && !pSpace;
 	ld	a, -6 (ix)
 	or	a, a
 	jr	z, 00164$
-	ld	a, (_Input_Read_pSpace_10000_1082+0)
+	ld	a, (_Input_Read_pSpace_10000_1078+0)
 	or	a, a
 	jr	z, 00165$
 00164$:
@@ -6647,11 +6729,11 @@ _Input_Read:
 	ld	a, #0x01
 00166$:
 	ld	(#_g_EdgeSpace), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1583: g_EdgeJoy = joy && !pJoy;
+;./tetris1.c:1621: g_EdgeJoy = joy && !pJoy;
 	ld	a, -9 (ix)
 	or	a, a
 	jr	z, 00167$
-	ld	a, (_Input_Read_pJoy_10000_1082+0)
+	ld	a, (_Input_Read_pJoy_10000_1078+0)
 	or	a, a
 	jr	z, 00168$
 00167$:
@@ -6661,11 +6743,11 @@ _Input_Read:
 	ld	a, #0x01
 00169$:
 	ld	(#_g_EdgeJoy), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1584: g_EdgeF1 = f1 && !pF1;
+;./tetris1.c:1622: g_EdgeF1 = f1 && !pF1;
 	ld	a, -5 (ix)
 	or	a, a
 	jr	z, 00170$
-	ld	a, (_Input_Read_pF1_10000_1082+0)
+	ld	a, (_Input_Read_pF1_10000_1078+0)
 	or	a, a
 	jr	z, 00171$
 00170$:
@@ -6675,11 +6757,11 @@ _Input_Read:
 	ld	a, #0x01
 00172$:
 	ld	(#_g_EdgeF1), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1585: g_EdgeEsc = esc && !pEsc;
+;./tetris1.c:1623: g_EdgeEsc = esc && !pEsc;
 	ld	a, -4 (ix)
 	or	a, a
 	jr	z, 00173$
-	ld	a, (_Input_Read_pEsc_10000_1082+0)
+	ld	a, (_Input_Read_pEsc_10000_1078+0)
 	or	a, a
 	jr	z, 00174$
 00173$:
@@ -6689,11 +6771,11 @@ _Input_Read:
 	ld	a, #0x01
 00175$:
 	ld	(#_g_EdgeEsc), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1586: g_EdgeM = m && !pM;
+;./tetris1.c:1624: g_EdgeM = m && !pM;
 	ld	a, -3 (ix)
 	or	a, a
 	jr	z, 00176$
-	ld	a, (_Input_Read_pM_10000_1082+0)
+	ld	a, (_Input_Read_pM_10000_1078+0)
 	or	a, a
 	jr	z, 00177$
 00176$:
@@ -6703,11 +6785,11 @@ _Input_Read:
 	ld	a, #0x01
 00178$:
 	ld	(#_g_EdgeM), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1587: g_EdgeRet = ret && !pRet;
+;./tetris1.c:1625: g_EdgeRet = ret && !pRet;
 	ld	a, -2 (ix)
 	or	a, a
 	jr	z, 00179$
-	ld	a, (_Input_Read_pRet_10000_1082+0)
+	ld	a, (_Input_Read_pRet_10000_1078+0)
 	or	a, a
 	jr	z, 00180$
 00179$:
@@ -6717,11 +6799,11 @@ _Input_Read:
 	ld	a, #0x01
 00181$:
 	ld	(#_g_EdgeRet), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1588: g_Edge1 = k1 && !p1;
+;./tetris1.c:1626: g_Edge1 = k1 && !p1;
 	ld	a, -1 (ix)
 	or	a, a
 	jr	z, 00182$
-	ld	a, (_Input_Read_p1_10000_1082+0)
+	ld	a, (_Input_Read_p1_10000_1078+0)
 	or	a, a
 	jr	z, 00183$
 00182$:
@@ -6731,11 +6813,11 @@ _Input_Read:
 	ld	a, #0x01
 00184$:
 	ld	(#_g_Edge1), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1589: g_Edge2 = k2 && !p2;
+;./tetris1.c:1627: g_Edge2 = k2 && !p2;
 	ld	a, d
 	or	a, a
 	jr	z, 00185$
-	ld	a, (_Input_Read_p2_10000_1082+0)
+	ld	a, (_Input_Read_p2_10000_1078+0)
 	or	a, a
 	jr	z, 00186$
 00185$:
@@ -6745,11 +6827,11 @@ _Input_Read:
 	ld	a, #0x01
 00187$:
 	ld	(#_g_Edge2), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1590: g_Edge3 = k3 && !p3;
+;./tetris1.c:1628: g_Edge3 = k3 && !p3;
 	ld	a, b
 	or	a, a
 	jr	z, 00188$
-	ld	a, (_Input_Read_p3_10000_1082+0)
+	ld	a, (_Input_Read_p3_10000_1078+0)
 	or	a, a
 	jr	z, 00189$
 00188$:
@@ -6759,82 +6841,82 @@ _Input_Read:
 	ld	a, #0x01
 00190$:
 	ld	(#_g_Edge3), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1591: pLeft = left;
+;./tetris1.c:1629: pLeft = left;
 	ld	a, -11 (ix)
-	ld	(#_Input_Read_pLeft_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1592: pRight = right;
-	ld	hl, #_Input_Read_pRight_10000_1082
+	ld	(#_Input_Read_pLeft_10000_1078), a
+;./tetris1.c:1630: pRight = right;
+	ld	hl, #_Input_Read_pRight_10000_1078
 	ld	(hl), e
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1593: pDown = down;
-	ld	hl, #_Input_Read_pDown_10000_1082
+;./tetris1.c:1631: pDown = down;
+	ld	hl, #_Input_Read_pDown_10000_1078
 	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1594: pUp = up;
+;./tetris1.c:1632: pUp = up;
 	ld	a, -10 (ix)
-	ld	(#_Input_Read_pUp_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1595: pJoy = joy;
+	ld	(#_Input_Read_pUp_10000_1078), a
+;./tetris1.c:1633: pJoy = joy;
 	ld	a, -9 (ix)
-	ld	(#_Input_Read_pJoy_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1596: pJoy2 = joy2;
+	ld	(#_Input_Read_pJoy_10000_1078), a
+;./tetris1.c:1634: pJoy2 = joy2;
 	ld	a, -8 (ix)
-	ld	(#_Input_Read_pJoy2_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1597: pGraph = graph;
+	ld	(#_Input_Read_pJoy2_10000_1078), a
+;./tetris1.c:1635: pGraph = graph;
 	ld	a, -7 (ix)
-	ld	(#_Input_Read_pGraph_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1598: pSpace = space;
+	ld	(#_Input_Read_pGraph_10000_1078), a
+;./tetris1.c:1636: pSpace = space;
 	ld	a, -6 (ix)
-	ld	(#_Input_Read_pSpace_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1599: pF1 = f1;
+	ld	(#_Input_Read_pSpace_10000_1078), a
+;./tetris1.c:1637: pF1 = f1;
 	ld	a, -5 (ix)
-	ld	(#_Input_Read_pF1_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1600: pEsc = esc;
+	ld	(#_Input_Read_pF1_10000_1078), a
+;./tetris1.c:1638: pEsc = esc;
 	ld	a, -4 (ix)
-	ld	(#_Input_Read_pEsc_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1601: pM = m;
+	ld	(#_Input_Read_pEsc_10000_1078), a
+;./tetris1.c:1639: pM = m;
 	ld	a, -3 (ix)
-	ld	(#_Input_Read_pM_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1602: pRet = ret;
+	ld	(#_Input_Read_pM_10000_1078), a
+;./tetris1.c:1640: pRet = ret;
 	ld	a, -2 (ix)
-	ld	(#_Input_Read_pRet_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1603: p1 = k1;
+	ld	(#_Input_Read_pRet_10000_1078), a
+;./tetris1.c:1641: p1 = k1;
 	ld	a, -1 (ix)
-	ld	(#_Input_Read_p1_10000_1082), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1604: p2 = k2;
-	ld	hl, #_Input_Read_p2_10000_1082
+	ld	(#_Input_Read_p1_10000_1078), a
+;./tetris1.c:1642: p2 = k2;
+	ld	hl, #_Input_Read_p2_10000_1078
 	ld	(hl), d
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1605: p3 = k3;
-	ld	hl, #_Input_Read_p3_10000_1082
+;./tetris1.c:1643: p3 = k3;
+	ld	hl, #_Input_Read_p3_10000_1078
 	ld	(hl), b
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1606: }
+;./tetris1.c:1644: }
 	ld	sp, ix
 	pop	ix
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1609: static void Pause_Toggle(void)
+;./tetris1.c:1647: static void Pause_Toggle(void)
 ;	---------------------------------
 ; Function Pause_Toggle
 ; ---------------------------------
 _Pause_Toggle:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1611: g_Paused = !g_Paused;
+;./tetris1.c:1649: g_Paused = !g_Paused;
 	ld	a, (_g_Paused+0)
 	sub	a, #0x01
 	ld	a, #0x00
 	rla
 	ld	(#_g_Paused), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1612: if (g_Paused)
+;./tetris1.c:1650: if (g_Paused)
 	ld	a, (_g_Paused+0)
 	or	a, a
 	jr	z, 00109$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1614: if (!g_WaveHold)
+;./tetris1.c:1652: if (!g_WaveHold)
 	ld	a, (_g_WaveHold+0)
 	or	a, a
 	jr	nz, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/device/wavegame.h:96: inline void WaveGame_Pause() { io_WaveGame = WAVEGAME_CMD_TOGGLE_PAUSE; }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/device/wavegame.h:96: inline void WaveGame_Pause() { g_PortWaveGame = WAVEGAME_CMD_TOGGLE_PAUSE; }
 	ld	a, #0xc0
-	out	(_io_WaveGame), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1617: g_WaveHold = 1;
+	out	(_g_PortWaveGame), a
+;./tetris1.c:1655: g_WaveHold = 1;
 	ld	hl, #_g_WaveHold
 	ld	(hl), #0x01
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1620: Fill(WELL_X, WELL_Y, 10, 20, T_WELL);
+;./tetris1.c:1658: Fill(WELL_X, WELL_Y, 10, 20, T_WELL);
 	ld	hl, #0x1014
 	push	hl
 	ld	a, #0x0a
@@ -6843,11 +6925,11 @@ _Pause_Toggle:
 	ld	l, #0x02
 	ld	a, #0x0b
 	call	_Fill
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1621: Well_Band(8, 3);
+;./tetris1.c:1659: Well_Band(8, 3);
 	ld	l, #0x03
 	ld	a, #0x08
 	call	_Well_Band
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1622: WellText(9, "PAUSE", F_YELLOW);
+;./tetris1.c:1660: WellText(9, "PAUSE", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
@@ -6856,71 +6938,71 @@ _Pause_Toggle:
 	call	_WellText
 	ret
 00109$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1626: if (g_WaveHold)
+;./tetris1.c:1664: if (g_WaveHold)
 	ld	a, (_g_WaveHold+0)
 	or	a, a
 	jr	z, 00104$
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/device/wavegame.h:96: inline void WaveGame_Pause() { io_WaveGame = WAVEGAME_CMD_TOGGLE_PAUSE; }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/device/wavegame.h:96: inline void WaveGame_Pause() { g_PortWaveGame = WAVEGAME_CMD_TOGGLE_PAUSE; }
 	ld	a, #0xc0
-	out	(_io_WaveGame), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1629: g_WaveHold = 0;
+	out	(_g_PortWaveGame), a
+;./tetris1.c:1667: g_WaveHold = 0;
 	xor	a, a
 	ld	(#_g_WaveHold), a
 00104$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1631: Field_Paint();
+;./tetris1.c:1669: Field_Paint();
 	call	_Field_Paint
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1632: if (g_State == ST_CLEAR)
+;./tetris1.c:1670: if (g_State == ST_CLEAR)
 	ld	a, (_g_State)
 	sub	a, #0x03
 	jp	z, _FlashLines
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1633: FlashLines();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1635: DrawActive(TRUE);
+;./tetris1.c:1671: FlashLines();
+;./tetris1.c:1673: DrawActive(TRUE);
 	ld	a, #0x01
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1637: }
+;./tetris1.c:1675: }
 	jp	_DrawActive
 ___str_23:
 	.ascii "PAUSE"
 	.db 0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1640: static void Play_Keys(void)
+;./tetris1.c:1678: static void Play_Keys(void)
 ;	---------------------------------
 ; Function Play_Keys
 ; ---------------------------------
 _Play_Keys:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1642: if (g_EdgeEsc)
+;./tetris1.c:1680: if (g_EdgeEsc)
 	ld	a, (_g_EdgeEsc+0)
 	or	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1644: GoTitle();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1645: return;
+;./tetris1.c:1682: GoTitle();
+;./tetris1.c:1683: return;
 	jp	nz, _GoTitle
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1647: if (g_EdgeF1)
+;./tetris1.c:1685: if (g_EdgeF1)
 	ld	a, (_g_EdgeF1+0)
 	or	a, a
 	jp	z, _Song_Keys
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1648: Pause_Toggle();
+;./tetris1.c:1686: Pause_Toggle();
 	call	_Pause_Toggle
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1649: Song_Keys();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1650: }
+;./tetris1.c:1687: Song_Keys();
+;./tetris1.c:1688: }
 	jp	_Song_Keys
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1653: static void Title_Frame(void)
+;./tetris1.c:1691: static void Title_Frame(void)
 ;	---------------------------------
 ; Function Title_Frame
 ; ---------------------------------
 _Title_Frame:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1655: Song_Keys();
+;./tetris1.c:1693: Song_Keys();
 	call	_Song_Keys
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1656: if (g_EdgeLeft && g_StartLevel)
+;./tetris1.c:1694: if (g_EdgeLeft && g_StartLevel)
 	ld	a, (_g_EdgeLeft+0)
 	or	a, a
 	jr	z, 00105$
 	ld	a, (_g_StartLevel+0)
 	or	a, a
 	jr	z, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1658: g_StartLevel--;
+;./tetris1.c:1696: g_StartLevel--;
 	ld	hl, #_g_StartLevel
 	dec	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1659: Level_Draw();
+;./tetris1.c:1697: Level_Draw();
 	call	_Level_Draw
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1660: Sfx_Beep(0x140, 4);
+;./tetris1.c:1698: Sfx_Beep(0x140, 4);
 	ld	a, #0x04
 	push	af
 	inc	sp
@@ -6928,37 +7010,37 @@ _Title_Frame:
 	call	_Sfx_Beep
 	jp	00106$
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1662: else if (g_EdgeRight && (g_StartLevel < 9))
+;./tetris1.c:1700: else if (g_EdgeRight && (g_StartLevel < 9))
 	ld	a, (_g_EdgeRight+0)
 	or	a, a
 	jr	z, 00106$
 	ld	a, (_g_StartLevel+0)
 	sub	a, #0x09
 	jr	nc, 00106$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1664: g_StartLevel++;
+;./tetris1.c:1702: g_StartLevel++;
 	ld	hl, #_g_StartLevel
 	inc	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1665: Level_Draw();
+;./tetris1.c:1703: Level_Draw();
 	call	_Level_Draw
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1666: Sfx_Beep(0x140, 4);
+;./tetris1.c:1704: Sfx_Beep(0x140, 4);
 	ld	a, #0x04
 	push	af
 	inc	sp
 	ld	hl, #0x0140
 	call	_Sfx_Beep
 00106$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1669: g_Tick++;
+;./tetris1.c:1707: g_Tick++;
 	ld	hl, #_g_Tick
 	inc	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1670: if (!(g_Tick & 31))
+;./tetris1.c:1708: if (!(g_Tick & 31))
 	ld	a, (_g_Tick)
 	ld	c, a
 	and	a, #0x1f
 	jr	nz, 00112$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1672: if (g_Tick & 32)
+;./tetris1.c:1710: if (g_Tick & 32)
 	bit	5, c
 	jr	z, 00109$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1673: Fill(16, 17, 6, 1, T_BLANK);
+;./tetris1.c:1711: Fill(16, 17, 6, 1, T_BLANK);
 	ld	hl, #0x2001
 	push	hl
 	ld	a, #0x06
@@ -6969,7 +7051,7 @@ _Title_Frame:
 	call	_Fill
 	jp	00112$
 00109$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1675: Text(16, 17, "SPACE", F_YELLOW);
+;./tetris1.c:1713: Text(16, 17, "SPACE", F_YELLOW);
 	ld	a, #0x80
 	push	af
 	inc	sp
@@ -6979,7 +7061,7 @@ _Title_Frame:
 	ld	a, #0x10
 	call	_Text
 00112$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1677: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet)
+;./tetris1.c:1715: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet)
 	ld	a, (_g_EdgeSpace+0)
 	or	a, a
 	jp	nz, _GoFly
@@ -6988,32 +7070,27 @@ _Title_Frame:
 	jp	nz, _GoFly
 	ld	a, (_g_EdgeRet+0)
 	or	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1678: GoFly();
+;./tetris1.c:1716: GoFly();
 	jp	nz, _GoFly
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1679: }
+;./tetris1.c:1717: }
 	ret
 ___str_24:
 	.ascii "SPACE"
 	.db 0x00
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1697: static void Fly_Eye(void)
+;./tetris1.c:1741: static void Fly_Lights(u8 s)
 ;	---------------------------------
-; Function Fly_Eye
+; Function Fly_Lights
 ; ---------------------------------
-_Fly_Eye:
+_Fly_Lights:
 	push	ix
 	ld	ix,	#0
 	add	ix, sp
-	ld	hl, #-8
-	add	hl, sp
-	ld	sp, hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1700: u8 s = (u8)(g_FlyT - ((FLY_N - 1) * FLY_GAP + FLY_LEN));
-	ld	a, (_g_FlyT)
-	add	a, #0xb3
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1705: if (s < FLY_HOLD)
+	push	af
+;./tetris1.c:1745: if (s < FLY_HOLD)
 	ld	c, a
 	sub	a, #0x2d
 	jr	nc, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1706: c = g_EyeCol[g_FlyT & 15];
+;./tetris1.c:1746: c = g_EyeCol[g_FlyT & 15];
 	ld	bc, #_g_EyeCol+0
 	ld	a, (_g_FlyT)
 	and	a, #0x0f
@@ -7023,71 +7100,100 @@ _Fly_Eye:
 	ld	c, (hl)
 	jp	00103$
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1709: s -= FLY_HOLD;
+;./tetris1.c:1749: s -= FLY_HOLD;
 	ld	a, c
 	add	a, #0xd3
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1710: c = (s < 5) ? C_LRED : (s < 10) ? C_RED : (s < 15) ? C_DRED : C_PAGE;
+;./tetris1.c:1750: c = (s < 5) ? C_LRED : (s < 10) ? C_RED : (s < 15) ? C_DRED : C_PAGE;
 	cp	a, #0x05
-	jr	nc, 00111$
+	jr	nc, 00114$
 	ld	c, #0x09
-	jp	00112$
-00111$:
-	cp	a, #0x0a
-	jr	nc, 00113$
-	ld	c, #0x08
-	jp	00114$
-00113$:
-	sub	a, #0x0f
-	jr	nc, 00115$
-	ld	c, #0x06
-	jp	00116$
-00115$:
-	ld	c, #0x01
-00116$:
+	jp	00115$
 00114$:
-00112$:
+	cp	a, #0x0a
+	jr	nc, 00116$
+	ld	c, #0x08
+	jp	00117$
+00116$:
+	sub	a, #0x0f
+	jr	nc, 00118$
+	ld	c, #0x06
+	jp	00119$
+00118$:
+	ld	c, #0x01
+00119$:
+00117$:
+00115$:
 00103$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1713: g_Scr[(FLY_EYE_Y << 5) + FLY_EYE_X] = T_EYE;
-	ld	hl, #_g_Scr+398
+;./tetris1.c:1753: g_Scr[(FLY_EYE_Y << 5) + FLY_EYE_X] = T_EYE;
+	ld	hl, #_g_Scr + 398
 	ld	(hl), #0x13
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1714: if (c == last)
-	ld	a, (_Fly_Eye_last_10000_1163)
-	sub	a, c
-	jr	z, 00109$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1715: return;
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1716: last = c;
-	ld	hl, #_Fly_Eye_last_10000_1163
-	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1717: for (j = 0; j < 8; j++)
-	ld	hl, #0
-	add	hl, sp
-	ex	de, hl
-	ld	a, c
-	add	a, a
-	add	a, a
-	add	a, a
-	add	a, a
-	or	a, #0x01
-	ld	c, a
+;./tetris1.c:1754: for (i = 0; i < 3; i++)
 	ld	b, #0x00
-00107$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1718: col[j] = (u8)((c << 4) | C_PAGE);
-	ld	l, b
-	ld	h, #0x00
+00110$:
+;./tetris1.c:1756: const c8* t = g_Taunt[i];
+	ld	e, b
+	ld	d, #0x00
+	ld	a, e
+	ld	h, d
+	add	a, a
+	rl	h
+	add	a, #<(_g_Taunt)
+	ld	l, a
+	ld	a, h
+	adc	a, #>(_g_Taunt)
+	ld	h, a
+	ld	a, (hl)
+	ld	-2 (ix), a
+	inc	hl
+	ld	a, (hl)
+	ld	-1 (ix), a
+;./tetris1.c:1757: u8* d = &g_Scr[((FLY_TXT_Y + i) << 5) + FLY_TXT_X];
+	ld	hl, #0x000b
 	add	hl, de
-	ld	(hl), c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1717: for (j = 0; j < 8; j++)
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	add	hl, hl
+	ld	de, #0x0016
+	add	hl, de
+	ld	de, #_g_Scr
+	add	hl, de
+	ex	de, hl
+;./tetris1.c:1759: while (*t)
+00104$:
+	pop	hl
+	push	hl
+	ld	a, (hl)
+	or	a, a
+	jr	z, 00111$
+;./tetris1.c:1760: *d++ = (u8)(*t++ + F_WHITE);
+	inc	-2 (ix)
+	jr	nz, 00195$
+	inc	-1 (ix)
+00195$:
+	ld	(de), a
+	inc	de
+	jp	00104$
+00111$:
+;./tetris1.c:1754: for (i = 0; i < 3; i++)
 	inc	b
 	ld	a, b
-	sub	a, #0x08
-	jr	c, 00107$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1719: VDP_LoadColor_GM2(col, 1, T_EYE);
-	ex	de, hl
-	ld	de, #0x1301
-	push	de
-	call	_VDP_LoadColor_GM2
-00109$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1720: }
+	sub	a, #0x03
+	jr	c, 00110$
+;./tetris1.c:1762: if (c != g_EyeLast)
+	ld	a, (_g_EyeLast)
+	sub	a, c
+	jr	z, 00112$
+;./tetris1.c:1764: g_EyeLast = c;
+	ld	hl, #_g_EyeLast
+	ld	(hl), c
+;./tetris1.c:1765: Tile_Color(T_EYE, c);
+	ld	l, c
+	ld	a, #0x13
+	call	_Tile_Color
+00112$:
+;./tetris1.c:1767: }
 	ld	sp, ix
 	pop	ix
 	ret
@@ -7108,12 +7214,25 @@ _g_EyeCol:
 	.db #0x08	; 8
 	.db #0x09	; 9
 	.db #0x08	; 8
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1725: static void Fly_Frame(void)
+_g_Taunt:
+	.dw __str_25
+	.dw __str_26
+	.dw __str_27
+__str_25:
+	.ascii "PROVOCATIO"
+	.db 0x00
+__str_26:
+	.ascii "ACCEPTA"
+	.db 0x00
+__str_27:
+	.ascii "EST"
+	.db 0x00
+;./tetris1.c:1772: static void Fly_Frame(void)
 ;	---------------------------------
 ; Function Fly_Frame
 ; ---------------------------------
 _Fly_Frame:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1728: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet || g_EdgeEsc)
+;./tetris1.c:1775: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet || g_EdgeEsc)
 	ld	a, (_g_EdgeSpace+0)
 	or	a, a
 	jp	nz, _GoPlay
@@ -7125,20 +7244,20 @@ _Fly_Frame:
 	jp	nz, _GoPlay
 	ld	a, (_g_EdgeEsc+0)
 	or	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1730: GoPlay();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1731: return;
+;./tetris1.c:1777: GoPlay();
+;./tetris1.c:1778: return;
 	jp	nz, _GoPlay
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1733: Song_Keys();
+;./tetris1.c:1780: Song_Keys();
 	call	_Song_Keys
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1734: g_Tick++;
+;./tetris1.c:1781: g_Tick++;
 	ld	hl, #_g_Tick
 	inc	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1735: if (g_Tick & 1)
+;./tetris1.c:1782: if (g_Tick & 1)
 	ld	a, (_g_Tick)
 	rrca
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1736: return;
+;./tetris1.c:1783: return;
 	ret	c
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1737: Mem_Set(T_BLANK, g_Scr, 32 * FLY_ROWS);
+;./tetris1.c:1784: Mem_Set(T_BLANK, g_Scr, 32 * FLY_ROWS);
 	ld	hl, #_g_Scr
 	ld	(hl), #0x20
 	ld	e, l
@@ -7146,108 +7265,110 @@ _Fly_Frame:
 	inc	de
 	ld	bc, #0x027f
 	ldir
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1738: Fly_Draw();
+;./tetris1.c:1785: Fly_Draw();
 	call	_Fly_Draw
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1740: if (g_FlyT >= (FLY_N - 1) * FLY_GAP + FLY_LEN)
+;./tetris1.c:1787: if (g_FlyT >= (FLY_N - 1) * FLY_GAP + FLY_LEN)
 	ld	a, (_g_FlyT+0)
-	sub	a, #0x4d
+	sub	a, #0x50
 	jr	c, 00109$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1741: Fly_Eye();
-	call	_Fly_Eye
+;./tetris1.c:1788: Fly_Lights((u8)(g_FlyT - ((FLY_N - 1) * FLY_GAP + FLY_LEN)));
+	ld	a, (_g_FlyT)
+	add	a, #0xb0
+	call	_Fly_Lights
 00109$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1743: VDP_WriteVRAM_16K(g_Scr, VRAM_NT, 32 * FLY_ROWS);
+;./tetris1.c:1790: VDP_WriteVRAM_16K(g_Scr, VRAM_NT, 32 * FLY_ROWS);
 	ld	hl, #0x0280
 	push	hl
 	ld	de, #0x1800
 	ld	hl, #_g_Scr
 	call	_VDP_WriteVRAM_16K
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1744: g_FlyT++;
+;./tetris1.c:1791: g_FlyT++;
 	ld	hl, #_g_FlyT
 	inc	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1746: if (g_FlyT >= (FLY_N - 1) * FLY_GAP + FLY_LEN + FLY_HOLD + FLY_FADE)
+;./tetris1.c:1793: if (g_FlyT >= (FLY_N - 1) * FLY_GAP + FLY_LEN + FLY_HOLD + FLY_FADE)
 	ld	a, (_g_FlyT+0)
-	sub	a, #0x8f
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1750: GoPlay();
+	sub	a, #0x92
+;./tetris1.c:1797: GoPlay();
 	jp	nc, _GoPlay
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1751: }
+;./tetris1.c:1798: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1754: static void Play_Frame(void)
+;./tetris1.c:1801: static void Play_Frame(void)
 ;	---------------------------------
 ; Function Play_Frame
 ; ---------------------------------
 _Play_Frame:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1756: Play_Keys();
+;./tetris1.c:1803: Play_Keys();
 	call	_Play_Keys
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1757: if ((g_State != ST_PLAY) || g_Paused)
+;./tetris1.c:1804: if ((g_State != ST_PLAY) || g_Paused)
 	ld	a, (_g_State)
 	sub	a, #0x02
 	ret	nz
 	ld	a, (_g_Paused+0)
 	or	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1758: return;
+;./tetris1.c:1805: return;
 	ret	nz
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1759: if (g_EdgeRot)
+;./tetris1.c:1806: if (g_EdgeRot)
 	ld	a, (_g_EdgeRot+0)
 	or	a, a
 	jr	z, 00107$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1760: Rotate(1);
+;./tetris1.c:1807: Rotate(1);
 	ld	a, #0x01
 	call	_Rotate
 	jp	00108$
 00107$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1761: else if (g_EdgeRotL)
+;./tetris1.c:1808: else if (g_EdgeRotL)
 	ld	a, (_g_EdgeRotL+0)
 	or	a, a
 	jr	z, 00108$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1762: Rotate(3);
+;./tetris1.c:1809: Rotate(3);
 	ld	a, #0x03
 	call	_Rotate
 00108$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1763: Shift();
+;./tetris1.c:1810: Shift();
 	call	_Shift
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1764: Fall();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1765: }
+;./tetris1.c:1811: Fall();
+;./tetris1.c:1812: }
 	jp	_Fall
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1768: static void Clear_Frame(void)
+;./tetris1.c:1815: static void Clear_Frame(void)
 ;	---------------------------------
 ; Function Clear_Frame
 ; ---------------------------------
 _Clear_Frame:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1770: Play_Keys();
+;./tetris1.c:1817: Play_Keys();
 	call	_Play_Keys
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1771: if ((g_State != ST_CLEAR) || g_Paused)
+;./tetris1.c:1818: if ((g_State != ST_CLEAR) || g_Paused)
 	ld	a, (_g_State)
 	sub	a, #0x03
 	ret	nz
 	ld	a, (_g_Paused+0)
 	or	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1772: return;
+;./tetris1.c:1819: return;
 	ret	nz
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1773: if (g_ClearT)
+;./tetris1.c:1820: if (g_ClearT)
 	ld	a, (_g_ClearT+0)
 	or	a, a
 	jr	z, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1775: g_ClearT--;
+;./tetris1.c:1822: g_ClearT--;
 	ld	hl, #_g_ClearT
 	dec	(hl)
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1776: return;
+;./tetris1.c:1823: return;
 	ret
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1778: Collapse();
+;./tetris1.c:1825: Collapse();
 	call	_Collapse
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1779: AddScore();
+;./tetris1.c:1826: AddScore();
 	call	_AddScore
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1780: Field_Paint();
+;./tetris1.c:1827: Field_Paint();
 	call	_Field_Paint
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1781: Spawn();
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1782: }
+;./tetris1.c:1828: Spawn();
+;./tetris1.c:1829: }
 	jp	_Spawn
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1785: static void Over_Frame(void)
+;./tetris1.c:1832: static void Over_Frame(void)
 ;	---------------------------------
 ; Function Over_Frame
 ; ---------------------------------
 _Over_Frame:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1787: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet || g_EdgeEsc)
+;./tetris1.c:1834: if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet || g_EdgeEsc)
 	ld	a, (_g_EdgeSpace+0)
 	or	a, a
 	jp	nz, _GoTitle
@@ -7259,63 +7380,63 @@ _Over_Frame:
 	jp	nz, _GoTitle
 	ld	a, (_g_EdgeEsc+0)
 	or	a, a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1788: GoTitle();
+;./tetris1.c:1835: GoTitle();
 	jp	nz, _GoTitle
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1789: }
+;./tetris1.c:1836: }
 	ret
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1795: void main(void)
+;./tetris1.c:1842: void main(void)
 ;	---------------------------------
 ; Function main
 ; ---------------------------------
 _main::
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1797: VDP_SetMode(VDP_MODE_SCREEN2);
+;./tetris1.c:1844: VDP_SetMode(VDP_MODE_SCREEN2);
 	ld	a, #0x03
 	call	_VDP_SetMode
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:710: inline void VDP_EnableDisplay(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_BL, enable ? R01_BL : 0); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:710: inline void VDP_EnableDisplay(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_BL, enable ? R01_BL : 0); }
 	xor	a, a
 	push	af
 	inc	sp
 	ld	l, #0xbf
 	ld	a, #0x01
 	call	_VDP_RegWriteBakMask
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:724: inline void VDP_SetColor(u8 color) { VDP_RegWrite(7, color); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:724: inline void VDP_SetColor(u8 color) { VDP_RegWrite(7, color); }
 	ld	l, #0x01
 	ld	a, #0x07
 	call	_VDP_RegWrite
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1800: VDP_ClearVRAM();
+;./tetris1.c:1847: VDP_ClearVRAM();
 	call	_VDP_ClearVRAM
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1801: VDP_Poke_16K(0xD0, VRAM_SAT);	// sem sprites
+;./tetris1.c:1848: VDP_Poke_16K(0xD0, VRAM_SAT);	// sem sprites
 	ld	de, #0x1b00
 	ld	a, #0xd0
 	call	_VDP_Poke_16K
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1802: Gfx_Init();
+;./tetris1.c:1849: Gfx_Init();
 	call	_Gfx_Init
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1803: Cls();
+;./tetris1.c:1850: Cls();
 	call	_Cls
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/vdp.h:710: inline void VDP_EnableDisplay(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_BL, enable ? R01_BL : 0); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/vdp.h:710: inline void VDP_EnableDisplay(bool enable) { VDP_RegWriteBakMask(1, (u8)~R01_BL, enable ? R01_BL : 0); }
 	ld	a, #0x40
 	push	af
 	inc	sp
 	ld	l, #0xbf
 	ld	a, #0x01
 	call	_VDP_RegWriteBakMask
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/bios.h:69: inline void BIOS_SetKeyClick(bool enable) { g_CLIKSW = enable; }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/bios.h:69: inline void BIOS_SetKeyClick(bool enable) { g_CLIKSW = enable; }
 	xor	a, a
 	ld	(#_g_CLIKSW), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1806: Psg_Silence();
+;./tetris1.c:1853: Psg_Silence();
 	call	_Psg_Silence
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.h:190: inline u8 Sys_GetBIOSInfo() { return g_BASRVN[0]; }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.h:190: inline u8 Sys_GetBIOSInfo() { return g_BASRVN[0]; }
 	ld	a, (#_g_BASRVN + 0)
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.h:205: inline u8 Sys_GetFrequency() { return Sys_GetBIOSInfo() & 0x80; }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.h:205: inline u8 Sys_GetFrequency() { return Sys_GetBIOSInfo() & 0x80; }
 	and	a, #0x80
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.h:219: inline bool Sys_Is50Hz() { return Sys_GetFrequency() == SYS_FREQ_50HZ; }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.h:219: inline bool Sys_Is50Hz() { return Sys_GetFrequency() == SYS_FREQ_50HZ; }
 	cp	a, #0x80
 	ld	a, #0x01
 	jr	z, 00193$
 	xor	a, a
 00193$:
 	ld	(#_g_Hz50), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1808: g_DasDelay = g_Hz50 ? 10 : 12;
+;./tetris1.c:1855: g_DasDelay = g_Hz50 ? 10 : 12;
 	ld	a, (_g_Hz50+0)
 	or	a, a
 	ld	a, #0x0a
@@ -7323,7 +7444,7 @@ _main::
 	ld	a, #0x0c
 00131$:
 	ld	(#_g_DasDelay), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1809: g_DasRate = g_Hz50 ? 2 : 3;
+;./tetris1.c:1856: g_DasRate = g_Hz50 ? 2 : 3;
 	ld	a, (_g_Hz50+0)
 	or	a, a
 	ld	a, #0x02
@@ -7331,101 +7452,101 @@ _main::
 	ld	a, #0x03
 00133$:
 	ld	(#_g_DasRate), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1812: g_Hi = 0;
+;./tetris1.c:1859: g_Hi = 0;
 	xor	a, a
 	ld	(_g_Hi+0), a
 	ld	(_g_Hi+1), a
 	ld	(_g_Hi+2), a
 	ld	(_g_Hi+3), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1813: g_Score = 0;
+;./tetris1.c:1860: g_Score = 0;
 	xor	a, a
 	ld	(_g_Score+0), a
 	ld	(_g_Score+1), a
 	ld	(_g_Score+2), a
 	ld	(_g_Score+3), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1814: g_Level = 0;
+;./tetris1.c:1861: g_Level = 0;
 	xor	a, a
 	ld	(#_g_Level), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1815: g_Lines = 0;
+;./tetris1.c:1862: g_Lines = 0;
 	ld	hl, #0x0000
 	ld	(_g_Lines), hl
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1816: g_Paused = 0;
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1817: g_WaveHold = 0;
+;./tetris1.c:1863: g_Paused = 0;
+;./tetris1.c:1864: g_WaveHold = 0;
 	xor	a, a
 	ld	(#_g_Paused), a
 	ld	(#_g_WaveHold), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1818: g_Last = 7;
+;./tetris1.c:1865: g_Last = 7;
 	ld	hl, #_g_Last
 	ld	(hl), #0x07
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1819: g_Song = 0;
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1820: g_StartLevel = 0;
+;./tetris1.c:1866: g_Song = 0;
+;./tetris1.c:1867: g_StartLevel = 0;
 	xor	a, a
 	ld	(#_g_Song), a
 	ld	(#_g_StartLevel), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1821: g_Tick = 0;
+;./tetris1.c:1868: g_Tick = 0;
 	xor	a, a
 	ld	(#_g_Tick), a
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1822: Input_Read();
+;./tetris1.c:1869: Input_Read();
 	call	_Input_Read
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1823: GoTitle();
+;./tetris1.c:1870: GoTitle();
 	call	_GoTitle
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1825: while (1)
+;./tetris1.c:1872: while (1)
 00114$:
-;C:\Users\mpsantos\Desktop\msxgl\engine/src/system.h:145: inline void Halt() { __asm__("halt"); }
+;E:\Users\marce\Desktop\MSXgl-1.5.0\engine/src/system.h:145: inline void Halt() { __asm__("halt"); }
 	halt
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1828: Input_Read();
+;./tetris1.c:1875: Input_Read();
 	call	_Input_Read
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1829: Sfx_Tick();
+;./tetris1.c:1876: Sfx_Tick();
 	call	_Sfx_Tick
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1830: if (g_State == ST_TITLE)
+;./tetris1.c:1877: if (g_State == ST_TITLE)
 	ld	a, (_g_State+0)
 	or	a, a
 	jr	nz, 00111$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1831: Title_Frame();
+;./tetris1.c:1878: Title_Frame();
 	call	_Title_Frame
 	jp	00114$
 00111$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1832: else if (g_State == ST_FLY)
+;./tetris1.c:1879: else if (g_State == ST_FLY)
 	ld	a, (_g_State)
 	dec	a
 	jr	nz, 00108$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1833: Fly_Frame();
+;./tetris1.c:1880: Fly_Frame();
 	call	_Fly_Frame
 	jp	00114$
 00108$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1834: else if (g_State == ST_PLAY)
+;./tetris1.c:1881: else if (g_State == ST_PLAY)
 	ld	a, (_g_State)
 	sub	a, #0x02
 	jr	nz, 00105$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1835: Play_Frame();
+;./tetris1.c:1882: Play_Frame();
 	call	_Play_Frame
 	jp	00114$
 00105$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1836: else if (g_State == ST_CLEAR)
+;./tetris1.c:1883: else if (g_State == ST_CLEAR)
 	ld	a, (_g_State)
 	sub	a, #0x03
 	jr	nz, 00102$
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1837: Clear_Frame();
+;./tetris1.c:1884: Clear_Frame();
 	call	_Clear_Frame
 	jp	00114$
 00102$:
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1839: Over_Frame();
+;./tetris1.c:1886: Over_Frame();
 	call	_Over_Frame
-;C:\Users\mpsantos\Desktop\msxgl\projects\Tetris MSX1 wavegame/tetris1.c:1841: }
+;./tetris1.c:1888: }
 	jp	00114$
 	.area _CODE
-___str_25:
+___str_28:
 	.ascii "KALINKA"
 	.db 0x00
-___str_26:
+___str_29:
 	.ascii "KATYUSHA"
 	.db 0x00
-___str_27:
+___str_30:
 	.ascii "KOROBEINIKI"
 	.db 0x00
 	.area _INITIALIZER
 __xinit__g_SongName:
-	.dw ___str_25
-	.dw ___str_26
-	.dw ___str_27
+	.dw ___str_28
+	.dw ___str_29
+	.dw ___str_30
 	.area _CABS (ABS)
