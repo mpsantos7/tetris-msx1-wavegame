@@ -35,19 +35,19 @@ Area                                    Addr        Size        Decimal Bytes (A
      0000002E  _g_MSXMID                          vdp
      00000034  _g_CHAR_16                         vdp
      000000E3  l__HOME                         
-     0000055B  l__DATA                         
-     00002CB1  l__CODE                         
+     00000588  l__DATA                         
+     00003058  l__CODE                         
      00004000  s__CODE                         
-     00006CB1  s__HOME                         
-     00006D94  s__INITIALIZER                  
-     00006D94  s__RODATA                       
-     00006D9F  s__GSFINAL                      
-     00006D9F  s__GSINIT                       
+     00007058  s__HOME                         
+     0000713B  s__INITIALIZER                  
+     0000713B  s__RODATA                       
+     00007146  s__GSFINAL                      
+     00007146  s__GSINIT                       
      0000C000  s__DATA                         
-     0000C55B  s__INITIALIZED                  
-     0000C566  s__BSEG                         
-     0000C566  s__BSS                          
-     0000C566  s__HEAP                         
+     0000C588  s__INITIALIZED                  
+     0000C593  s__BSEG                         
+     0000C593  s__BSS                          
+     0000C593  s__HEAP                         
      0000F30F  _g_KANJTABLE                       tetris1
      0000F323  _g_DISKVE                          tetris1
      0000F325  _g_BREAKV                          tetris1
@@ -282,7 +282,7 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00002CB1 =       11441. bytes (REL,CON)
+_CODE                               00004000    00003058 =       12376. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -291,105 +291,105 @@ _CODE                               00004000    00002CB1 =       11441. bytes (R
      00004000  crt0_rom_header                    crt0
      0000401F  crt0_init_globals                  crt0
      00004045  _g_Font_MGL_Sys1                   tetris1
-     00006641  _main                              tetris1
-     00006740  _Math_Div10                        math
-     0000674C  _Math_Div10_16b                    math
-     00006760  _Math_Mod10                        math
-     00006774  _Math_Mod10_16b                    math
-     0000678D  _Math_Flip                         math
-     0000679F  _Math_Flip_16b                     math
-     000067AA  _Math_Negative16                   math
-     000067B1  _Math_Swap                         math
-     000067B4  _Math_SignedDiv64                  math
-     000067B4  _Math_SignedDiv_ASM                math
-     000067B6  _Math_SignedDiv32                  math
-     000067B8  _Math_SignedDiv16                  math
-     000067BA  _Math_SignedDiv8                   math
-     000067BC  _Math_SignedDiv4                   math
-     000067BE  _Math_SignedDiv2                   math
-     000067C3  _Math_SetRandomSeed8               math
-     000067CB  _Math_GetRandom8                   math
-     000067DB  _Math_SetRandomSeed16              math
-     000067EA  _Math_GetRandom16                  math
-     000067FF  __divuchar                         divunsigned
-     00006801  __divu8                            divunsigned
-     00006804  __divu16                           divunsigned
-     00006804  __divuint                          divunsigned
-     00006833  _VDP_SetModeFlag                   vdp
-     0000685C  _VDP_SetModeGraphic2               vdp
-     00006873  _VDP_ClearVRAM                     vdp
-     0000687F  _VDP_WriteVRAM_16K                 vdp
-     000068A8  _VDP_FillVRAM_16K                  vdp
-     000068C7  _VDP_ReadVRAM_16K                  vdp
-     000068EF  _VDP_Peek_16K                      vdp
-     000068FD  _VDP_Poke_16K                      vdp
-     0000690F  _VDP_Initialize                    vdp
-     00006920  _VDP_SetMode                       vdp
-     0000694F  _VDP_GetVersion                    vdp
-     0000699E  _VDP_RegWrite                      vdp
-     000069AA  _VDP_RegWriteBak                   vdp
-     000069BD  _VDP_RegWriteBakMask               vdp
-     000069E0  _VDP_ReadDefaultStatus             vdp
-     000069E3  _VDP_SetLayoutTable                vdp
-     000069F3  _VDP_SetColorTable                 vdp
-     00006A0A  _VDP_SetPatternTable               vdp
-     00006A25  _VDP_LoadPattern_GM2               vdp
-     00006A81  _VDP_LoadColor_GM2                 vdp
-     00006ADD  _VDP_WriteLayout_GM2               vdp
+     000069DB  _main                              tetris1
+     00006AE7  _Math_Div10                        math
+     00006AF3  _Math_Div10_16b                    math
+     00006B07  _Math_Mod10                        math
+     00006B1B  _Math_Mod10_16b                    math
+     00006B34  _Math_Flip                         math
+     00006B46  _Math_Flip_16b                     math
+     00006B51  _Math_Negative16                   math
+     00006B58  _Math_Swap                         math
+     00006B5B  _Math_SignedDiv64                  math
+     00006B5B  _Math_SignedDiv_ASM                math
+     00006B5D  _Math_SignedDiv32                  math
+     00006B5F  _Math_SignedDiv16                  math
+     00006B61  _Math_SignedDiv8                   math
+     00006B63  _Math_SignedDiv4                   math
+     00006B65  _Math_SignedDiv2                   math
+     00006B6A  _Math_SetRandomSeed8               math
+     00006B72  _Math_GetRandom8                   math
+     00006B82  _Math_SetRandomSeed16              math
+     00006B91  _Math_GetRandom16                  math
+     00006BA6  __divuchar                         divunsigned
+     00006BA8  __divu8                            divunsigned
+     00006BAB  __divu16                           divunsigned
+     00006BAB  __divuint                          divunsigned
+     00006BDA  _VDP_SetModeFlag                   vdp
+     00006C03  _VDP_SetModeGraphic2               vdp
+     00006C1A  _VDP_ClearVRAM                     vdp
+     00006C26  _VDP_WriteVRAM_16K                 vdp
+     00006C4F  _VDP_FillVRAM_16K                  vdp
+     00006C6E  _VDP_ReadVRAM_16K                  vdp
+     00006C96  _VDP_Peek_16K                      vdp
+     00006CA4  _VDP_Poke_16K                      vdp
+     00006CB6  _VDP_Initialize                    vdp
+     00006CC7  _VDP_SetMode                       vdp
+     00006CF6  _VDP_GetVersion                    vdp
+     00006D45  _VDP_RegWrite                      vdp
+     00006D51  _VDP_RegWriteBak                   vdp
+     00006D64  _VDP_RegWriteBakMask               vdp
+     00006D87  _VDP_ReadDefaultStatus             vdp
+     00006D8A  _VDP_SetLayoutTable                vdp
+     00006D9A  _VDP_SetColorTable                 vdp
+     00006DB1  _VDP_SetPatternTable               vdp
+     00006DCC  _VDP_LoadPattern_GM2               vdp
+     00006E28  _VDP_LoadColor_GM2                 vdp
+     00006E84  _VDP_WriteLayout_GM2               vdp
 ASxxxx Linker V05.50.4-SDLD,  page 7.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_CODE                               00004000    00002CB1 =       11441. bytes (REL,CON)
+_CODE                               00004000    00003058 =       12376. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00006B3E  _VDP_FillLayout_GM2                vdp
-     00006B81  _Joystick_Read                     input
-     00006B92  _Keyboard_Read                     input
-     00006B9D  _PSG_SetRegister                   psg
-     00006BA3  _PSG_GetRegister                   psg
-     00006BA8  _PSG_SetTone                       psg
-     00006BB7  _PSG_SetNoise                      psg
-     00006BC0  _PSG_SetMixer                      psg
-     00006BCA  _PSG_SetVolume                     psg
-     00006BD2  _PSG_SetEnvelope                   psg
-     00006BE1  _PSG_SetShape                      psg
-     00006BEA  _PSG_EnableTone                    psg
-     00006C07  _PSG_EnableNoise                   psg
-     00006C24  _PSG_EnableEnvelope                psg
-     00006C35  _PSG_Mute                          psg
-     00006C46  __moduchar                         modunsigned
-     00006C4D  __moduint                          modunsigned
-     00006C52  __modschar                         modsigned
-     00006C5A  __modsint                          modsigned
-     00006C60  __divschar                         divsigned
-     00006C62  __div8                             divsigned
-     00006C66  __div_signexte                     divsigned
-     00006C6A  __div16                            divsigned
-     00006C6A  __divsint                          divsigned
-     00006C90  __get_remainder                    divsigned
-     00006C9A  __mulint                           mul
-     00006C9C  __mul16                            mul
+     00006EE5  _VDP_FillLayout_GM2                vdp
+     00006F28  _Joystick_Read                     input
+     00006F39  _Keyboard_Read                     input
+     00006F44  _PSG_SetRegister                   psg
+     00006F4A  _PSG_GetRegister                   psg
+     00006F4F  _PSG_SetTone                       psg
+     00006F5E  _PSG_SetNoise                      psg
+     00006F67  _PSG_SetMixer                      psg
+     00006F71  _PSG_SetVolume                     psg
+     00006F79  _PSG_SetEnvelope                   psg
+     00006F88  _PSG_SetShape                      psg
+     00006F91  _PSG_EnableTone                    psg
+     00006FAE  _PSG_EnableNoise                   psg
+     00006FCB  _PSG_EnableEnvelope                psg
+     00006FDC  _PSG_Mute                          psg
+     00006FED  __moduchar                         modunsigned
+     00006FF4  __moduint                          modunsigned
+     00006FF9  __modschar                         modsigned
+     00007001  __modsint                          modsigned
+     00007007  __divschar                         divsigned
+     00007009  __div8                             divsigned
+     0000700D  __div_signexte                     divsigned
+     00007011  __div16                            divsigned
+     00007011  __divsint                          divsigned
+     00007037  __get_remainder                    divsigned
+     00007041  __mulint                           mul
+     00007043  __mul16                            mul
 
 ASxxxx Linker V05.50.4-SDLD,  page 8.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_HOME                               00006CB1    000000E3 =         227. bytes (REL,CON)
+_HOME                               00007058    000000E3 =         227. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00006CB1  __mullong                          _mullong
+     00007058  __mullong                          _mullong
 
 ASxxxx Linker V05.50.4-SDLD,  page 9.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_INITIALIZER                        00006D94    0000000B =          11. bytes (REL,CON)
+_INITIALIZER                        0000713B    0000000B =          11. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
@@ -398,41 +398,41 @@ Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_GSFINAL                            00006D9F    00000000 =           0. bytes (REL,CON)
+_GSFINAL                            00007146    00000000 =           0. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     00006D9F  _g_LastAddr                        crt0
+     00007146  _g_LastAddr                        crt0
 
 ASxxxx Linker V05.50.4-SDLD,  page 11.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_DATA                               0000C000    0000055B =        1371. bytes (REL,CON)
+_DATA                               0000C000    00000588 =        1416. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
      0000C000  _g_HeapStartAddress                crt0
      0000C002  _g_ROMSlotID                       crt0
-     0000C537  _g_VDP_REGSAV                      vdp
-     0000C553  _g_VDP_Data                        vdp
-     0000C555  _g_ScreenLayoutLow                 vdp
-     0000C557  _g_ScreenColorLow                  vdp
-     0000C559  _g_ScreenPatternLow                vdp
+     0000C564  _g_VDP_REGSAV                      vdp
+     0000C580  _g_VDP_Data                        vdp
+     0000C582  _g_ScreenLayoutLow                 vdp
+     0000C584  _g_ScreenColorLow                  vdp
+     0000C586  _g_ScreenPatternLow                vdp
 
 ASxxxx Linker V05.50.4-SDLD,  page 12.
 Hexadecimal  [32-Bits]
 
 Area                                    Addr        Size        Decimal Bytes (Attributes)
 --------------------------------        ----        ----        ------- ----- ------------
-_INITIALIZED                        0000C55B    0000000B =          11. bytes (REL,CON)
+_INITIALIZED                        0000C588    0000000B =          11. bytes (REL,CON)
 
          Value  Global                             Global Defined In Module
          -----  --------------------------------   ------------------------
-     0000C561  _g_RandomSeed8                     math
-     0000C563  _g_RandomSeed16                    math
-     0000C565  _g_VDPInitilized                   vdp
+     0000C58E  _g_RandomSeed8                     math
+     0000C590  _g_RandomSeed16                    math
+     0000C592  _g_VDPInitilized                   vdp
 ASxxxx Linker V05.50.4-SDLD,  page 13.
 
 Files Linked                              [ module(s) ]

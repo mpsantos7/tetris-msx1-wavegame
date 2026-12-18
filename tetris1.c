@@ -87,8 +87,7 @@
 //      maiusculas, numeros e pontuacao (ASCII 0x21 a 0x5F).
 //    - Velocidade: g_Grav60 (quadros por linha a 60 Hz, por nivel).
 //    - Tempos da animacao: FLY_GAP, FLY_LEN, FLY_HOLD e, no olho, FLY_DARK.
-//    - Caveira: olho em FLY_EYE_X/Y e g_EyeCol (cintilar); frase ao lado
-//      em g_Taunt (FLY_TXT_X/Y).
+//    - Caveira: olho em FLY_EYE_X/Y e g_EyeCol (cintilar).
 //
 // 7. CUIDADOS
 //
@@ -225,7 +224,8 @@ static const u8 g_FontCol[3][2] =
 // Por peca: tipo no logo, tipo no rosto, cor no rosto (tipo cuja cor usa;
 // 7 = pedra cinza da moldura, 8 = branco do flash), x y giro no logo,
 // x y giro no rosto.
-// x y e a origem da caixa 4x4 de g_Shape. Tipos: 0 I, 1 O, 2 T, 3 S, 4 Z, 5 J, 6 L.
+// x y e a origem da caixa 4x4 de g_Shape. Tipos: 0 I, 1 O, 2 T, 3 S, 4 Z, 5 J, 6 L,
+// 7 = bloco solto (FLY_DOT: um bloco cinza so, os 4 blocos na mesma casa).
 //
 // Como desenhar um rosto novo:
 //   1. Desenhe o rosto em blocos numa folha (txt) e divida-o em tetraminos.
@@ -250,6 +250,7 @@ typedef struct
 #define FLY_LEN		32	// passos de voo de cada peca (fixo: g_Ease tem 33 valores)
 #define FLY_HOLD	45	// passos com o rosto pronto antes do jogo
 #define FLY_ROWS	20	// linhas da tela (0 a 19) redesenhadas pela animacao
+#define FLY_DOT		7	// tipo "bloco solto" (cor 7: cinza da moldura)
 
 // Rosto montado na abertura: 0 = sorridente, 1 = severo, 2 = moai, 3 = caveira,
 // 4 = caveira pequena
@@ -379,19 +380,23 @@ static const Fly g_Fly[FLY_N] =
 	{ 6,0,C1_LIGHT, 25, 5,0, 13,14,1 },	// L -> I claro
 };
 #else
-#define FLY_N		17
+#define FLY_N		18
 #define FLY_GAP		3
 // Caveira pequena (10x8, colunas 11 a 20, linhas 9 a 16), desenhada no
 // Tetromino Maker (caveira.json / caveira.png na pasta do projeto). Vazios:
 // orbitas e nariz em L. Cores do titulo: S verde, T magenta, I e L amarelos;
-// rosto ciano a esquerda, azul a direita e tres blocos cinza soltos.
-// As 16 pecas do logo descem (algumas trocam de formato) e uma I sobe de
-// baixo. Os cinza sao pecas cinza cobertas em parte por pecas que vem
-// depois na tabela (desenhadas por cima): ficam so 1 ou 2 blocos a mostra.
+// rosto ciano a esquerda, azul a direita e dois blocos cinza soltos.
+// As 16 pecas do logo descem (algumas trocam de formato) e os dois blocos
+// cinza dos lados de WAVE (tipo 7, FLY_DOT) voam para os buracos cinza.
+// Uma J do logo nao tem lugar: vira um T magenta em cima do outro
+// (FLY_TWIN), invisivel; ela nao cai quando a caveira desmonta.
+// O bloco cinza do canto de cima a direita do desenho ficou de fora.
+// O ciano e uma I em pe na coluna 11 (a orelha) e dois O: assim, ao
+// desmontar, a orelha cai inteira ate o chao.
 // Olho: um bloco so (FLY_EYE_X/Y, tile T_EYE) que cintila em vermelho.
 // Desenho (Y amarelo, G S verde, M T magenta, c ciano, b azul, g cinza,
 // r olho), colunas 11 a 20:
-//    9   . . G G Y Y Y Y M g
+//    9   . . G G Y Y Y Y M .
 //   10   . G G Y Y Y Y Y M M
 //   11   c Y Y Y g b b b M g
 //   12   c . . r . . b . . .
@@ -399,27 +404,30 @@ static const Fly g_Fly[FLY_N] =
 //   14   c c c Y b b . b M M
 //   15   . c c Y Y b . b b M
 //   16   . c c b b b . b b b
-// Com o olho aceso, a frase PROVOCATIO / ACCEPTA / EST aparece a direita.
+// Com o olho aceso a caveira fala (04.wav), o olho apaga e as pecas caem
+// e se empilham.
 #define FLY_EYE_X	14
 #define FLY_EYE_Y	12
+#define FLY_TWIN	3
 static const Fly g_Fly[FLY_N] =
 {
-	{ 0,0,0,  3, 3,1, 11,13,1 },	// I -> I ciano
+	{ 0,0,0,  3, 3,1,  9,11,1 },	// I -> I ciano (orelha: lado esquerdo inteiro)
 	{ 2,2,2,  4, 0,2, 19,13,3 },	// T -> T magenta
 	{ 6,6,1,  8, 0,2, 12,10,0 },	// L -> L amarelo
-	{ 5,2,7,  8, 3,0, 19, 9,3 },	// J -> T cinza (so sobram 2 blocos: o T magenta cobre o resto)
+	{ 5,2,2,  8, 3,0, 18, 9,1 },	// J -> T magenta, igual ao de baixo (FLY_TWIN)
 	{ 5,1,5,  8, 5,0, 14,12,0 },	// J -> O azul
+	{ 7,7,7, 10, 8,0, 15,11,0 },	// bloco cinza a esquerda de WAVE
 	{ 2,2,2, 12, 0,2, 18, 9,1 },	// T -> T magenta
 	{ 0,0,1, 14, 3,1, 15, 8,0 },	// I -> I amarelo
-	{ 6,6,0, 16, 0,2, 10,11,1 },	// L -> L ciano
+	{ 6,1,0, 16, 0,2, 11,12,0 },	// L -> O ciano
 	{ 6,6,1, 17, 2,0, 13,13,1 },	// L -> L amarelo
 	{ 3,3,3, 17, 4,1, 12, 9,0 },	// S -> S verde
-	{ 0,0,7, 15,20,0, 15,10,0 },	// sobe: I cinza (so sobra 1 bloco: o T azul cobre o resto)
+	{ 7,7,7, 20, 8,0, 20,11,0 },	// bloco cinza a direita de WAVE
 	{ 5,5,5, 21, 1,1, 17,13,1 },	// J -> J azul
 	{ 5,2,5, 21, 4,3, 16,10,2 },	// J -> T azul
 	{ 6,6,5, 25, 0,2, 14,15,0 },	// L -> L azul
 	{ 5,2,5, 25, 3,0, 18,15,0 },	// J -> T azul
-	{ 6,6,0, 25, 5,0, 11,14,3 },	// L -> L ciano
+	{ 6,1,0, 25, 5,0, 11,14,0 },	// L -> O ciano
 	{ 0,0,1, 11, 3,1, 15, 9,0 },	// I -> I amarelo
 };
 #endif
@@ -530,6 +538,7 @@ static u8 g_Song;			// musica 0..2
 static u8 g_Hz50;			// 1 = maquina de 50 Hz
 static u8 g_Paused;			// pausa (F1) ligada
 static u8 g_WaveHold;		// 1 = WAV pausado por nos (WaveGame_Pause alterna)
+static u8 g_WaveNew;		// firmware do Pico 1.50 / 2.07 ou mais novo (tem "continuar")
 static u8 g_SfxT;			// quadros restantes do efeito sonoro
 static u8 g_Tick;			// contador livre de quadros (pisca, meio-quadro)
 // Linhas completas (estado ST_CLEAR)
@@ -548,7 +557,7 @@ static u8 g_EyeLast;		// cor atual do tile do olho (Fly_Lights so regrava se mud
 static u8 g_FlyT;			// passo atual da animacao da abertura
 // Deslocamento de cada bloco dentro de g_Scr (y * 32 + x), por peca e giro.
 // Montado de g_Shape em Gfx_Init.
-static u8 g_ShapeOff[7][4][4];
+static u8 g_ShapeOff[8][4][4];	// [7] = FLY_DOT: tudo 0, um bloco so
 
 // Entrada, preenchida por Input_Read a cada quadro.
 // Hold = tecla segurada agora. Edge = apertada neste quadro (nao estava antes).
@@ -795,6 +804,9 @@ static void Gfx_Init(void)
 		Icon_Make(i);
 
 	// Deslocamentos dos blocos para a animacao da abertura
+	// g_ShapeOff[7] = tudo zero: o bloco solto, FLY_DOT. Zerado aqui porque
+	// a RAM nao e limpa no boot.
+	Mem_Set(0, g_ShapeOff[FLY_DOT], sizeof(g_ShapeOff[FLY_DOT]));
 	for (i = 0; i < 7; i++)
 	{
 		for (j = 0; j < 4; j++)
@@ -1350,7 +1362,8 @@ static void Fall(void)
 //-----------------------------------------------------------------------------
 // Telas
 
-// Logotipo TETRIS da abertura: as pecas de g_Fly na posicao de partida.
+// Logotipo TETRIS da abertura: as pecas de g_Fly na posicao de partida
+// (e os blocos soltos, FLY_DOT, como os cinza dos lados de WAVE).
 static void Logo(void)
 {
 	u8 i, j;
@@ -1358,13 +1371,13 @@ static void Logo(void)
 
 	for (i = 0; i < FLY_N; i++, f++)
 	{
-		const u8* s = g_Shape[f->k0][f->sr];
+		const u8* o = g_ShapeOff[f->k0][f->sr];
 
 		if (f->sy >= FLY_ROWS)	// sobe de baixo: nao faz parte do logotipo
 			continue;
 
 		for (j = 0; j < 4; j++)
-			Put((u8)(f->sx + s[j * 2]), (u8)(f->sy + s[j * 2 + 1]), (u8)(f->k0 + 1));
+			Put((u8)(f->sx + (o[j] & 31)), (u8)(f->sy + (o[j] >> 5)), (u8)(f->k0 + 1));
 	}
 }
 
@@ -1497,8 +1510,6 @@ static void GoTitle(void)
 	Cls();
 	Logo();
 	TextC(0, 32, 8, "W A V E", F_WHITE);
-	Put(10, 8, T_FRAME);	// blocos cinza dos lados de WAVE, um espaco antes e depois
-	Put(20, 8, T_FRAME);
 	Text(8, 10, "RECORD", F_CYAN);
 	Num(17, 10, g_Hi, 8);
 	Text(8, 12, "LAST", F_CYAN);
@@ -1724,46 +1735,162 @@ static const u8 g_EyeCol[16] =
 	C_PAGE, C_DRED, C_RED, C_LRED, C_RED, C_RED, C_LRED, C_RED
 };
 
-// Depois de FLY_HOLD passos cintilando, o olho se apaga: 5 passos em cada
-// tom (vermelho claro, vermelho, vermelho escuro) e FLY_DARK passos escuro
-// antes do jogo. A 60 Hz: 0,5 s de fade e 0,2 s de pausa.
+// Linha do tempo da caveira, em passos contados do rosto pronto:
+//   FLY_TALK      a voz comeca (04.wav, uma vez)
+//   + FLY_ARM     com a voz ja tocando, o Pico guarda o "continuar a musica"
+//                 para quando ela acabar. Se for mandado cedo demais (o Pico
+//                 ainda abrindo o 04.wav, musica parada), ele executa na hora
+//                 e corta a voz: foi o que aconteceu no hardware com 1 passo.
+//   FLY_EYE_HOLD  o olho para de cintilar e apaga em FLY_FADE passos: 5 em
+//                 cada tom (vermelho claro, vermelho, vermelho escuro) e
+//                 FLY_DARK escuro
+//   depois        a caveira desmonta (Drop_Step) e o jogo comeca
+// A voz tem 2,3 s: 70 passos a 60 Hz, 58 a 50 Hz. FLY_EYE_HOLD cobre isso.
+#define FLY_TALK	8
+#define FLY_ARM		30	// 1 s a 60 Hz, 1,2 s a 50 Hz (a voz tem 2,3 s)
+#define FLY_EYE_HOLD	80
 #define FLY_DARK	6
 #define FLY_FADE	(15 + FLY_DARK)
+#define FLY_READY	((FLY_N - 1) * FLY_GAP + FLY_LEN)		// passo do rosto pronto
+#define FLY_LIGHTS	(FLY_READY + FLY_EYE_HOLD + FLY_FADE)	// passo da desmontagem (< 256)
+#define VOICE_WAV	4	// 04.wav: a voz (o Tetris MSX2 usa a mesma pasta de WAV)
 
-// Frase a direita da caveira, uma palavra por linha, enquanto o olho brilha.
-#define FLY_TXT_X	22
-#define FLY_TXT_Y	11
-static const c8* const g_Taunt[3] = { "PROVOCATIO", "ACCEPTA", "EST" };
+// Desmontagem: as pecas sao soltas uma a uma, de baixo para cima, a cada
+// FLY_DROP_GAP passos, e caem uma linha por passo ate o chao (linha
+// FLY_FLOOR - 1) ou ate outra peca. Pecas encaixadas caem juntas (as de
+// baixo andam primeiro no mesmo passo). Com tudo parado, FLY_REST passos e
+// o jogo comeca.
+#define FLY_FLOOR	23	// linhas 0 a 22: a 23 e o rodape da musica
+#define FLY_DROP_GAP	2
+#define FLY_REST	20
 
-// Olho e frase, chamada a cada passo depois do rosto pronto (s = passos desde
+static u8 g_DropT;			// passos desde o inicio da desmontagem
+static u8 g_DropRest;		// passos com tudo parado
+static u8 g_DropOrd[FLY_N];	// ordem de soltura (indices de g_Fly, de baixo para cima)
+
+// Olho, chamada a cada passo depois do rosto pronto (s = passos desde
 // entao). O olho e posto em g_Scr (limpa a cada passo). So a cor do tile
 // muda, e so e regravada na VRAM quando muda (gravar custa).
 static void Fly_Lights(u8 s)
 {
-	u8 c, i;
+	u8 c;
 
-	if (s < FLY_HOLD)
+	if (s < FLY_EYE_HOLD)
 		c = g_EyeCol[g_FlyT & 15];
 	else
 	{
-		s -= FLY_HOLD;
+		s -= FLY_EYE_HOLD;
 		c = (s < 5) ? C_LRED : (s < 10) ? C_RED : (s < 15) ? C_DRED : C_PAGE;
 	}
 
 	g_Scr[(FLY_EYE_Y << 5) + FLY_EYE_X] = T_EYE;
-	for (i = 0; i < 3; i++)
-	{
-		const c8* t = g_Taunt[i];
-		u8* d = &g_Scr[((FLY_TXT_Y + i) << 5) + FLY_TXT_X];
-
-		while (*t)
-			*d++ = (u8)(*t++ + F_WHITE);
-	}
 	if (c != g_EyeLast)
 	{
 		g_EyeLast = c;
 		Tile_Color(T_EYE, c);
 	}
+}
+
+// Prepara a desmontagem: cada peca parte do lugar no rosto (FlyPos passa a
+// guardar a casa: x, y; r = 1 enquanto cai, para o som ao parar) e a ordem
+// de soltura vai da linha de baixo mais funda para a mais alta.
+static void Drop_Init(void)
+{
+	u8 i, j, n = 0;
+	u8 bot[FLY_N];
+	const Fly* f = g_Fly;
+	FlyPos* p = g_FlyP;
+
+	for (i = 0; i < FLY_N; i++, f++, p++)
+	{
+		const u8* o = g_ShapeOff[f->k1][f->tr];
+		u8 b = 0;
+
+		p->x = f->tx;
+		p->y = f->ty;
+		p->r = 1;
+		for (j = 0; j < 4; j++)
+			if ((o[j] >> 5) > b)
+				b = (u8)(o[j] >> 5);
+		bot[i] = (u8)(f->ty + b);
+	}
+	// Ordem: maior linha de baixo primeiro (selecao simples, FLY_N pecas)
+	for (j = 0; j < FLY_N; j++)
+	{
+		u8 best = 0xFF, bi = 0;
+
+		for (i = 0; i < FLY_N; i++)
+		{
+			if ((bot[i] != 0xFF) && ((best == 0xFF) || (bot[i] > best)))
+			{
+				best = bot[i];
+				bi = i;
+			}
+		}
+		bot[bi] = 0xFF;
+		if (bi != FLY_TWIN)
+			g_DropOrd[n++] = bi;
+	}
+	g_DropT = 0;
+	g_DropRest = 0;
+}
+
+// Um passo da desmontagem: desenha todas as pecas e move as soltas uma linha
+// para baixo se as casas de baixo estiverem livres. g_Scr serve de mapa de
+// ocupacao (T_BLANK = livre). Devolve TRUE se alguma peca andou.
+static bool Drop_Step(void)
+{
+	u8 i, j, moved = FALSE;
+	const Fly* f;
+	FlyPos* p;
+
+	Mem_Set(T_BLANK, g_Scr, 32 * FLY_FLOOR);
+	for (i = 0; i < FLY_N - 1; i++)
+	{
+		j = g_DropOrd[i];
+		f = &g_Fly[j];
+		p = &g_FlyP[j];
+		Fly_Put(f->k1, f->c1, f->tr, (u8)p->x, (u8)p->y);
+	}
+	for (i = 0; i < FLY_N - 1; i++)
+	{
+		u8* q;
+		const u8* o;
+		u8 ok = TRUE;
+
+		if (g_DropT < i * FLY_DROP_GAP)
+			break;
+		j = g_DropOrd[i];
+		f = &g_Fly[j];
+		p = &g_FlyP[j];
+		q = g_Scr + ((u16)p->y << 5) + p->x;
+		o = g_ShapeOff[f->k1][f->tr];
+		for (j = 0; j < 4; j++)
+			q[o[j]] = T_BLANK;
+		for (j = 0; j < 4; j++)
+		{
+			u8* c = q + o[j] + 32;
+
+			if ((c >= g_Scr + 32 * FLY_FLOOR) || (*c != T_BLANK))
+				ok = FALSE;
+		}
+		if (ok)
+		{
+			p->y++;
+			q += 32;
+			p->r = 1;
+			moved = TRUE;
+		}
+		else if (p->r)
+		{
+			p->r = 0;
+			Sfx_Beep(0x380, 4);
+		}
+		for (j = 0; j < 4; j++)
+			q[o[j]] = (u8)(f->c1 + 1);
+	}
+	g_DropT++;
+	return moved;
 }
 #endif
 
@@ -1774,6 +1901,17 @@ static void Fly_Frame(void)
 	// Apertar de novo pula a animacao.
 	if (g_EdgeSpace || g_EdgeJoy || g_EdgeRet || g_EdgeEsc)
 	{
+#ifdef FLY_EYE_X
+		// Pulou com a voz tocando e a volta da musica ainda nao pedida:
+		// volta a musica agora (corta a voz).
+		if (g_WaveNew)
+		{
+			if ((g_FlyT > FLY_READY + FLY_TALK) && (g_FlyT <= FLY_READY + FLY_TALK + FLY_ARM))
+				WaveGame_Continue();
+		}
+		else if ((g_FlyT > FLY_READY + FLY_TALK) && (g_FlyT <= FLY_READY + FLY_EYE_HOLD))
+			Music_Play();
+#endif
 		GoPlay();
 		return;
 	}
@@ -1781,20 +1919,51 @@ static void Fly_Frame(void)
 	g_Tick++;
 	if (g_Tick & 1)
 		return;
+#ifdef FLY_EYE_X
+	if (g_FlyT >= FLY_LIGHTS)
+	{
+		// Desmontagem (g_FlyT para de contar aqui)
+		if (g_FlyT == FLY_LIGHTS)
+		{
+			Drop_Init();
+			g_FlyT++;
+		}
+		if (!Drop_Step() && (g_DropT > FLY_N * FLY_DROP_GAP))
+			g_DropRest++;
+		VDP_WriteVRAM_16K(g_Scr, VRAM_NT, 32 * FLY_FLOOR);
+		if (g_DropRest >= FLY_REST)
+			GoPlay();
+		return;
+	}
+#endif
 	Mem_Set(T_BLANK, g_Scr, 32 * FLY_ROWS);
 	Fly_Draw();
 #ifdef FLY_EYE_X
-	if (g_FlyT >= (FLY_N - 1) * FLY_GAP + FLY_LEN)
-		Fly_Lights((u8)(g_FlyT - ((FLY_N - 1) * FLY_GAP + FLY_LEN)));
+	if (g_FlyT >= FLY_READY)
+		Fly_Lights((u8)(g_FlyT - FLY_READY));
+	if (g_FlyT == FLY_READY + FLY_TALK)
+		WaveGame_PlayOnce(VOICE_WAV);
+	else if (g_WaveNew && (g_FlyT == FLY_READY + FLY_TALK + FLY_ARM))
+	{
+		// Quando a voz acabar, o Pico continua a musica de onde parou
+		// (com 1 s de fade in). Firmware v1.50 / v2.07 ou mais novo.
+		WaveGame_StoreNext();
+		WaveGame_Continue();
+	}
+	else if (!g_WaveNew && (g_FlyT == FLY_READY + FLY_EYE_HOLD))
+	{
+		// Firmware antigo (1.49 / 2.05 / 2.06): nao tem "guardar" nem
+		// "continuar", e 11xxxxxx e "pausa" (D0 e E0 pausavam e
+		// despausavam a musica). Com a voz acabada, a musica recomeca.
+		Music_Play();
+	}
 #endif
 	VDP_WriteVRAM_16K(g_Scr, VRAM_NT, 32 * FLY_ROWS);
 	g_FlyT++;
-#ifdef FLY_EYE_X
-	if (g_FlyT >= (FLY_N - 1) * FLY_GAP + FLY_LEN + FLY_HOLD + FLY_FADE)
-#else
+#ifndef FLY_EYE_X
 	if (g_FlyT >= (FLY_N - 1) * FLY_GAP + FLY_LEN + FLY_HOLD)
-#endif
 		GoPlay();
+#endif
 }
 
 // ST_PLAY: giro, movimento lateral e queda, nessa ordem.
@@ -1852,6 +2021,7 @@ void main(void)
 	BIOS_SetKeyClick(FALSE);
 	Psg_Silence();
 	g_Hz50 = Sys_Is50Hz();
+	g_WaveNew = (WaveGame_GetVersion() != WAVEGAME_VER_1_49);
 	g_DasDelay = g_Hz50 ? 10 : 12;
 	g_DasRate = g_Hz50 ? 2 : 3;
 	// O crt0 nao zera a RAM: no MSX real as globais nascem com lixo

@@ -22,10 +22,13 @@ MUSICA WAVE (porta 92h)
     01.wav   Kalinka
     02.wav   Katyusha
     03.wav   Korobeiniki
-    01.cfg, 02.cfg, 03.cfg   opcionais, ponto de loop em amostras (0 = inicio)
-  Formato: WAV 48 kHz, mono, 16 bits. Firmware Pico+ 2.05 ou mais novo.
+    04.wav   voz da caveira na abertura (andre1.wav convertido; tocada uma vez,
+             depois o Pico continua a musica de onde parou)
+    01.cfg a 04.cfg   opcionais, ponto de loop em amostras (0 = inicio)
+  Formato: WAV 48 kHz, mono, 16 bits. Firmware Pico+ 2.07 / 1.50 ou mais novo
+  (o "continuar a musica" depois da voz nao existe no 2.05).
   O openMSX nao emula essa porta: o jogo roda, os efeitos saem no PSG, a musica fica em silencio.
-  Os tres WAV ja convertidos estao em emul\rom.
+  Os quatro WAV ja convertidos estao em emul\rom.
 
 
 CONTROLES

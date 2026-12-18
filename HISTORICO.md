@@ -201,3 +201,60 @@ Sessão de 15/12/2026 com o Claude Code. Os pedidos estão como foram escritos.
 - **Frase:** com o olho aceso, PROVOCATIO / ACCEPTA / EST aparece à direita da caveira, uma palavra por linha (colunas 22 a 31, linhas 11 a 13, `g_Taunt` em Fly_Lights).
 - **Título:** um bloco cinza (tile da moldura) de cada lado de "W A V E", com um espaço entre o bloco e a palavra (colunas 10 e 20, linha 8).
 - **Teste no openMSX:** título com os blocos, caveira com o olho e a frase, jogo, e ESC voltando ao título e começando de novo.
+
+## 19. Voz em WAV (04.wav), blocos cinza voando e caveira desmontando
+
+- **Voz:** `andre1.wav` (44,1 kHz estéreo, 2,3 s) convertido para `emul\rom\04.wav` (48 kHz, mono, 16 bits). 04 porque o Tetris MSX2 usa a mesma pasta de WAV. 8 passos depois do rosto pronto o jogo manda "tocar 04 uma vez"; no passo seguinte manda "guardar próximo" + "continuar", e o Pico volta à música de onde ela parou quando a voz acaba (1 s de fade in). Precisa do firmware 2.07 / 1.50 ou mais novo.
+- **Blocos cinza do título:** viraram entradas da tabela `g_Fly` (tipo 7, FLY_DOT: um bloco só) e voam para os buracos cinza da caveira (15,11) e (20,11). O cinza do canto de cima à direita saiu, e a I cinza que subia de baixo também (FLY_N = 18: 16 peças + 2 blocos).
+- **J sem lugar:** cai exatamente em cima do T magenta de cima, com a mesma cor e formato (FLY_TWIN), e não entra na desmontagem.
+- **Olho:** cintila por 80 passos (cobre a voz), apaga em 21 passos.
+- **Desmontagem:** com o olho apagado, as peças são soltas de baixo para cima a cada 2 passos e caem uma linha por passo até o chão (linha 22) ou outra peça, com um clique ao parar. Tudo parado, 20 passos e o jogo começa. Uma tecla pula, como antes.
+- **Teste no openMSX (50 Hz):** blocos cinza no título e no voo, frase, comandos na porta 92h (81, depois 44, D0, E0), desmontagem e empilhamento, jogo começa. A voz em si não dá para ouvir no openMSX.
+
+## 20. Frase removida
+
+- A frase PROVOCATIO / ACCEPTA / EST ao lado da caveira saiu (`g_Taunt` e FLY_TXT_X/Y removidos). Fica só o olho cintilando durante a voz.
+
+## 21. Orelha cai até o chão
+
+- Na desmontagem, a coluna ciano da esquerda ficava pendurada sobre dois buracos: eram duas L apoiadas pelo pé na coluna do lado (física certa para as peças, mas parecia errado, porque todo o ciano tem a mesma cor).
+- O ciano foi redividido sem mudar o desenho: uma I em pé na coluna 11 (a orelha inteira) e dois O. Na queda a orelha desce até o chão. Testado no openMSX.
+
+## 22. Voz não tocava no hardware; investigação do ESC
+
+- **Sintoma da voz:** no hardware a música parava um instante e voltava com fade in, sem voz.
+- **Causa provável:** o "guardar próximo" + "continuar" ia 1 passo (2 quadros) depois do "tocar 04". O Pico ainda estava abrindo o 04.wav, com a música parada, e o readme diz que o comando guardado roda na hora se a música "já parou". O "continuar" cortava a voz antes de ela começar.
+- **Correção:** o "continuar" agora vai FLY_ARM = 30 passos depois (1 s a 60 Hz, 1,2 s a 50 Hz), com a voz já tocando. Se o jogador pular a animação antes disso, o jogo manda "continuar" na hora para a música voltar. O cabeçalho do 04.wav foi conferido: é igual ao do 01.wav (48 kHz, mono, 16 bits).
+- **ESC (não resolvido):** ao sair da partida com ESC a tela fica escura, a música segue sem reiniciar, e nem o reset recupera, só desligar. Como a música não reinicia, o jogo para antes do fim de GoTitle (o "tocar em loop" é a última coisa dele). Como o reset não recupera, o travado parece ser o cartucho (Pico), não só o Z80. O openMSX não mostra o problema. Pedidos testes no hardware para separar a tecla ESC do caminho do código.
+
+## 23. ESC: o que mudou desde a versão antes do PCM
+
+- **Código:** de `e8029ff` (antes do PCM) até agora nada mudou no caminho do ESC (Play_Keys → GoTitle). As mudanças são na caveira (tabela, Tile_Color, olho, voz, desmontagem) e nos blocos cinza do título.
+- **Compilação:** as ROMs até `e8029ff` foram compiladas em outra máquina (caminhos `C:\Users\mpsantos\...` nos .asm). Na versão PCM a biblioteca foi recompilada aqui (out\*.rel apagados), com o MSXgl 1.5.0. O fonte de `e8029ff` recompilado aqui dá uma ROM com 560 bytes diferentes, mas só por endereços: o módulo psg antigo tinha funções a mais. As funções usadas pelo jogo são iguais instrução por instrução. Mesmo SDCC 4.6.0 e mesmo msxgl_config.h.
+- **openMSX:** com ESC no meio da partida, as ROMs atual e de teste voltam ao título. Os testes anteriores de ESC no emulador caíam na animação da caveira, que ficou mais longa (ESC lá só pula a animação).
+- **ROMs de teste em `emul\teste_esc`:** A_antiga.rom (a ROM do commit e8029ff, sem mudança), C_atual.rom (versão atual), D_esc_como_fim.rom (versão atual com ESC levando à tela END OF GAME, o caminho que funciona no hardware).
+
+## 24. Voz ainda muda: suspeita de firmware antigo do Pico
+
+- **Sintoma:** a música abaixa o volume e volta, sem parar, e a voz não sai. O ESC voltou a funcionar no teste.
+- **Firmware antigo:** no 1.49 / 2.05 / 2.06 (F91E = 0) não existem "guardar próximo" nem "continuar"; qualquer 11xxxxxx é "pausa". O D0 + E0 do jogo viravam pausa + despausa, que é o abaixamento ouvido.
+- **Voz:** o "tocar 04 uma vez" (44h) existe nos dois firmwares. Se a música nem parou, o Pico não abriu o 04.wav.
+- **Mudança:** o jogo lê F91E no início (`g_WaveNew`). Firmware novo: igual a antes. Firmware antigo: sem D0/E0; ao fim da voz (FLY_EYE_HOLD) a música recomeça do início com "tocar em loop". No openMSX (F91E = 0) a porta 92h recebe 81, 44 e depois 81.
+- **Teste pedido no BASIC:** `PRINT PEEK(&HF91E)` e `OUT &H92,&H44` para ver se o Pico toca o 04.wav.
+
+## 25. Firmware 2.13; 04.wav com o mesmo cabeçalho dos outros
+
+- O firmware é o 2.13 (novo): os comandos D0/E0 estão certos e o item 24 não muda nada nele.
+- O 04.wav estava válido (48 kHz, mono, 16 bits, tamanhos RIFF e data corretos). Diferenças para os outros: sem o bloco LIST e sem .cfg. Agora tem o mesmo LIST do 01.wav (dados começam no byte 70, como nos outros) e um 04.cfg com 0. Novo tamanho: 223.662 bytes.
+- Lembrete: o andre1.wav original (44,1 kHz estéreo, 410.880 bytes) não serve; no cartão tem que ir o emul\rom\04.wav.
+
+## 26. Voz resolvida
+
+- A voz não tocava porque só a ROM era copiada para o cartão; faltavam o 04.wav e o 04.cfg. Com eles no cartão, a voz toca.
+
+## 27. ROMs de versões anteriores
+
+- O ESC funciona na ROM atual (testada no hardware); a pasta emul\teste_esc não é mais necessária.
+- Em `emul\versoes`, tiradas do git sem recompilar:
+  - `tetris1_caveira_frase.rom`: commit 084773b, caveira com a frase PROVOCATIO ACCEPTA EST, sem voz, ROM de 16 KB.
+  - `tetris1_titulo_grafico.rom`: commit ffbdf9c ("translated black"), a última sem animação: título TETRIS em blocos coloridos (letras desenhadas, não tetraminós). O título de tetraminós chegou junto com a animação, no commit a4b55c0, então não existe versão com ele e sem animação.

@@ -7,96 +7,98 @@ Symbol Table
     .__.ABS.                                                    =   00000000 G
     .__.CPU.                                                    =   00000000 L
     .__.H$L.                                                    =   00000000 L
-  0 _AddScore                                                       00001495 R
-  0 _Brick                                                          00000C73 R
-  0 _Brick_Load                                                     00000982 R
-  0 _Clear_Frame                                                    000025CB R
-  0 _Cls                                                            00000497 R
-  0 _Collapse                                                       0000139F R
-  0 _DrawActive                                                     00000F81 R
-  0 _EraseCell                                                      00000C95 R
-  0 _Fall                                                           000016E2 R
-  0 _Field_Paint                                                    00000CFA R
-  0 _Fill                                                           0000045E R
-  0 _FindLines                                                      00001308 R
-  0 _Fit                                                            00000EFD R
-  0 _FlashLines                                                     0000137B R
-  0 _Fly_Draw                                                       00001A17 R
-  0 _Fly_Frame                                                      0000253D R
-  0 _Fly_Init                                                       0000192A R
-  0 _Fly_Lights                                                     00002473 R
-  0 _Fly_Put                                                        000018C5 R
-  0 _Frame                                                          00000CAE R
-  0 _Gfx_Init                                                       000009DB R
-  0 _GoFly                                                          00001F2E R
-  0 _GoOver                                                         00001FCD R
-  0 _GoPlay                                                         00001F55 R
-  0 _GoTitle                                                        00001E31 R
-  0 _Grav                                                           00000EDA R
-  0 _Header                                                         00000D77 R
-  0 _Hud                                                            000011B2 R
-  0 _Hud_Figures                                                    000010DA R
-  0 _Icon_Make                                                      000006C0 R
-  0 _Input_Read                                                     000020A7 R
-  1 _Input_Read_p1_10000_1078                                       00000531 R
-  1 _Input_Read_p2_10000_1078                                       00000532 R
-  1 _Input_Read_p3_10000_1078                                       00000533 R
-  1 _Input_Read_pDown_10000_1078                                    00000527 R
-  1 _Input_Read_pEsc_10000_1078                                     0000052E R
-  1 _Input_Read_pF1_10000_1078                                      0000052D R
-  1 _Input_Read_pGraph_10000_1078                                   0000052B R
-  1 _Input_Read_pJoy2_10000_1078                                    0000052A R
-  1 _Input_Read_pJoy_10000_1078                                     00000529 R
-  1 _Input_Read_pLeft_10000_1078                                    00000525 R
-  1 _Input_Read_pM_10000_1078                                       0000052F R
-  1 _Input_Read_pRet_10000_1078                                     00000530 R
-  1 _Input_Read_pRight_10000_1078                                   00000526 R
-  1 _Input_Read_pSpace_10000_1078                                   0000052C R
-  1 _Input_Read_pUp_10000_1078                                      00000528 R
+  0 _AddScore                                                       000014AB R
+  0 _Brick                                                          00000C89 R
+  0 _Brick_Load                                                     0000098B R
+  0 _Clear_Frame                                                    00002965 R
+  0 _Cls                                                            000004A0 R
+  0 _Collapse                                                       000013B5 R
+  0 _DrawActive                                                     00000F97 R
+  0 _Drop_Init                                                      000024A1 R
+  0 _Drop_Step                                                      0000263F R
+  0 _EraseCell                                                      00000CAB R
+  0 _Fall                                                           000016F8 R
+  0 _Field_Paint                                                    00000D10 R
+  0 _Fill                                                           00000467 R
+  0 _FindLines                                                      0000131E R
+  0 _Fit                                                            00000F13 R
+  0 _FlashLines                                                     00001391 R
+  0 _Fly_Draw                                                       000019F1 R
+  0 _Fly_Frame                                                      00002835 R
+  0 _Fly_Init                                                       00001904 R
+  0 _Fly_Lights                                                     00002437 R
+  0 _Fly_Put                                                        0000189F R
+  0 _Frame                                                          00000CC4 R
+  0 _Gfx_Init                                                       000009E4 R
+  0 _GoFly                                                          00001EF2 R
+  0 _GoOver                                                         00001F91 R
+  0 _GoPlay                                                         00001F19 R
+  0 _GoTitle                                                        00001E0B R
+  0 _Grav                                                           00000EF0 R
+  0 _Header                                                         00000D8D R
+  0 _Hud                                                            000011C8 R
+  0 _Hud_Figures                                                    000010F0 R
+  0 _Icon_Make                                                      000006C9 R
+  0 _Input_Read                                                     0000206B R
+  1 _Input_Read_p1_10000_1078                                       0000054A R
+  1 _Input_Read_p2_10000_1078                                       0000054B R
+  1 _Input_Read_p3_10000_1078                                       0000054C R
+  1 _Input_Read_pDown_10000_1078                                    00000540 R
+  1 _Input_Read_pEsc_10000_1078                                     00000547 R
+  1 _Input_Read_pF1_10000_1078                                      00000546 R
+  1 _Input_Read_pGraph_10000_1078                                   00000544 R
+  1 _Input_Read_pJoy2_10000_1078                                    00000543 R
+  1 _Input_Read_pJoy_10000_1078                                     00000542 R
+  1 _Input_Read_pLeft_10000_1078                                    0000053E R
+  1 _Input_Read_pM_10000_1078                                       00000548 R
+  1 _Input_Read_pRet_10000_1078                                     00000549 R
+  1 _Input_Read_pRight_10000_1078                                   0000053F R
+  1 _Input_Read_pSpace_10000_1078                                   00000545 R
+  1 _Input_Read_pUp_10000_1078                                      00000541 R
     _Joystick_Read                                                  ******** GX
     _Keyboard_Read                                                  ******** GX
-  0 _Len                                                            000004A4 R
-  0 _Level_Draw                                                     00001DB4 R
-  0 _Logo                                                           00001773 R
+  0 _Len                                                            000004AD R
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 2
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+  0 _Level_Draw                                                     00001D8E R
+  0 _Logo                                                           00001789 R
     _Math_GetRandom8                                                ******** GX
-  0 _Mixer                                                          00000DA1 R
-  0 _MoveX                                                          000015C9 R
-  0 _Music_Name                                                     00000E24 R
-  0 _Music_Play                                                     00000E15 R
+  0 _Mixer                                                          00000DB7 R
+  0 _MoveX                                                          000015DF R
+  0 _Music_Name                                                     00000E3A R
+  0 _Music_Play                                                     00000E2B R
   0 _NameAddr                                                       00000000 R
-  0 _NextRand                                                       00001285 R
-  0 _Num                                                            0000055C R
-  0 _Over_Frame                                                     000025F0 R
+  0 _NextRand                                                       0000129B R
+  0 _Num                                                            00000565 R
+  0 _Over_Frame                                                     0000298A R
     _PSG_SetRegister                                                ******** GX
     _PSG_SetTone                                                    ******** GX
     _PSG_SetVolume                                                  ******** GX
-  0 _Pause_Toggle                                                   0000236A R
-  0 _Piece_Lock                                                     0000151F R
-  0 _Play_Frame                                                     0000259E R
-  0 _Play_Keys                                                      000023D1 R
-  0 _Preview                                                        00001011 R
-  0 _Preview_Box                                                    00001071 R
-  0 _Psg_Silence                                                    00000DAB R
-  0 _Put                                                            0000044C R
-  0 _Rotate                                                         000015FC R
-  0 _SelectSong                                                     00000E92 R
-  0 _Sfx_Beep                                                       00000DC8 R
-  0 _Sfx_Tick                                                       00000DE8 R
-  0 _Shift                                                          00001673 R
-  0 _Song_Keys                                                      00000E98 R
-  0 _Spawn                                                          000012A1 R
-  0 _Stat_Draw                                                      00001182 R
-  0 _Stat_Num                                                       0000111B R
-  0 _Text                                                           000004B5 R
-  0 _TextC                                                          00000518 R
-  0 _Tile_Color                                                     00000686 R
-  0 _Tile_Load                                                      0000066B R
-  0 _Title_Frame                                                    000023E5 R
+  0 _Pause_Toggle                                                   0000232E R
+  0 _Piece_Lock                                                     00001535 R
+  0 _Play_Frame                                                     00002938 R
+  0 _Play_Keys                                                      00002395 R
+  0 _Preview                                                        00001027 R
+  0 _Preview_Box                                                    00001087 R
+  0 _Psg_Silence                                                    00000DC1 R
+  0 _Put                                                            00000455 R
+  0 _Rotate                                                         00001612 R
+  0 _SelectSong                                                     00000EA8 R
+  0 _Sfx_Beep                                                       00000DDE R
+  0 _Sfx_Tick                                                       00000DFE R
+  0 _Shift                                                          00001689 R
+  0 _Song_Keys                                                      00000EAE R
+  0 _Spawn                                                          000012B7 R
+  0 _Stat_Draw                                                      00001198 R
+  0 _Stat_Num                                                       00001131 R
+  0 _Text                                                           000004BE R
+  0 _TextC                                                          00000521 R
+  0 _Tile_Color                                                     0000068F R
+  0 _Tile_Load                                                      00000674 R
+  0 _Title_Frame                                                    000023A9 R
     _VDP_ClearVRAM                                                  ******** GX
     _VDP_FillVRAM_16K                                               ******** GX
     _VDP_LoadColor_GM2                                              ******** GX
@@ -106,49 +108,46 @@ Symbol Table
     _VDP_RegWriteBakMask                                            ******** GX
     _VDP_SetMode                                                    ******** GX
     _VDP_WriteVRAM_16K                                              ******** GX
-  0 _WellText                                                       00000D5D R
-  0 _Well_Band                                                      00000D49 R
-  0 ___str_0                                                        00000D95 R
-  0 ___str_1                                                        00000D9C R
-  0 ___str_10                                                       0000127C R
-  0 ___str_11                                                       00001EF5 R
-  0 ___str_12                                                       00001EFD R
-  0 ___str_13                                                       00001F04 R
-  0 ___str_14                                                       00001F09 R
-  0 ___str_15                                                       00001F0F R
-  0 ___str_16                                                       00001F15 R
-  0 ___str_17                                                       00001F1B R
+  0 _WellText                                                       00000D73 R
+  0 _Well_Band                                                      00000D5F R
+  0 ___str_0                                                        00000DAB R
+  0 ___str_1                                                        00000DB2 R
+  0 ___str_10                                                       00001292 R
+  0 ___str_11                                                       00001EB9 R
+  0 ___str_12                                                       00001EC1 R
+  0 ___str_13                                                       00001EC8 R
+  0 ___str_14                                                       00001ECD R
+  0 ___str_15                                                       00001ED3 R
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 3
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  0 ___str_18                                                       00002080 R
-  0 ___str_19                                                       00002087 R
-  0 ___str_2                                                        00000E8C R
-  0 ___str_20                                                       0000208C R
-  0 ___str_21                                                       00002090 R
-  0 ___str_22                                                       00002097 R
-  0 ___str_23                                                       000023CB R
-  0 ___str_24                                                       0000246D R
-  0 ___str_28                                                       000026EF R
-  0 ___str_29                                                       000026F7 R
-  0 ___str_3                                                        0000124C R
-  0 ___str_30                                                       00002700 R
-  0 ___str_4                                                        00001253 R
-  0 ___str_5                                                        0000125A R
-  0 ___str_6                                                        00001260 R
-  0 ___str_7                                                        00001266 R
-  0 ___str_8                                                        0000126B R
-  0 ___str_9                                                        00001274 R
+  0 ___str_16                                                       00001ED9 R
+  0 ___str_17                                                       00001EDF R
+  0 ___str_18                                                       00002044 R
+  0 ___str_19                                                       0000204B R
+  0 ___str_2                                                        00000EA2 R
+  0 ___str_20                                                       00002050 R
+  0 ___str_21                                                       00002054 R
+  0 ___str_22                                                       0000205B R
+  0 ___str_23                                                       0000238F R
+  0 ___str_24                                                       00002431 R
+  0 ___str_25                                                       00002A96 R
+  0 ___str_26                                                       00002A9E R
+  0 ___str_27                                                       00002AA7 R
+  0 ___str_3                                                        00001262 R
+  0 ___str_4                                                        00001269 R
+  0 ___str_5                                                        00001270 R
+  0 ___str_6                                                        00001276 R
+  0 ___str_7                                                        0000127C R
+  0 ___str_8                                                        00001281 R
+  0 ___str_9                                                        0000128A R
     __divuint                                                       ******** GX
     __modsint                                                       ******** GX
     __moduchar                                                      ******** GX
     __moduint                                                       ******** GX
     __mullong                                                       ******** GX
-  0 __str_25                                                        00002526 R
-  0 __str_26                                                        00002531 R
-  0 __str_27                                                        00002539 R
   7 __xinit__g_SongName                                             00000000 R
     _g_ACPAGE                                                   =   0000FAF6 G
     _g_ASPCT1                                                   =   0000F40B G
@@ -164,7 +163,7 @@ Symbol Table
     _g_BRDATR                                                   =   0000FCB2 G
     _g_BREAKV                                                   =   0000F325 G
   0 _g_BrickCol                                                     00000255 R
-  1 _g_Buf                                                          000000FA R
+  1 _g_Buf                                                          000000FB R
     _g_CAPST                                                    =   0000FCAB G
     _g_CASPRV                                                   =   0000FCB1 G
     _g_CGTABL                                                   =   00000004 G
@@ -178,12 +177,12 @@ Symbol Table
     _g_CMASK                                                    =   0000F92C G
     _g_CNSDFG                                                   =   0000F3DE G
     _g_CODSAV                                                   =   0000FBCC G
+    _g_COMMSK                                                   =   0000FB1D G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 4
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-    _g_COMMSK                                                   =   0000FB1D G
     _g_CRTCNT                                                   =   0000F3B1 G
     _g_CS120                                                    =   0000F3FC G
     _g_CS240                                                    =   0000F401 G
@@ -191,9 +190,9 @@ Symbol Table
     _g_CSRX                                                     =   0000F3DD G
     _g_CSRY                                                     =   0000F3DC G
     _g_CSTYLE                                                   =   0000FCAA G
-  1 _g_ClearN                                                       000000DC R
-  1 _g_ClearT                                                       000000DD R
-  1 _g_ClearY                                                       000000DE R
+  1 _g_ClearN                                                       000000DD R
+  1 _g_ClearT                                                       000000DE R
+  1 _g_ClearY                                                       000000DF R
     _g_DATCNT                                                   =   0000FB17 G
     _g_DEVNUM                                                   =   0000FB16 G
     _g_DISKVE                                                   =   0000F323 G
@@ -204,29 +203,32 @@ Symbol Table
   1 _g_Das                                                          000000D3 R
   1 _g_DasDelay                                                     000000D4 R
   1 _g_DasRate                                                      000000D5 R
+  1 _g_DropOrd                                                      0000054F R
+  1 _g_DropRest                                                     0000054E R
+  1 _g_DropT                                                        0000054D R
     _g_ENSTOP                                                   =   0000FBB0 G
     _g_ERRORS                                                   =   0000FB1A G
     _g_ESCCNT                                                   =   0000FCA7 G
     _g_ESTBLS                                                   =   0000FB1C G
     _g_EXBRSA                                                   =   0000FAF8 G
     _g_EXPTBL                                                   =   0000FCC1 G
-  0 _g_Ease                                                         0000030C R
-  1 _g_Edge1                                                        0000049A R
-  1 _g_Edge2                                                        0000049B R
-  1 _g_Edge3                                                        0000049C R
-  1 _g_EdgeDown                                                     00000491 R
-  1 _g_EdgeEsc                                                      00000497 R
-  1 _g_EdgeF1                                                       00000496 R
-  1 _g_EdgeJoy                                                      00000495 R
-  1 _g_EdgeLeft                                                     0000048F R
-  1 _g_EdgeM                                                        00000498 R
-  1 _g_EdgeRet                                                      00000499 R
-  1 _g_EdgeRight                                                    00000490 R
-  1 _g_EdgeRot                                                      00000492 R
-  1 _g_EdgeRotL                                                     00000493 R
-  1 _g_EdgeSpace                                                    00000494 R
-  0 _g_EyeCol                                                       00002510 R
-  1 _g_EyeLast                                                      0000041A R
+  0 _g_Ease                                                         00000315 R
+  1 _g_Edge1                                                        000004AB R
+  1 _g_Edge2                                                        000004AC R
+  1 _g_Edge3                                                        000004AD R
+  1 _g_EdgeDown                                                     000004A2 R
+  1 _g_EdgeEsc                                                      000004A8 R
+  1 _g_EdgeF1                                                       000004A7 R
+  1 _g_EdgeJoy                                                      000004A6 R
+  1 _g_EdgeLeft                                                     000004A0 R
+  1 _g_EdgeM                                                        000004A9 R
+  1 _g_EdgeRet                                                      000004AA R
+  1 _g_EdgeRight                                                    000004A1 R
+  1 _g_EdgeRot                                                      000004A3 R
+  1 _g_EdgeRotL                                                     000004A4 R
+  1 _g_EdgeSpace                                                    000004A5 R
+  0 _g_EyeCol                                                       00002491 R
+  1 _g_EyeLast                                                      0000041B R
     _g_FLAGS                                                    =   0000FB1B G
     _g_FLBMEM                                                   =   0000FCAE G
     _g_FNKFLG                                                   =   0000FBCE G
@@ -236,15 +238,15 @@ Symbol Table
     _g_FRCNEW                                                   =   0000F3F5 G
     _g_FSTPOS                                                   =   0000FBCA G
   1 _g_Fall                                                         000000D2 R
-  1 _g_Field                                                        00000000 R
-  0 _g_Fly                                                          00000273 R
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 5
 Hexadecimal [32-Bits]
 
 Symbol Table
 
-  1 _g_FlyP                                                         0000049D R
-  1 _g_FlyT                                                         0000041B R
+  1 _g_Field                                                        00000000 R
+  0 _g_Fly                                                          00000273 R
+  1 _g_FlyP                                                         000004AE R
+  1 _g_FlyT                                                         0000041C R
   0 _g_FontCol                                                      0000026D R
   0 _g_Font_MGL_Sys1                                                00000011 GR
     _g_GETPNT                                                   =   0000F3FA G
@@ -258,14 +260,14 @@ Symbol Table
     _g_GRPPAT                                                   =   0000F3CF G
     _g_GXPOS                                                    =   0000FCB3 G
     _g_GYPOS                                                    =   0000FCB5 G
-  0 _g_Grav60                                                       0000040D R
+  0 _g_Grav60                                                       00000416 R
     _g_HEADER                                                   =   0000F40A G
     _g_HIGH                                                     =   0000F408 G
     _g_HIMEM                                                    =   0000FC4A G
-  1 _g_Hi                                                           000000F6 R
-  1 _g_HoldDown                                                     0000048E R
-  1 _g_HoldLeft                                                     0000048C R
-  1 _g_HoldRight                                                    0000048D R
+  1 _g_Hi                                                           000000F7 R
+  1 _g_HoldDown                                                     0000049F R
+  1 _g_HoldLeft                                                     0000049D R
+  1 _g_HoldRight                                                    0000049E R
   1 _g_Hz50                                                         000000D7 R
     _g_INSFLG                                                   =   0000FCA8 G
     _g_INTCNT                                                   =   0000FCA2 G
@@ -293,16 +295,16 @@ Symbol Table
     _g_LSTMOD                                                   =   0000FB1F G
   1 _g_Last                                                         000000CE R
   1 _g_Level                                                        000000CF R
-  1 _g_Lines                                                        000000E2 R
+  1 _g_Lines                                                        000000E3 R
     _g_MASTER                                                   =   0000F348 G
     _g_MAXUPD                                                   =   0000F3EC G
-    _g_MCLLEN                                                   =   0000FB3B G
-    _g_MCLPTR                                                   =   0000FB3C G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 6
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_MCLLEN                                                   =   0000FB3B G
+    _g_MCLPTR                                                   =   0000FB3C G
     _g_MEXBIh                                                   =   0000FB07 G
     _g_MINROM                                                   =   0000FFF7 G
     _g_MINUPD                                                   =   0000F3EF G
@@ -356,15 +358,15 @@ Symbol Table
     _g_PortPrimarySlot                                          =   000000A8 
     _g_PortReadKeyboard                                         =   000000A9 
     _g_PortWaveGame                                             =   00000092 
-  0 _g_Pow10                                                        0000042C R
-    _g_Printer_ControlPort                                      =   00000090 
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 7
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+  0 _g_Pow10                                                        00000435 R
+    _g_Printer_ControlPort                                      =   00000090 
     _g_Printer_DataPort                                         =   00000091 
-  0 _g_Pts                                                          00000422 R
+  0 _g_Pts                                                          0000042B R
     _g_QUEBAK                                                   =   0000F971 G
     _g_QUETAB                                                   =   0000F959 G
     _g_QUEUEN                                                   =   0000FB3E G
@@ -416,13 +418,13 @@ Symbol Table
     _g_SAVVOL                                                   =   0000FB39 G
     _g_SCNCNT                                                   =   0000F3F6 G
     _g_SCRMOD                                                   =   0000FCAF G
-    _g_SLTATR                                                   =   0000FCC9 G
-    _g_SLTSL                                                    =   0000FFFF G
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 8
 Hexadecimal [32-Bits]
 
 Symbol Table
 
+    _g_SLTATR                                                   =   0000FCC9 G
+    _g_SLTSL                                                    =   0000FFFF G
     _g_SLTTBL                                                   =   0000FCC5 G
     _g_SLTWRK                                                   =   0000FD09 G
     _g_STATFL                                                   =   0000F3E7 G
@@ -430,15 +432,15 @@ Symbol Table
     _g_SUBRID                                                   =   00000000 G
     _g_SVFFF8                                                   =   0000FFF8 G
     _g_SVFFFD                                                   =   0000FFFD G
-  1 _g_Score                                                        000000F2 R
-  1 _g_Scr                                                          0000011A R
-  1 _g_SfxT                                                         000000DA R
-  0 _g_Shape                                                        0000032D R
-  1 _g_ShapeOff                                                     0000041C R
+  1 _g_Score                                                        000000F3 R
+  1 _g_Scr                                                          0000011B R
+  1 _g_SfxT                                                         000000DB R
+  0 _g_Shape                                                        00000336 R
+  1 _g_ShapeOff                                                     0000041D R
   1 _g_Song                                                         000000D6 R
   2 _g_SongName                                                     00000000 R
   1 _g_StartLevel                                                   000000D0 R
-  1 _g_Stat                                                         000000E4 R
+  1 _g_Stat                                                         000000E5 R
   1 _g_State                                                        000000C8 R
     _g_T32ATR                                                   =   0000F3C3 G
     _g_T32CGP                                                   =   0000F3C1 G
@@ -453,8 +455,7 @@ Symbol Table
     _g_TXTCOL                                                   =   0000F3B5 G
     _g_TXTNAM                                                   =   0000F3B3 G
     _g_TXTPAT                                                   =   0000F3BB G
-  0 _g_Taunt                                                        00002520 R
-  1 _g_Tick                                                         000000DB R
+  1 _g_Tick                                                         000000DC R
     _g_TimerHighPort                                            =   000000E7 
     _g_TimerLowPort                                             =   000000E6 
     _g_USRTAB                                                   =   0000F39A G
@@ -474,18 +475,23 @@ Symbol Table
     _g_WINWID                                                   =   0000FCA5 G
     _g_WRPRIM                                                   =   0000F385 G
   1 _g_WaveHold                                                     000000D9 R
+  1 _g_WaveNew                                                      000000DA R
     _g_XSAVE                                                    =   0000FAFE G
     _g_YSAVE                                                    =   0000FB00 G
-  0 _main                                                           0000260D GR
-
-
 ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                               Page 9
+Hexadecimal [32-Bits]
+
+Symbol Table
+
+  0 _main                                                           000029A7 GR
+
+ASxxxx Assembler V05.50.4+NoICE+SDCCmods-WIP-R14  (Zilog Z80 / Hitachi HD64180 / ZX-Next / eZ80 / R800)                                Page 10
 Hexadecimal [32-Bits]
 
 Area Table
 
-   0 _CODE                                      size     270C   flags    0
-   1 _DATA                                      size      534   flags    0
+   0 _CODE                                      size     2AB3   flags    0
+   1 _DATA                                      size      561   flags    0
    2 _INITIALIZED                               size        6   flags    0
    3 _DABS                                      size        0   flags    8
    4 _HOME                                      size        0   flags    0
